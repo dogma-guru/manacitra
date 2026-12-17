@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.12.0 (unreleased)
+
+One record under a rule hashed before it, scored against bets hashed before the rule. On 17 December 2026 ibm_fez's qubit 143 read TWO FIXED FREQUENCIES on its scan's fifth date, the sixth of the qubit's record, with a split of 44.65 kHz. The desk model Sandhi's version 5 made three bets about that run, fixed by digest in a public issue before the run's rule was written: the direction of each monitor state against the same run's scan, the monitors' duty, and the gap between the scan's weight and that duty. Each read HOLDS: ten directions within 8°, the largest 3.87°, where the scan's lines sat about 28° from their place on 17 November; five spans' duties from 0.276 to 0.380, with mean 0.328; a gap of 0.209 against a floor of 0.05. One span of six was not read. A monitor run before the scan read NEAR THE MONITORS. None of the outcomes carried from version 4.1 counted against version 5. The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk, and one run is a record, not a calibration. Finding 27 gains a dated cross-reference to another group's public record of ibm_fez's qubit 72. Test 19's series closed with one date. No cause is named.
+
+- Amendment A30: finding 34 (test 22), with its data in `data/ibm_fez/` (one record, in A28's layout; the per-shot
+  arrays named by their SHA-256 and not published; the posted rule published unchanged; the hash check, rulings,
+  report before the go and format check; the run's code as verbatim lines of the scripts as run). `tests/_reuse_runs.py`
+  recomputes test 22's scan by test 7's analysis with the run's seeds, and writes back from the record the files version
+  5's scorer read. The desk model Sandhi's version 5 in `data/desk/sandhi/v5/`: its bets, scorer, simulation and the
+  simulation's output byte for byte, as fixed by digest in issue 84, with the card its scorer wrote on test 22's run.
+  Version 4.1's scorecard for the carried outcomes, `scorecard-v41-t22.json`, in `data/desk/sandhi/v4.1/`, the local
+  paths the scorer wrote replaced. `tests/test_sandhi.py` checks version 5's four files against their digests, runs its
+  scorer's worked cases, checks the card's words and counts and version 4.1's family counts, and, with the per-shot
+  arrays given, reruns the scorer by the rule's command. Finding 27 gains a dated note, a cross-reference to another
+  group's public record, and finding 32 a dated note, the series closed. The README opens with version 5, scored once,
+  and its table of findings gains one row. The package is unchanged.
+
 ## 0.11.0 (20 November 2026)
 
 Four records under rules hashed before them. On 17 November 2026 ibm_fez's qubit 143 read TWO FIXED FREQUENCIES on a fifth date, with a split of 44.99 kHz against 44.70 to 44.97 kHz on three October dates, and every monitor span read SHARED. The desk model Sandhi, at version 4.1, was scored on its first design twice, on 21 October and 17 November, with its bets unchanged and the first scorecard's digest posted before the second run; on the second run one family of its bets, the emissions, counted against it. A survey of ibm_fez's readout on 16 November read MIXED against the published table, where on 15 October the published errors had sat above the measured ones on 105 of 156 qubits; the series is open. On ibm_kingston, of two qubits that read two lines on 17 October, one could not be given a word for its readout error and the other read NOT CONFIRMED ON A LATER DATE, with a shared state faster than a sweep of about 6 ms could time. Three probes of a second provider's route are published as records. IBM Quantum Support reproduced the two-line result on qubit 143; this does not indicate collaboration with or endorsement by IBM. No cause is named.
