@@ -1684,6 +1684,114 @@ def diagram_duties_by_span_t20(out: Path):
     save(fig, out, "duties-by-span-143-t20")
 
 
+def diagram_split_by_date_t22(out: Path):
+    """Finding 34: qubit 143's split δ on the five dates its scan ran (test 7, test 11 on days 2 and 3, tests 20 and
+    22), each from its own record, with the 90% interval of its deciding bootstrap. The dates are categories, not to
+    scale. Finding 31's figure of four dates is left as it was published."""
+    scans = [
+        ("16 October\ntest 7", archive.load("ibm_fez/t7-ramsey-xy.json")["archived"]["analysis"]),
+        (
+            "17 October\ntest 11, day 2",
+            archive.load("ibm_fez/t11-day2-monitor.json")["archived"]["analysis"]["jobs"]["1"],
+        ),
+        (
+            "19 October\ntest 11, day 3",
+            archive.load("ibm_fez/t11-day3-monitor.json")["archived"]["analysis"]["jobs"]["1"],
+        ),
+        ("17 November\ntest 20", archive.load("ibm_fez/t20-fifth-date.json")["archived"]["analysis"]["jobs"]["1"]),
+        ("17 December\ntest 22", archive.load("ibm_fez/t22-sixth-date.json")["archived"]["analysis"]["jobs"]["2"]),
+    ]
+    fig, ax = plt.subplots(figsize=(8.4, 4.0))
+    for i, (_name, rec) in enumerate(scans):
+        d, lo, hi = _scan_split(rec)
+        colour = SERIES_2 if i == len(scans) - 1 else SERIES_1
+        ax.errorbar(
+            [i], [d], yerr=[[d - lo], [hi - d]], fmt="o", ms=6, color=colour, ecolor=colour, elinewidth=1.3, capsize=4
+        )
+        ax.text(i + 0.12, d, f"{d:.2f} kHz\n({lo:.2f} to {hi:.2f})", fontsize=8, color=INK, va="center")
+    ax.set_xticks(range(len(scans)))
+    ax.set_xticklabels([n for n, _ in scans], fontsize=8.5)
+    ax.set_xlim(-0.4, len(scans) - 0.1)
+    ax.set_ylim(44.5, 45.2)
+    ax.set_ylabel("δ, half the split (kHz)")
+    ax.yaxis.grid(True, color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_title(
+        "Qubit 143: the split on five dates, with its 90% interval", loc="left", fontsize=10.5, color=INK, pad=38
+    )
+    ax.text(
+        0.0,
+        1.02,
+        "ibm_fez; each point is P's δ from test 7's analysis of that date's scan, each bar its bootstrap's 90% "
+        "interval.\nThe dates are not to scale.",
+        fontsize=8.5,
+        color=INK_2,
+        va="bottom",
+        transform=ax.transAxes,
+    )
+    save(fig, out, "split-by-date-143-t22")
+
+
+def diagram_duties_by_span_t22(out: Path):
+    """Finding 34: the duty of each monitor span of test 22 (17 December 2026) as Sandhi version 5's card reads it,
+    with the sd the card prints beside each: M0 before the scan, then M1 and M2. The span that was not read is drawn
+    open; the duty bet's bounds for a span are dotted, and the mean of the five read spans of M1 and M2 is dashed."""
+    import json
+
+    card = json.loads((archive.data_dir() / "desk" / "sandhi" / "v5" / "sandhi-v5-card-t22.json").read_text())
+    rows = card["m0_spans"] + card["monitor_spans"]
+    labels = [("" if s["span"] else f"{s['job']}, ") + f"span {s['span']}" for s in rows]
+    fig, ax = plt.subplots(figsize=(8.4, 4.0))
+    lo, hi = (float(v) for v in card["rules"]["SPAN_DUTY"])
+    for y in (lo, hi):
+        ax.plot([-0.5, len(rows) - 0.5], [y, y], color=MUTED, lw=1.0, ls=(0, (1, 2)))
+    ax.text(len(rows) - 0.45, hi, f"span bounds\n{lo:.2f} to {hi:.2f}", fontsize=7.5, color=INK_2, va="center")
+    for i, s in enumerate(rows):
+        colour = SERIES_2 if s["job"] == "M0" else SERIES_1
+        face = colour if s["read"] else "white"
+        ax.errorbar(
+            [i],
+            [s["duty"]],
+            yerr=[s["duty_sd"]],
+            fmt="o",
+            ms=5,
+            color=colour,
+            mfc=face,
+            ecolor=colour,
+            elinewidth=1.1,
+            capsize=3,
+        )
+    read = [s["duty"] for s in card["monitor_spans"] if s["read"]]
+    mean = float(np.mean(read))
+    ax.plot([2.7, len(rows) - 0.7], [mean, mean], color=SERIES_1, lw=1.2, ls=(0, (4, 3)))
+    ax.text(len(rows) - 0.45, mean, f"mean of the\nfive read, {mean:.3f}", fontsize=7.5, color=INK, va="center")
+    ax.set_xticks(range(len(rows)))
+    ax.set_xticklabels(labels, rotation=30, ha="right", fontsize=8)
+    ax.set_xlim(-0.5, len(rows) + 1.2)
+    ax.set_ylim(0.1, 0.6)
+    ax.set_ylabel("duty in the high state")
+    ax.yaxis.grid(True, color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_title(
+        "Qubit 143 on 17 December 2026: the duty of each monitor span, as version 5's card reads it",
+        loc="left",
+        fontsize=10.5,
+        color=INK,
+        pad=38,
+    )
+    ax.text(
+        0.0,
+        1.02,
+        "ibm_fez, test 22; M0 before the scan, M1 and M2 after it; bars, the sd the card prints beside each duty;"
+        "\nopen, the span that was not read, which enters no bet.",
+        fontsize=8.5,
+        color=INK_2,
+        va="bottom",
+        transform=ax.transAxes,
+    )
+    save(fig, out, "duties-by-span-143-t22")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parent / "diagrams")
@@ -1706,6 +1814,8 @@ def main(argv=None):
     diagram_duties_by_span(a.out)
     diagram_split_by_date(a.out)
     diagram_duties_by_span_t20(a.out)
+    diagram_split_by_date_t22(a.out)
+    diagram_duties_by_span_t22(a.out)
     print(f"wrote 18 diagrams (SVG and PNG) to {a.out}")
 
 

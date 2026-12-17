@@ -93,4 +93,29 @@ python -I -B score_model_01_v4_1.py \
   --predictions predictions-model-01-v4.1.json --out scorecard-t20.json
 ```
 
+## The record of test 22
+
+Test 22 (finding 34) was run under a rule posted before it, scored against Sandhi version 5's bets, which were posted before the rule. Its record is `data/ibm_fez/t22-sixth-date.json`, with its rule, `t22-rule.md`, its rulings, the report before the go, the hash check and the format check beside it; its per-shot arrays are named there by SHA-256 and not published. Rerunning it on hardware is a new measurement on a new date, as above. The circuits were built at commit b782d00 (v0.7.0); the scan, job 2, was read by test 7's analysis at the v0.11.0 release (commit 938cb4a), as test 20's job 1 was, with the seeds the record gives; the case in `tests/_reproduce.py` is "Test 22, qubit 143's scan on its sixth date".
+
+**Version 5's scorer,** by the rule's command (its section 7), from a folder holding `score_sandhi_v5.py` and the run's files, with `PACKAGE` a checkout of the repository at v0.11.0. The counts files, the fits file and the stamps file are in the record (`tests/_reuse_runs.py`'s `t22_scorer_inputs` writes them back under these names); the three monitors' per-shot arrays are not published. It wrote `data/desk/sandhi/v5/sandhi-v5-card-t22.json`.
+
+```bash
+python3 score_sandhi_v5.py --src PACKAGE/src --stamps stamps-t22.json --out sandhi-v5-card-t22.json \
+  --scan counts-t22-job2.json fits-t22-job2.json --scan-job 2 \
+  --m1 counts-t22-job3.json shots-t22-job3.npz \
+  --m2 counts-t22-job4.json shots-t22-job4.npz \
+  --m0 counts-t22-job1.json shots-t22-job1.npz
+```
+
+`python3 score_sandhi_v5.py --worked-cases` runs the scorer's worked cases without the arrays. With the arrays in a folder named by `MANACITRA_SHOTS`, `pytest tests/test_sandhi.py` runs the command above on the inputs written back from the record and compares the card with the published one.
+
+**Version 4.1's scorer, for the carried outcomes,** as test 22's report gives the command, with the scorer and its bets named by their file names alone, as above. It wrote `data/desk/sandhi/v4.1/scorecard-v41-t22.json`.
+
+```bash
+python -I -B score_model_01_v4_1.py \
+  --job job3,shots-t22-job3.npz,shots-t22-job3-meta.json,counts-t22-job3.json \
+  --job job4,shots-t22-job4.npz,shots-t22-job4-meta.json,counts-t22-job4.json \
+  --predictions predictions-model-01-v4.1.json --out scorecard-v41-t22.json
+```
+
 Back to the [README](../README.md).
