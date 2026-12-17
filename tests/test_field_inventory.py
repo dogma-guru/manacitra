@@ -292,7 +292,7 @@ def test_the_marked_fields_are_exactly_the_intended_ones():
     283 interval fields of Kickoffs 43 to 47, (Amendment A19) Kickoff 48's 75, (Amendment A22) Kickoffs 49 to 53's
     336, (Amendment A23) Kickoffs 54 and 55's 147, (Amendment A24) Kickoffs 56 to 62's 385, (Amendment A25) test 7's
     32, (Amendment A27) test 11's job 1's 26, (Amendment A28) day 3's 30 and (Amendment A29) test 20's job 1's
-    40 and test 21's job 1's 15, enumerated below."""
+    40 and test 21's job 1's 15 and (Amendment A30) test 22's job 2's 38, enumerated below."""
     marked = {
         (g["file"], f, o["compare"])
         for groups in load_inventory()["cases"].values()
@@ -331,10 +331,11 @@ def test_the_marked_fields_are_exactly_the_intended_ones():
         | A27_MARKED
         | A28_MARKED
         | A29_MARKED
+        | A30_MARKED
     )
     assert (len(shots), len(boot), len(REUSE_MARKED), len(WAIT_TEST_MARKED)) == (9, 19, 283, 75)
     assert (len(A22_MARKED), len(A23_MARKED), len(A24_MARKED), len(A25_MARKED)) == (336, 147, 385, 32)
-    assert (len(A27_MARKED), len(A28_MARKED), len(A29_MARKED)) == (26, 30, 55)
+    assert (len(A27_MARKED), len(A28_MARKED), len(A29_MARKED), len(A30_MARKED)) == (26, 30, 55, 38)
 
 
 def _reuse_marked() -> set:
@@ -896,3 +897,12 @@ WAIT_TEST_MARKED = _wait_test_marked()
 A22_MARKED = _a22_marked()
 A23_MARKED = _a23_marked()
 A24_MARKED = _a24_marked()
+
+
+# Amendment A30: test 22's scan is job 2 and is read by test 7's analysis, as test 20's job 1 was. Its 38 marked fields
+# are test 20's, at jobs/2; test 22's record has no span readings of A26, so those two are not among them.
+A30_MARKED = {
+    ("ibm_fez/t22-sixth-date.json", "archived/analysis/jobs/2/" + f[len(J1) :], "resampled-shots")
+    for file, f, _ in A29_MARKED
+    if file == "ibm_fez/t20-fifth-date.json" and "span_readings_A26" not in f
+}

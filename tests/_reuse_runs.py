@@ -4541,3 +4541,76 @@ def scorecard_t17_differences(card: dict, calibration: dict) -> list:
     if lr["probability"] != r["lr_probability"]:
         diff.append("likelihood probability")
     return diff
+
+
+def _readout_143(d: dict) -> dict:
+    """A job's readout on 143 from its four readout circuits, as test 22's analyse_t22_scan.py wrote it: P(1|0) from the
+    P10 circuits and P(0|1) from the P01 circuits, each with its shots pooled, and e their mean."""
+    out = {}
+    for k in ("P10", "P01"):
+        xs = [
+            (sum(v for key, v in c.items() if key[-1] == "1"), n)
+            for lab, c, n in zip(d["labels"], d["counts"], d["shots"])
+            if lab["circuit"] == k
+        ]
+        o, n = sum(x[0] for x in xs), sum(x[1] for x in xs)
+        p1 = o / n
+        out[k] = {"P1": p1, "se": math.sqrt(p1 * (1 - p1) / n), "n": n, "per_circuit": [x[0] / x[1] for x in xs]}
+    p10, p01 = out["P10"]["P1"], 1 - out["P01"]["P1"]
+    return {"P1_given_0": p10, "P0_given_1": p01, "e": (p10 + p01) / 2, "circuits": out}
+
+
+def t22_scan(rec: dict, seeds: dict) -> dict:
+    """Test 22's scan, job 2 (finding 34, A30): test 7's analysis as test 20's job 1 was analysed, by the functions the
+    run used (t7_ramsey_xy, t7_readings, t7_spans) with the run's seeds, less test 20's word for the date, its per span
+    weights, R0 and the antiphase note (test 22's ruling 4); the readout from the job's four readout circuits; and this
+    scan's split and weight with their intervals."""
+    d = _t11_job(rec, 2)
+    rows = []
+    for r in rec["calibration_record"]["stamps"]:
+        if r["kind"].startswith("job 2 "):
+            rows.append({**r, "kind": r["kind"][len("job 2 ") :]})
+    doc = {**d, "timestamps": rec["jobs"]["2"]["timestamps"], "calibration_record": {"stamps": rows}}
+    analysis, _ = t7_ramsey_xy(doc, seeds)
+    readings = t7_readings(doc, analysis, seeds)
+    sp = rec["jobs"]["2"]["execution_metadata"]["execution_spans"]
+    dec, P = analysis["deciding"], analysis["fits"]["P"]["params"]
+    return {
+        "package_verdict": analysis["verdict"],
+        "analysis": analysis,
+        "readings_after_the_data": readings,
+        "this_scan": {
+            "delta_kHz": P["delta_MHz"] * 1e3,
+            "delta_ci90_kHz": dec["delta_ci90_kHz"],
+            "split_2delta_kHz": 2 * P["delta_MHz"] * 1e3,
+            "b": P["b"],
+            "b_ci90": dec["b_ci90"],
+            "held_out_error_S": dec["held_out_error_S"],
+            "held_out_error_P": dec["held_out_error_P"],
+        },
+        "spans_derived": t7_spans({"spans": sp, "n_positions": len(d["labels"])}),
+        "readout": _readout_143(d),
+    }
+
+
+def t22_scorer_inputs(rec: dict, folder) -> None:
+    """Amendment A30: the inputs that Sandhi version 5's scorer read on test 22, written back from the record into
+    `folder` under their hand-back names: each job's counts file (its metadata, its labels, shots and counts; the
+    scan's labels, which the counts file writes without their job, as fetched), the scan's fits file and the stamps
+    file. The scorer reads them as JSON; the per-shot arrays are not published and come from MANACITRA_SHOTS."""
+    import json as _json
+    from pathlib import Path as _Path
+
+    folder = _Path(folder)
+    for j, job in rec["jobs"].items():
+        idx = [k for k, lab in enumerate(rec["labels"]) if lab["job"] == int(j)]
+        labels = [rec["labels"][k] for k in idx]
+        if j == "2":
+            labels = [{k: v for k, v in lab.items() if k != "job"} for lab in labels]
+        out = {"meta": job["built_from"], "job": int(j), "job_id": job["job_id"], "backend": rec["meta"]["processor"]}
+        out |= {"qubit": rec["meta"]["qubit"], "dt_s": rec["meta"]["dt_s"]}
+        out |= {k: v for k, v in job.items() if k not in ("name_in_the_bets_file", "tag", "positions", "built_from")}
+        out |= {"labels": labels, "shots": [rec["shots"][k] for k in idx], "counts": [rec["counts"][k] for k in idx]}
+        (folder / f"counts-t22-job{j}.json").write_text(_json.dumps(out))
+    (folder / "fits-t22-job2.json").write_text(_json.dumps(rec["archived"]["analysis"]))
+    (folder / "stamps-t22.json").write_text(_json.dumps(rec["calibration_record"]["stamps_file"]))

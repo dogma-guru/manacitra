@@ -2853,6 +2853,27 @@
    "archived/job1/qubits/11/bootstrap_regenerated_equals_ramsey_xy_fit": "the run's per-qubit record beside the verdict (published values, the copies check, the weight in execution order, its own bootstrap check, timing), not recomputed in A29",
    "archived/job1/qubits/95/bootstrap/percentiles_5_50_95/tau_prime_us": "a fit or bootstrap field of job 1: it reproduces exactly under the run's seeds on macOS and moves by up to 23.7 over 40 other seeds of the three random streams (S's and P's random starts, the bootstrap), past the 5·10⁻⁴ under which A29 marks a field for comparison at 10⁻³; finding 33 quotes it from the archive, checked by tests/test_readme_numbers.py",
    "archived/job1/qubits/95/bootstrap_regenerated_equals_ramsey_xy_fit": "the run's per-qubit record beside the verdict (published values, the copies check, the weight in execution order, its own bootstrap check, timing), not recomputed in A29"
+  },
+  "ibm_fez/t22-sixth-date.json": {
+   "meta": "record metadata (provenance: the sources and scripts by SHA-256, the job IDs, the rule and its issue, the bets' issue, the arrays named by SHA-256 and not published, the files beside, the one replacement): not a statistic",
+   "labels": "each position's label as the run fetched it, with its job: input",
+   "shots": "each position's shots: input",
+   "counts": "the counts as fetched: input",
+   "jobs": "each job's record: its ID, its name in the bets file, tag, built_from, waits, IBM's times and recorded options, the stamps at submission and after fetch, and the result's execution metadata: a record of the run, not a statistic",
+   "per_shot_results": "each job's per-shot array named by its SHA-256 (not published) and the provider's result metadata fetched beside it: input and provenance",
+   "calibration_record": "every read of the published calibration stamp by the run, with 143's published values, and the stamps file the scorer read: a record",
+   "source_code": "the run's code as verbatim lines of the scripts as run, named by their SHA-256: a record, not a statistic",
+   "archived/scorers": "Test 22's record (A30): the two scorers' records (versions, start time, digests before and after, logs, the files checks) and where their cards are published; the cards are checked in tests/test_sandhi.py: a record",
+   "archived/rehearsal": "Test 22's record (A30): the rehearsal's outputs (t22-rule.md section 12), on test 20's files, which are among the dates the bets were drawn from, so they check the code and score nothing: a record",
+   "archived/analysis/meta": "the fits file's own header: the script's SHA-256, the commit, the seeds, the counts file it read by SHA-256 and the time: provenance",
+   "archived/analysis/jobs/2/job_id": "the job's provider ID: provenance",
+   "archived/analysis/jobs/2/backend": "the processor the fits file names (format check 8): provenance",
+   "archived/analysis/jobs/2/qubit": "the qubit the fits file names (format check 8): provenance",
+   "archived/analysis/jobs/2/code": "the release, commit, version string, wait.py's SHA-256 and the functions the run used: provenance",
+   "archived/analysis/jobs/2/seeds": "test 20's start seeds with test 22's bootstrap seed: input",
+   "archived/analysis/jobs/2/bootstrap_meta": "the bootstrap's seed, draws, names and point fits as recorded: its draws are compared through analysis/bootstrap percentiles",
+   "archived/analysis/jobs/2/beside_earlier_scans": "the four earlier scans' split and weight as their own fits files give them, each file named by its SHA-256: copies of fields compared in their own records (tests 7, 11 and 20)",
+   "archived/analysis/jobs/2/beside_16_october_archived": "test 7's archived analysis of 16 October, copied beside: compared in test 7's own record"
   }
  }
 }
