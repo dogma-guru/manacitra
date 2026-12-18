@@ -1,0 +1,8 @@
+15 October: median |measured asymmetry| 0.0035; median |published asymmetry| 0.0699
+1 the formula holds | {'BETTER THAN A CONSTANT': 100} | one qubit decides: 0
+2 the bias is the asymmetries dealt to other qubits | {'NOT SEPARATED FROM A CONSTANT': 3, 'WORSE THAN A CONSTANT': 97} | one qubit decides: 2
+3 no bias at all | {'WORSE THAN A CONSTANT': 100} | one qubit decides: 0
+4 the formula plus an independent part, sd 0.006 | {'BETTER THAN A CONSTANT': 100} | one qubit decides: 0
+5 the formula plus an independent part, sd 0.02 | {'BETTER THAN A CONSTANT': 97, 'NOT SEPARATED FROM A CONSTANT': 3} | one qubit decides: 25
+6 half the formula | {'WORSE THAN A CONSTANT': 100} | one qubit decides: 0
+7 the formula holds; the prediction is 15 October's published table | {'WORSE THAN A CONSTANT': 100}
