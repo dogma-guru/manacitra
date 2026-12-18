@@ -7362,9 +7362,13 @@ def test_finding_35_the_record():
         for qq in tabs[0]["qubits"]
     )
     assert len(tabs[0]["qubits"]) == 156
+    first_poll = next(r for r in rows if r["kind"] == "job A poll")
+    assert first_poll["stamp_utc"] == "2026-12-17T21:45:58Z" and _utc(new["stamp_utc"]) < _utc(sub_a := m["utc"])
+    assert sub_a == fet["A"]["timestamps"]["created"]
     assert (
-        "A new stamp, 22:14:14 UTC, was returned at the poll of 22:33:14, after job A had finished and before its fetch"
-        in item
+        "A new stamp was first returned at the poll of 22:33:14, after job A had finished and before its fetch; its "
+        "table was saved too. It carries the time 22:14:14 UTC, earlier than job A's submission, though the reads at "
+        "job A's build, at its submission and at its first poll returned 21:45:58." in item
     )
     assert "on all 156 qubits, so the word against the other table is the same" in item
 

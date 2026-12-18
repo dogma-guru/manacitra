@@ -159,7 +159,7 @@ the README are rounded to the nearest minute.
 - **17 December, test 23.**
   - Test 23 ran on ibm_fez on 17 December 2026, two jobs submitted at 22:28 and 22:33 UTC, with one calibration stamp returned after job A finished and before its fetch.
   - `ibm_fez/t23-rule.md` is its rule and `ibm_fez/analyse_t23.py` its analysis, each published byte for byte as written before the run; the record's `meta.rule` gives each file's SHA-256 and the public issue that carried both before the run (issue 86).
-  - Beside the record are its hash check, rulings, the report before the go, and the desk check written with its rule and its output (`hash-check-t23.md`, `rulings-t23.md`, `prego-report-t23.md`, `desk-check-t23-mantri.py`, `desk-check-t23-mantri.out.txt`), byte for byte.
+  - Beside the record are its hash check, rulings, the report before the go, and the desk check written with its rule and its output (`hash-check-t23.md`, `rulings-t23.md`, `prego-report-t23.md`, `desk-check-t23-mantri.py`, `desk-check-t23-mantri.out.txt`), byte for byte, but for one replacement in the hash check, which the record's `meta.replacements` gives with both SHA-256 values.
   - `desk/t23/` holds the rule's made-up job for the rehearsal, the card the analysis gives on it and the script that made the job (`t23-rehearsal-input.json`, `t23-rehearsal-expected.json`, `make_rehearsal_t23.py`), byte for byte, the first two with the SHA-256 the rule's section 2 gives: inputs to a rehearsal, not a run record and not counts of any device.
   - The raw results of test 23 are not published: the record names each by its SHA-256.
 - **The desk model Sandhi.**
@@ -337,7 +337,7 @@ Nothing in the counts or the analyses.
   - Each script is kept as test 20's were, every top-level statement whole unless it reads the account, names or reads an instance, or locates the author's working folders; left out whole, with their SHA-256: the scripts that read the instances' usage or name an instance, and the two earlier scripts left out at test 20 for their dollar figures.
   - Not copied: the hand-back's report, logs other than the scorers' records, and the per-shot arrays.
   - Version 4.1's scorecard for the carried outcomes is published beside the desk model's version 4.1, in `desk/sandhi/v4.1/`, each local path the scorer wrote written "[local path]"; version 5's four files and its card are as delivered.
-- From test 23 (Amendment A31): every file of the hand-back but its report, byte for byte or as content in the record; no login, instance name, path or figure was found in a copied file, so nothing was replaced.
+- From test 23 (Amendment A31): every file of the hand-back but its report, byte for byte or as content in the record; no login, instance name, path or figure was found in a copied file. One replacement was made: in `hash-check-t23.md` the repository is written with its address, once, and the record's `meta.replacements` gives both SHA-256 values.
   - Left out of the records: the snapshot files' names, as test 22's record left them out.
   - Each script is kept as test 22's were; left out whole, with their SHA-256: the scripts that read the instance's usage or allowance or name an instance, and three earlier scripts imported by the build, two of them left out at tests 20 and 22 for their dollar figures.
   - Not copied: the hand-back's report, and the raw results.
