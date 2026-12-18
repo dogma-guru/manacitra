@@ -1,0 +1,139 @@
+{
+ "tolerance_deg": 8.0,
+ "draws": 1000000,
+ "seed": 20261217,
+ "numpy": "2.5.3",
+ "record": {
+  "date_means_deg": {
+   "17 Oct": -1.6940714170780329,
+   "19 Oct": 1.2725779669475727,
+   "17 Nov": 2.218459244419454
+  },
+  "within_date_sd_deg": 1.4421544802803157,
+  "largest_abs_deg": 5.883026686849462,
+  "mean_abs_deg": 1.7624962200045975,
+  "high_low_residual_correlation": 0.7688962224734068
+ },
+ "cases": [
+  {
+   "between_date_spread": "sample standard deviation of the three date means",
+   "spread_deg": 2.041388258676323,
+   "doubled": false,
+   "independent_residuals": 12,
+   "p_3_or_more": 0.00127,
+   "share_of_failures_with_offset_inside_tolerance": 0.931496062992126,
+   "p_4_or_more": 0.00062,
+   "p_all_12": 1e-06
+  },
+  {
+   "between_date_spread": "sample standard deviation of the three date means",
+   "spread_deg": 2.041388258676323,
+   "doubled": false,
+   "independent_residuals": 6,
+   "p_3_or_more": 0.001186,
+   "share_of_failures_with_offset_inside_tolerance": 0.9401349072512648,
+   "p_4_or_more": 0.001186,
+   "p_all_12": 9e-06
+  },
+  {
+   "between_date_spread": "sample standard deviation of the three date means",
+   "spread_deg": 4.082776517352646,
+   "doubled": true,
+   "independent_residuals": 12,
+   "p_3_or_more": 0.096345,
+   "share_of_failures_with_offset_inside_tolerance": 0.4780009341429239,
+   "p_4_or_more": 0.079513,
+   "p_all_12": 0.013042
+  },
+  {
+   "between_date_spread": "sample standard deviation of the three date means",
+   "spread_deg": 4.082776517352646,
+   "doubled": true,
+   "independent_residuals": 6,
+   "p_3_or_more": 0.088638,
+   "share_of_failures_with_offset_inside_tolerance": 0.44511383379588887,
+   "p_4_or_more": 0.088638,
+   "p_all_12": 0.01891
+  },
+  {
+   "between_date_spread": "root mean square of the three date means about zero",
+   "spread_deg": 1.7711478450684015,
+   "doubled": false,
+   "independent_residuals": 12,
+   "p_3_or_more": 0.000234,
+   "share_of_failures_with_offset_inside_tolerance": 0.9786324786324786,
+   "p_4_or_more": 9.7e-05,
+   "p_all_12": 0.0
+  },
+  {
+   "between_date_spread": "root mean square of the three date means about zero",
+   "spread_deg": 1.7711478450684015,
+   "doubled": false,
+   "independent_residuals": 6,
+   "p_3_or_more": 0.000276,
+   "share_of_failures_with_offset_inside_tolerance": 0.9746376811594203,
+   "p_4_or_more": 0.000276,
+   "p_all_12": 2e-06
+  },
+  {
+   "between_date_spread": "root mean square of the three date means about zero",
+   "spread_deg": 3.542295690136803,
+   "doubled": true,
+   "independent_residuals": 12,
+   "p_3_or_more": 0.055974,
+   "share_of_failures_with_offset_inside_tolerance": 0.5758030514167292,
+   "p_4_or_more": 0.043528,
+   "p_all_12": 0.004289
+  },
+  {
+   "between_date_spread": "root mean square of the three date means about zero",
+   "spread_deg": 3.542295690136803,
+   "doubled": true,
+   "independent_residuals": 6,
+   "p_3_or_more": 0.0509,
+   "share_of_failures_with_offset_inside_tolerance": 0.5411198428290767,
+   "p_4_or_more": 0.0509,
+   "p_all_12": 0.00718
+  },
+  {
+   "between_date_spread": "standard deviation dividing by three",
+   "spread_deg": 1.666786533555222,
+   "doubled": false,
+   "independent_residuals": 12,
+   "p_3_or_more": 0.00011,
+   "share_of_failures_with_offset_inside_tolerance": 0.9727272727272728,
+   "p_4_or_more": 4e-05,
+   "p_all_12": 0.0
+  },
+  {
+   "between_date_spread": "standard deviation dividing by three",
+   "spread_deg": 1.666786533555222,
+   "doubled": false,
+   "independent_residuals": 6,
+   "p_3_or_more": 0.000122,
+   "share_of_failures_with_offset_inside_tolerance": 0.9918032786885246,
+   "p_4_or_more": 0.000122,
+   "p_all_12": 0.0
+  },
+  {
+   "between_date_spread": "standard deviation dividing by three",
+   "spread_deg": 3.333573067110444,
+   "doubled": true,
+   "independent_residuals": 12,
+   "p_3_or_more": 0.042948,
+   "share_of_failures_with_offset_inside_tolerance": 0.6147434106361181,
+   "p_4_or_more": 0.032733,
+   "p_all_12": 0.002552
+  },
+  {
+   "between_date_spread": "standard deviation dividing by three",
+   "spread_deg": 3.333573067110444,
+   "doubled": true,
+   "independent_residuals": 6,
+   "p_3_or_more": 0.038854,
+   "share_of_failures_with_offset_inside_tolerance": 0.5838266330364956,
+   "p_4_or_more": 0.038854,
+   "p_all_12": 0.004472
+  }
+ ]
+}

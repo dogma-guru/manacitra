@@ -2182,6 +2182,7 @@ T19_DATE1 = "ibm_fez/t19-readout-date1.json"
 T20_RUN = "ibm_fez/t20-fifth-date.json"
 T21_RUN = "ibm_kingston/t21-two-qubits.json"
 T20_WORDS = ("CONFIRMED ON THE FIFTH DATE", "NOT CONFIRMED ON THE FIFTH DATE")
+T22_RUN = "ibm_fez/t22-sixth-date.json"
 
 
 @cache
@@ -2199,6 +2200,12 @@ def t20_recomputed() -> tuple[dict, dict]:
     doc = reuse_doc(T20_RUN)
     j1 = reuse.t11_job1(doc, doc["archived"]["analysis"]["jobs"]["1"]["seeds"], T20_WORDS)
     return j1, reuse.monitor_per_shot_read(doc["archived"]["per_shot_read"], ("job2", "job3"), middle=False)
+
+
+@cache
+def t22_recomputed() -> dict:
+    doc = reuse_doc(T22_RUN)
+    return reuse.t22_scan(doc, doc["archived"]["analysis"]["jobs"]["2"]["seeds"])
 
 
 @cache
@@ -2294,6 +2301,28 @@ def t21():
     return rows, leaves
 
 
+def t22():
+    """Test 22, qubit 143's scan on its sixth date (finding 34): job 2's fits, held-out errors, bootstrap, verdict and
+    readings by the functions test 20's job 1 was read with, with the run's seeds (S 7302, P 7303, bootstrap 22304, T
+    7305, periodogram 7306), its split and weight, the spans the provider recorded and its readout, from the counts
+    (Amendment A30). The bets' card is checked in tests/test_sandhi.py."""
+    m = t22_recomputed()
+    docs = {T22_RUN: reuse_doc(T22_RUN)}
+    leaves = compare(
+        "Test 22, qubit 143's scan on its sixth date", {T22_RUN: {"archived": {"analysis": {"jobs": {"2": m}}}}}, docs
+    )
+    a = docs[T22_RUN]["archived"]["analysis"]["jobs"]["2"]
+    P = a["analysis"]["fits"]["P"]["params"]
+    rows = _rows(
+        lambda: [
+            ("verdict", a["package_verdict"], m["package_verdict"]),
+            ("job 2, delta (MHz)", P["delta_MHz"], m["analysis"]["fits"]["P"]["params"]["delta_MHz"]),
+            ("job 2, b", P["b"], m["analysis"]["fits"]["P"]["params"]["b"]),
+        ]
+    )
+    return rows, leaves
+
+
 def p11_from(counts, n_pairs):
     from manacitra.keptshare import p11_from_bitstrings
 
@@ -2365,6 +2394,7 @@ CASES = {
     "Test 19, date 1 of the readout series": t19_date1,
     "Test 20, qubit 143 on a fifth date": t20,
     "Test 21, job 1 on qubits 11 and 95": t21,
+    "Test 22, qubit 143's scan on its sixth date": t22,
 }
 
 #: The acceptance bar as the kickoff states it (the other cases are reproduced too)
@@ -2413,4 +2443,5 @@ REQUIRED = {
     "Test 19, date 1 of the readout series": "MIXED",
     "Test 20, qubit 143 on a fifth date": "CONFIRMED ON THE FIFTH DATE",
     "Test 21, job 1 on qubits 11 and 95": "NOT CONFIRMED ON A LATER DATE",
+    "Test 22, qubit 143's scan on its sixth date": "TWO FIXED FREQUENCIES",
 }

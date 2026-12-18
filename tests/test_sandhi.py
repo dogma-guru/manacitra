@@ -217,7 +217,7 @@ def test_versions_4_and_4_1_are_published_as_delivered(version):
         h = _sha(p)
         name = p.name
         row = next(line for line in readme.splitlines() if line.startswith(f"| `{version}/{name}` |"))
-        if name.startswith("scorecard-t"):  # from the tests' hand-backs, not the model's runs
+        if name.startswith("scorecard-"):  # from the tests' hand-backs, not the model's runs (A30: "scorecard-v41-t22")
             hashes = re.findall(r"`([0-9a-f]{64})`", row)
             assert h == hashes[-1] and (len(hashes) == 2 or row.endswith("| the same |")), name
             continue
@@ -399,3 +399,154 @@ def test_the_d1_scorecards_family_counts(test, families, lr):
         row = next(line for line in readme.splitlines() if line.startswith("| `v4.1/scorecard-t18.json` |"))
         assert f"| `{T18_SCORECARD_POSTED}` | `{_sha(ROOT / 'v4.1' / 'scorecard-t18.json')}` |" in row
         assert "issues/71#issuecomment-6888107307" in readme
+
+
+#: Amendment A30: version 5's four files, fixed by their digests in issue 84 before test 22's rule was written
+V5 = ROOT / "v5"
+V5_POSTED = {
+    "sandhi-v5-bets.md": "9f17afe92a4599ed6df3cdeea1ad09aa36b1676e5fd5ed3aaf09445644a4fbf1",
+    "score_sandhi_v5.py": "dba41080b7369a088de5f9bd51c6a1bc7de2b4030b8f3f7eb3e160ecbceb5241",
+    "sandhi-v5-bets-direction-simulation.py": "4bd082362206bd8e80d57c30a3dcfcfdde3206d445c5d6b802d2834ac248a83c",
+    "sandhi-v5-bets-direction-simulation.json": "affbbe58e661fe1c97115754b756e4a6e4568c55329f7e331237282b058e176b",
+}
+V5_CARD = "67c58ade421d446234ef477784c6b6a5785ab0cfd6f1cfdeafce52ec733a6d95"
+
+
+def test_version_5_is_published_as_fixed():
+    """Amendment A30, section 1: the four files of version 5 carry the digests issue 84 posted and its own
+    sandhi-v5-SHA256SUMS lists, byte for byte; the card is test 22's as the scorer wrote it; the folder holds nothing
+    else but its README, which names every digest and the issue."""
+    assert _sums_of(V5 / "sandhi-v5-SHA256SUMS") == V5_POSTED
+    for name, h in V5_POSTED.items():
+        assert _sha(V5 / name) == h, name
+    assert _sha(V5 / "sandhi-v5-card-t22.json") == V5_CARD
+    names = {p.name for p in V5.iterdir() if p.is_file() and not archive.is_bundle(p)}
+    assert names == set(V5_POSTED) | {"sandhi-v5-SHA256SUMS", "sandhi-v5-card-t22.json", "README.md"}
+    readme = (V5 / "README.md").read_text()
+    assert "[issue 84](https://github.com/dogma-guru/manacitra/issues/84)" in readme
+    assert all(h in readme for h in (*V5_POSTED.values(), V5_CARD, _sha(V5 / "sandhi-v5-SHA256SUMS")))
+
+
+def test_version_5s_worked_cases():
+    """Amendment A30, section 3: the scorer's worked cases, run as the bets file gives them (`--worked-cases`; not
+    `--grid`), end with exit code 0."""
+    import subprocess
+    import sys
+
+    r = subprocess.run(
+        [sys.executable, "-I", str(V5 / "score_sandhi_v5.py"), "--worked-cases"], capture_output=True, text=True
+    )
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+
+
+def test_version_5s_card_on_test_22():
+    """Amendment A30, section 3: the words and counts finding 34 quotes, read from the card and recounted from its
+    spans: ten directions within 8 degrees, the largest 3.870, mean signed -1.643; five spans' duties from 0.276 to
+    0.380, mean 0.3284; the gap 0.5375 less 0.3284; the first monitor's duty 0.343; one span not read; the scan's word
+    and its lines' places less 17 November's."""
+    c = json.loads((V5 / "sandhi-v5-card-t22.json").read_text())
+    tol = float(c["rules"]["TOL_DEG"])
+    placed = [s for s in c["monitor_spans"] if s["set_against_the_scan"]]
+    diffs = [p["diff_deg"] for s in placed for p in s["placed"].values() if p["direction_read"]]
+    b1 = c["bet_3_1_direction"]
+    assert (b1["word"], b1["comparisons"], b1["misses"], b1["counts_against"]) == ("HOLDS", 10, 0, False)
+    assert len(diffs) == 10 and sum(abs(d) > tol for d in diffs) == 0 and tol == 8
+    assert round(max(map(abs, diffs)), 3) == round(b1["largest_abs"], 3) == 3.870
+    assert round(sum(diffs) / 10, 3) == round(b1["mean_signed"], 3) == -1.643
+    read = [s["duty"] for s in c["monitor_spans"] if s["read"]]
+    b2 = c["bet_3_2_duty"]
+    assert (b2["word"], b2["spans"], b2["spans_outside"], b2["mean_outside"]) == ("HOLDS", 5, 0, False)
+    assert (min(read), max(read), round(sum(read) / 5, 4), round(b2["mean"], 4)) == (0.276, 0.38, 0.3284, 0.3284)
+    (skipped,) = [s for s in c["monitor_spans"] if not s["read"]]
+    assert (skipped["job"], skipped["span"], round(skipped["separation"], 3), skipped["duty"]) == (
+        "M2",
+        2,
+        0.508,
+        0.339,
+    )
+    b3 = c["bet_3_3_gap"]
+    assert (b3["word"], b3["counts_against"], c["rules"]["GAP_FLOOR"]) == ("HOLDS", False, "0.05")
+    assert (round(b3["w"], 4), round(b3["d"], 4), round(b3["gap"], 4)) == (0.5375, 0.3284, 0.2091)
+    m0 = c["section_4_M0"]
+    z = [s["duty"] for s in c["m0_spans"] if s["read"]]
+    assert (m0["word"], m0["m0_spans_read"], round(sum(z) / 3, 3), round(m0["Z"], 3)) == (
+        "NEAR THE MONITORS",
+        3,
+        0.343,
+        0.343,
+    )
+    assert (round(m0["Z_less_d"], 4), round(m0["w_less_Z"], 4)) == (0.0146, 0.1945)
+    s = c["scan"]
+    assert (s["job_id"], s["package_word"], s["high_line"]) == (
+        "dci4t7cf4m3s73ccqssg",
+        "TWO FIXED FREQUENCIES",
+        "Delta0 - delta",
+    )
+    assert (round(s["high_less_17_nov"], 1), round(s["low_less_17_nov"], 1)) == (-27.9, -29.2)
+    assert c["stamps"]["changes_utc"] == ["2026-12-17T20:45:19+00:00"]
+
+
+def test_version_4_1s_scorecard_on_test_22():
+    """Amendment A30, section 3: version 4.1's scorecard on test 22's two monitors after the scan (the outcomes version
+    5 carries), recounted by the scorer's definitions as test 20's was: duty 0 misses of 12, correlation 0 of 24,
+    emissions 7 of 8 at a cutoff of 4. These are version 4.1's words, not version 5's. Its local paths are written
+    "[local path]", eight times, and the folder's README names the delivered and published digests."""
+    import _reuse_runs as rr
+
+    card = json.loads((ROOT / "v4.1" / "scorecard-v41-t22.json").read_text())
+    calib = json.loads((ROOT / "v4.1" / "scorecard-v41-t22.calibration.json").read_text())
+    families = {
+        "duty": (12, 0, 6, False),
+        "correlation": (24, 0, 9, False),
+        "emissions": (8, 7, 4, True),
+        "job_mean_duty_difference": (1, 0, None, None),
+    }
+    stored = {
+        f["family"]: (f["bets_scored"], f["misses"], f["smallest_miss_count_under_0p05"], f["counts_against"])
+        for f in card["families"]
+    }
+    assert stored == families
+    r = rr.scorecard_t17_recount(card, calib)
+    assert {f: (g["bets"], g["misses"], g["cutoff"], g["counts_against"]) for f, g in r["families"].items()} == families
+    assert rr.scorecard_t17_differences(card, calib) == []
+    assert card["prediction_sha256"] == POSTED_V4["v4.1"][1]["predictions-model-01-v4.1.json"]
+    assert (ROOT / "v4.1" / "scorecard-v41-t22.json").read_text().count('"[local path]"') == 8
+
+
+SHOTS = os.environ.get("MANACITRA_SHOTS")
+
+
+@pytest.mark.skipif(not SHOTS, reason="needs test 22's per-shot arrays, which are not published (MANACITRA_SHOTS)")
+def test_version_5s_scorer_reruns_test_22(tmp_path):
+    """Amendment A30, section 3: with test 22's three monitors' per-shot arrays (named by SHA-256 in the record), the
+    scorer run by the rule's command on the inputs written back from the record, against the package at the commit
+    given (MANACITRA_V5_SRC, the src/ folder of a checkout at v0.11.0; else this checkout's), writes the published
+    card. Each array is checked against its digest first."""
+    import shutil
+    import subprocess
+    import sys
+
+    import _reuse_runs as rr
+
+    rec = archive.load("ibm_fez/t22-sixth-date.json")
+    arrays = {a["file"]: a["sha256"] for a in rec["meta"]["arrays_not_published"]}
+    for j in (1, 3, 4):
+        name = f"shots-t22-job{j}.npz"
+        path = Path(SHOTS) / name
+        if not path.exists():
+            pytest.skip(f"{name} is not in MANACITRA_SHOTS")
+        assert _sha(path) == arrays[name]
+        shutil.copy(path, tmp_path / name)
+    rr.t22_scorer_inputs(rec, tmp_path)
+    shutil.copy(V5 / "score_sandhi_v5.py", tmp_path)
+    src = os.environ.get("MANACITRA_V5_SRC") or str(Path(archive.__file__).resolve().parents[1])
+    cmd = [sys.executable, "-I", "score_sandhi_v5.py", "--src", src, "--stamps", "stamps-t22.json"]
+    cmd += ["--out", "card.json", "--scan", "counts-t22-job2.json", "fits-t22-job2.json", "--scan-job", "2"]
+    cmd += ["--m1", "counts-t22-job3.json", "shots-t22-job3.npz", "--m2", "counts-t22-job4.json", "shots-t22-job4.npz"]
+    cmd += ["--m0", "counts-t22-job1.json", "shots-t22-job1.npz"]
+    r = subprocess.run(cmd, cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+    got = json.loads((tmp_path / "card.json").read_text())
+    want = json.loads((V5 / "sandhi-v5-card-t22.json").read_text())
+    got.pop("versions"), want.pop("versions")
+    assert got == want

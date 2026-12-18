@@ -4,7 +4,7 @@
 
 **Manacitra makes a map of a quantum processor's qubit pairs: which pairs keep a small, known difference and which lose it, and it uses the map to choose pairs for a job.** The name is the Sanskrit *māna* (measure) and *citra* (picture): *mānacitra*, the Hindi word for a map. The name is measure-picture, map; it says nothing about minds.
 
-**Contents:** [Who it is for](#who-it-is-for) · [Latest findings](#latest-findings-qubit-143-a-month-on) · [What it does](#what-it-does) · [Words used here](#words-used-here) · [Findings](#findings) · [Limits](#limits) · [The idea](#the-idea) · [Install and try it](#install-and-try-it) · [Reproducing the numbers](#reproducing-the-numbers) · [Documentation](#documentation) · [How to cite](#how-to-cite) · [Support](#support) · [Licence](#licence)
+**Contents:** [Who it is for](#who-it-is-for) · [Latest findings](#latest-findings-the-desk-models-version-5-scored-once) · [What it does](#what-it-does) · [Words used here](#words-used-here) · [Findings](#findings) · [Limits](#limits) · [The idea](#the-idea) · [Install and try it](#install-and-try-it) · [Reproducing the numbers](#reproducing-the-numbers) · [Documentation](#documentation) · [How to cite](#how-to-cite) · [Support](#support) · [Licence](#licence)
 
 ## Who it is for
 
@@ -12,9 +12,9 @@ Manacitra is for people who run work on shared quantum processors and want to ch
 
 **How Manacitra and Sandhi relate.** Manacitra measures; Sandhi forecasts. Manacitra is the Python package and its tests: it builds the circuits, reads the counts and, from the per-shot records, gives the quantities the findings report, such as a qubit's duty, its correlation time and the boundary words between execution spans. Sandhi is a desk model kept in [`data/desk/sandhi/`](data/desk/sandhi/README.md), outside the package: since version 4, a two-state model fitted on the desk to Manacitra's records and nothing else, with no hardware. Before a run, Sandhi's predictions for it are hashed and posted in a public issue; after the run, a scorer hashed with the predictions compares them with Manacitra's read of that run. Manacitra's measurements are the record; Sandhi's scorecards say how well a simple model of that record forecasts the next run, and a version that does not describe the record is set down in the open, as version 3 was. Neither names a cause.
 
-## Latest findings: qubit 143 a month on
+## Latest findings: the desk model's version 5, scored once
 
-On 17 November 2026, under rules hashed and posted before each run, ibm_fez's qubit 143 read CONFIRMED ON THE FIFTH DATE, two fixed frequencies with a split δ of 44.99 kHz against 44.70 to 44.97 kHz on three October dates, and every monitor span read SHARED ([finding 31](docs/findings.md#finding-31)). The desk model Sandhi's bets for its design D1, at version 4.1, were scored on 21 October and on 17 November, unchanged between the runs, and on the second run one family of them, the emissions, counted against the model. A survey of ibm_fez's readout on 16 November read MIXED against the published table, on the first date of a series that is open until 30 November ([finding 32](docs/findings.md#finding-32)). On ibm_kingston, qubit 11 got no word for its readout error and qubit 95 read NOT CONFIRMED ON A LATER DATE, with a shared state faster than a sweep of about 6 ms could time ([finding 33](docs/findings.md#finding-33)); no cause is named. Released as 0.11.0 on 20 November 2026.
+On 17 December 2026 ibm_fez's qubit 143 read TWO FIXED FREQUENCIES on the sixth date of its record, with a split δ of 44.65 kHz, under a rule hashed and posted before the run ([finding 34](docs/findings.md#finding-34)). The desk model Sandhi's version 5 made three bets about that run, fixed by digest in a public issue before the rule was written, and each read HOLDS: none counted against the model, and a monitor run before the scan read NEAR THE MONITORS. The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk, and one run is a record, not a calibration. Finding 27 gains a cross-reference to another group's public record of ibm_fez, and test 19's readout series closed with one date; no cause is named. To be released as 0.12.0.
 
 ## What it does
 
@@ -53,7 +53,7 @@ One sentence each. Each entry with a link is taken from the page it links to, wh
 
 ## Findings
 
-Thirty three findings, from runs on 5 October to 17 November 2026. Here the findings on one thread share a row, and each number links to its finding; each is given in full, with its caveats, in [`docs/findings.md`](docs/findings.md), which also has [the full table](docs/findings.md#the-findings-in-one-table), one row per finding. What has *not* been shown is there too.
+Thirty four findings, from runs on 5 October to 17 December 2026. Here the findings on one thread share a row, and each number links to its finding; each is given in full, with its caveats, in [`docs/findings.md`](docs/findings.md), which also has [the full table](docs/findings.md#the-findings-in-one-table), one row per finding. What has *not* been shown is there too.
 
 | thread | findings | where | where it stands | verdicts |
 |---|---|---|---|---|
@@ -71,6 +71,7 @@ Thirty three findings, from runs on 5 October to 17 November 2026. Here the find
 | 143 a month on, and the desk model's design D1 scored twice | [31](docs/findings.md#finding-31) | ibm_fez | On 17 November 2026 143's fringe read TWO FIXED FREQUENCIES on a fifth date, at a split of 44.99 kHz, and every monitor span of 21 October and 17 November read SHARED with NO CHANGE at every boundary; Sandhi version 4.1's D1 bets, unchanged, were scored on both runs, and on the second the emissions family counted against the model. | NOT SEEN; CONFIRMED ON THE FIFTH DATE; SHARED; NO CHANGE at eight of eight |
 | The published readout table on a new date | [32](docs/findings.md#finding-32) | ibm_fez | On 16 November 2026 the published readout error of ibm_fez sat above the measured one by the rule's margin on 4 of 156 qubits and below it on 13, where on 15 October it had sat above on 105; this is the first date of a series that is open. | MIXED |
 | Two kingston qubits on a faster clock | [33](docs/findings.md#finding-33) | ibm_kingston | A month on, qubit 11 got no word, its readout error above the rule's limit in every job, and qubit 95's fringe was not confirmed as two lines, with a state shared within each sweep that a sweep of about 6 ms could not time. | NOT CONFIRMED ON A LATER DATE; SHARED, FASTER THAN THE CLOCK and DUTY NOT READ |
+| The desk model's version 5, scored once | [34](docs/findings.md#finding-34) | ibm_fez | On 17 December 2026 143's fringe read TWO FIXED FREQUENCIES on the sixth date of its record, at a split of 44.65 kHz; Sandhi version 5's three bets, fixed by digest before the run's rule was written, were scored once and none counted against the model, and the monitor before the scan read NEAR THE MONITORS. | TWO FIXED FREQUENCIES; HOLDS, HOLDS and HOLDS; NEAR THE MONITORS |
 
 IBM Quantum Support reproduced the two-line result on ibm_fez qubit 143 (support case, October 2026). IBM's description of the observation is a frequency offset when the qubit is idle and during mid-circuit measurement; its recommendation to users is dynamical decoupling. This does not indicate collaboration with or endorsement by IBM.
 
@@ -89,6 +90,7 @@ What would discredit the map: a NOISE verdict (it does not repeat), a REDUNDANT 
 - **Two processors, two days, for finding 29.** Finding 29 is from eight tests on ibm_kingston and ibm_fez on 17 and 18 October 2026, six of them jobs, each under one published calibration stamp but for three reads at test 10's first job, and two of them reads of jobs already run, beside test 7's job of the day before; the desk model Sandhi, set down at version 3, describes tests 7 to 11 and no others.
 - **One qubit, one processor, for finding 30.** Finding 30 is from two runs on ibm_fez's qubit 143 on 19 October 2026, each under one published calibration stamp, and one read of jobs already run, beside the runs of 17 October; the desk model Sandhi's versions 4 and 4.1 describe the records of tests 10 to 15 and of test 11's third day and no others, and version 4.1 has been scored on one run.
 - **One qubit on five dates, one date of a readout series, and two kingston qubits on one date, for findings 31 to 33.** Finding 31 is from two runs on ibm_fez's qubit 143, on 21 October and 17 November 2026, each under one published calibration stamp, beside its October records; Sandhi version 4.1 has now been scored on three runs, D2 once and D1 twice. Finding 32 is one date of a series that is open. Finding 33 is from one run on ibm_kingston on 17 November 2026, under one published calibration stamp.
+- **One qubit on a sixth date, and one run of version 5, for finding 34.** Finding 34 is from one run on ibm_fez's qubit 143 on 17 December 2026, with one calibration stamp published during its first job, beside its earlier records; Sandhi version 5 has been scored once.
 - **Two routes to one processor.** The Rigetti findings through Open Quantum (2, 6) and through Amazon Braket (8 to 10) are from the same processor, but only the Braket route records where each pair ran. The difference between them is a difference between the two platforms' placement records, not between the vendors' machines.
 - **Small absolute differences.** The gap is 0.038 in P(11), and the payoff is about a tenth of a percentage point of fidelity on the random workload.
 - **No claim about any device's design.** A pair's kept share is a measurement of what it did with these circuits; it says nothing about why, or about how the processor was built.
@@ -191,11 +193,11 @@ Every statistic listed in `tests/expected_fields.json` is recomputed from the ar
 
 **Reading order:** this README, then [`docs/method.md`](docs/method.md), then [`docs/findings.md`](docs/findings.md); [`docs/index.md`](docs/index.md) for the long version; the rest as needed.
 
-- [`docs/findings.md`](docs/findings.md): the thirty three findings in full, with a table of all of them, what was known before them, and what has not been shown.
+- [`docs/findings.md`](docs/findings.md): the thirty four findings in full, with a table of all of them, what was known before them, and what has not been shown.
 - [`docs/method.md`](docs/method.md): the method in six pictures.
 - [`docs/kickoffs.md`](docs/kickoffs.md): how the results were made, and every run.
 - [`docs/install.md`](docs/install.md): installing without a clone, the extras, the provider backends and their guards.
-- [`docs/reproduce.md`](docs/reproduce.md): rerunning finding 13's Part B and the wait test on hardware, and why a rerun is a new measurement; where the records of tests 18 to 21 and their scorers' command lines are.
+- [`docs/reproduce.md`](docs/reproduce.md): rerunning finding 13's Part B and the wait test on hardware, and why a rerun is a new measurement; where the records of tests 18 to 22 and their scorers' command lines are.
 - [`docs/index.md`](docs/index.md): the long version: the circuits, the three rules with their thresholds, the backends, the safety guards, reproducing every number, and sealing and signing.
 - [`data/README.md`](data/README.md): the dataset, its formats, and how to recompute the payoff.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`CHANGELOG.md`](CHANGELOG.md), and [`build-report.md`](build-report.md), the record of how this release was built and checked.

@@ -4712,3 +4712,62 @@ release and its check, and the DOI are recorded here as each step is taken. The 
   2026 (UTC).
 - **Step 5.** The README's version-DOI parenthetical names v0.11.0's DOI, `CITATION.cff` lists it among its
   `identifiers` beside the concept DOI (its `doi` stays the concept DOI), and `VERSION_DOIS` gains its line.
+
+## 53. Amendment A30: finding 34, the desk model's version 5 scored once, and release 0.12.0 (17 December 2026)
+
+**Why.** By the author's approval of A30 on 17 December 2026 (UTC), in chat ("I agree with the rulings."), the
+amendment publishes test 22's record, under the rule posted in issue 85, and Sandhi version 5's bets, scorer and
+simulation, fixed by digest in issue 84 before that rule was written; adds finding 34; places a dated note after finding
+27 and one after finding 32; and prepares release 0.12.0. The release and the issue steps each wait for their own go.
+
+**Order.** A new branch, `findings/t22-version-5-scored-once`, from `main` at `2a4929f` (after the tag `v0.11.0`). No
+hardware, no provider job, and no contact with anyone. One commit per step: the data and the rule, the tests that
+recompute and check them, the findings and the pages beside them, the changelog.
+
+**Sources.** The rule, `t22-rule.md`, checked against its `.sha256` sidecar and against issue 85; the hand-back of test
+22, every one of its 67 files checked against its `SHA256SUMS` before anything was taken from it; version 5's four
+files against issue 84 and their own `sandhi-v5-SHA256SUMS`; test 19's hand-back only to confirm that one date ran;
+Kickoff 62's survey record for finding 27's note. Nothing whose name contains "SEALED", "mantri-read", "mantri-check",
+"expectations" or "scorecard-and" was read, and the preprint the note cites was not read.
+
+**The data.**
+- `ibm_fez/t22-sixth-date.json`: one record, in A28's layout. The per-shot arrays are named by their SHA-256 and not
+  published. Left out of the record: the snapshots' names, as the stamps' column. Each script is kept as verbatim
+  lines, every top-level statement whole unless it reads the account, names or reads an instance, or locates the
+  author's working folders; four scripts that read the instances' usage or name an instance, and the two earlier
+  scripts left out at test 20 for their dollar figures, are named by SHA-256 and not copied.
+- The rule byte for byte; the rulings, the report before the go and the format check beside it byte for byte; the hash
+  check with one replacement, the login that posted issue 85 written "the author" on its line 7, both SHA-256 values in
+  the record's `meta.replacements`.
+- `desk/sandhi/v5/`: the bets, the scorer, the simulation and its output byte for byte, with `sandhi-v5-SHA256SUMS` and
+  test 22's card as written, and a README. These four files are published as fixed: no scan, linter or test changed
+  them, and `ruff` in CI does not read `data/`.
+- `desk/sandhi/v4.1/scorecard-v41-t22.json`, with its calibration file, the eight local paths the scorer wrote written
+  "[local path]", both SHA-256 values in the folder's README.
+
+**The recompute.** `tests/_reproduce.py` gains one case, "Test 22, qubit 143's scan on its sixth date": 3,048 fields,
+job 2 by test 7's analysis with the run's seeds (`t22_scan`). Its 38 fields that resample shots are compared at 10⁻³,
+test 20's job 1's marks at job 2, less the two span readings test 22's record does not carry. Under A25's rule for
+test 7, job 2 was recomputed under 40 other seeds of its five random streams, after CI on Linux returned another value
+for one interval of the diagnostic model T: the 38 marked fields each moved by less than 10⁻⁴, and the 24 fields that
+moved more, the diagnostic model T's fit and the bootstrap's intervals among them, are excluded with their movement, as
+test 20's were. `tests/_reuse_runs.py`'s
+`t22_scorer_inputs` writes back from the record the counts, fits and stamps files version 5's scorer read.
+`tests/test_sandhi.py` checks version 5's four files against their digests, runs its worked cases (`--worked-cases`;
+not `--grid`), checks the card's words and counts, recounts version 4.1's scorecard on test 22, and, with the per-shot
+arrays in `MANACITRA_SHOTS`, reruns the scorer by the rule's command and compares the card.
+
+**The text.** Finding 34 in `docs/findings.md`, with its table row; the dated notes after findings 27 and 32, in the
+kickoff's words; two new bullets in what has not been shown and two edits to it, each listed before and after in the
+review packet. The README's opening, "Latest findings: the desk model's version 5, scored once", its row, the count of
+thirty four and one line under its limits; `docs/reproduce.md`, the record's pointer, the commits and both scorers'
+command lines; `docs/kickoffs.md`, one row; `docs/index.md`, the words, one row and the count of diagrams. Two figures,
+made from the data by `docs/make_diagrams.py`: 143's split on five dates, each scan with its interval, and the duty of
+test 22's nine monitor spans as version 5's card reads them, finding 31's figures left as published.
+
+**The changelog.** `## 0.12.0 (unreleased)`, with the kickoff's lead verbatim and the entry for A30;
+`tests/test_readme_numbers.py` checks the lead.
+
+**Checks.** The full suite and ruff; the identifier scan over the tree, the staged files and the git history, with the
+vocabulary list; the DCO check; `tools/sha256sums.py --check`; every copied file scanned before it was copied; every
+added line checked for dashes and the kickoff's words to avoid.
