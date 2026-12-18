@@ -1,7 +1,7 @@
 e50f652c00fc2ace63395de1bdd458e580aa4aaaa72722f19b0d89585738a784  LICENSE
 5b9bdfefd82ddf11ecafbc615f062bd8b21e7f6fd23f00d36baa6d741dc45336  PROGRAMS.md
 a2e0b4140b3185e3c8d6d5d114a1c6871f8293a71a51f88c975c2c216d29e06e  README.md
-8a9af621a175002787df21516ebe73ec1f6080be4d9eb201280b099989511a46  desk/sandhi/README.md
+fbe5fe3833ef13d614c3c10c174bdfc0a5a06e1049b3ac0426723743b257e6fc  desk/sandhi/README.md
 bcf20d5403c1655c10498145cfa5606c6a362c782da1d0c022dd704e4521f5e0  desk/sandhi/kickoffs/kickoff-model-01-v2-gated-states-2026-10-17.md
 881ec9b4c124f8bf8974a3898b4e4bc568d3de8b2be28824a23bf3f6c105a4a3  desk/sandhi/kickoffs/kickoff-model-01-v3-errata-2026-10-17.md
 89e760a1b66a88e5a39907c0197487ff93961ca1c4e1718bbf9775f183aafbc1  desk/sandhi/kickoffs/kickoff-model-01-v3-gated-states-2026-10-17.md
@@ -87,7 +87,7 @@ ae4aed5c957c5c5942629e82a5ccd291141a3038cb2a8aa490ff3f165493632c  desk/sandhi/v4
 92443d23de2b8a82647e65a1e205ef668ed68bdd669d74e3310e935b8a0dba11  desk/sandhi/v4.1/scorer-diff-audit.json
 2e1bcb3d7f85a051e3dcb816805d341b778ae073715458a9d7a376e65ddff8e1  desk/sandhi/v4.1/scorer-diff-v4.1.md
 14c2ff984df951f1c3b34bd320d2a57fa59365bfe2c7441383771c2c484363bb  desk/sandhi/v4.1/seeds-and-versions.json
-41787bf90ff80b5e8f6a51f03e209a2500af099ed339176ff440e909fde99b35  desk/sandhi/v5/README.md
+585b3123fdf8088fa0a958f258b2f89ead246e0d54eaeef2e4dc57881330be2f  desk/sandhi/v5/README.md
 cb09390e0f15fe1786ea0611ea4ae1c876e96d02081edc8f94cdc8d4b845af16  desk/sandhi/v5/sandhi-v5-SHA256SUMS
 affbbe58e661fe1c97115754b756e4a6e4568c55329f7e331237282b058e176b  desk/sandhi/v5/sandhi-v5-bets-direction-simulation.json
 4bd082362206bd8e80d57c30a3dcfcfdde3206d445c5d6b802d2834ac248a83c  desk/sandhi/v5/sandhi-v5-bets-direction-simulation.py

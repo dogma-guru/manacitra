@@ -1,6 +1,6 @@
 # Sandhi version 5
 
-Version 5 of the desk model is version 4.1 with two of its families replaced and nothing else new: the duty family by a bet on the monitors' duty whose level is allowed to move between dates, and the emissions family by a bet on each state's direction against the same run's scan, with a third bet on the gap between the scan's weight and the monitors' duty. The outcomes it carries from version 4.1 are scored by version 4.1's scorer, unchanged, and version 5 gives no single verdict.
+Version 5 of the desk model is version 4.1 with two of its families replaced and nothing else new: the duty family by a bet on the monitors' duty whose level is allowed to move between dates, and the emissions family by a bet on each state's direction against the same run's scan, with a third bet on the gap between the scan's weight and the monitors' duty. It also drops version 4.1's two outcomes on the shuffled job, its weight and its sd, as its bets file's section 1 says. The outcomes it carries from version 4.1 are scored by version 4.1's scorer, unchanged, and version 5 gives no single verdict.
 
 Its bets were written for one run of design D5 on ibm_fez's qubit 143: a monitor, test 7's scan, then two more monitors. Test 22 made that run on 17 December 2026 (UTC) and scored it once ([finding 34](../../../../docs/findings.md#finding-34)).
 

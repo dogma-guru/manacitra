@@ -7069,7 +7069,7 @@ def test_finding_34_in_the_rule_and_the_bets_words():
     qr = [a or b for a, b in quotes(in_rule)]
     qb = [a or b for a, b in quotes(in_bets)]
     ql = [a or b for a, b in quotes(limits)]
-    assert len(qr) == 4 and len(qb) == 3 and len(ql) == 7
+    assert len(qr) == 4 and len(qb) == 3 and len(ql) == 11  # Mantri's review: four more from sections 8 and 6
     for x in qr:
         assert x.replace("**", "") in rule, x[:40]
     for x in qb + ql:
@@ -7174,6 +7174,24 @@ def test_finding_34_beside_the_finding():
     readme = " ".join((ROOT / "README.md").read_text().split())
     assert "| The desk model's version 5, scored once | [34](docs/findings.md#finding-34) | ibm_fez |" in readme
     assert "- **One qubit on a sixth date, and one run of version 5, for finding 34.**" in readme
+    # Mantri's review of 8cbe925: the README row, the desk README's two rows, version 5's README
+    assert "read TWO FIXED FREQUENCIES on the sixth date of its record, at a split of 44.65 kHz;" in readme
+    desk = (archive.data_dir() / "desk" / "sandhi" / "README.md").read_text()
+    (row,) = [x for x in desk.splitlines() if x.startswith("| `v4.1/scorecard-v41-t22.json` |")]
+    assert (
+        "shuffled" not in row
+        and "| the scorecard on test 22's two monitors after the scan: the outcomes version 5 carries |" in row
+    )
+    (row,) = [x for x in desk.splitlines() if x.startswith("| 4.1 (`v4.1/`) |")]
+    assert (
+        "for the outcomes version 5 carries (the correlation family, every span SHARED, the dwell description and a "
+        "CHANGE boundary): none counted against it; in version 4.1's own words, not version 5's, its duty family did "
+        "not count against it, 0 misses of 12, and its emissions family did, 7 misses of 8 at a cutoff of 4" in row
+    )
+    v5 = " ".join((archive.data_dir() / "desk" / "sandhi" / "v5" / "README.md").read_text().split())
+    assert "It also drops version 4.1's two outcomes on the shuffled job, its weight and its sd" in v5
+    bets = (archive.data_dir() / "desk" / "sandhi" / "v5" / "sandhi-v5-bets.md").read_text()
+    assert "| the shuffled job's weight | **Dropped.**" in bets and "| the shuffled job's sd | **Dropped.**" in bets
     rep = " ".join((ROOT / "docs" / "reproduce.md").read_text().split())
     assert "`data/ibm_fez/t22-sixth-date.json`" in rep and '"Test 22, qubit 143\'s scan on its sixth date"' in rep
     assert "Test 22, qubit 143's scan on its sixth date" in CASES
