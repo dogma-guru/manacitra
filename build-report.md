@@ -4745,9 +4745,13 @@ Kickoff 62's survey record for finding 27's note. Nothing whose name contains "S
 - `desk/sandhi/v4.1/scorecard-v41-t22.json`, with its calibration file, the eight local paths the scorer wrote written
   "[local path]", both SHA-256 values in the folder's README.
 
-**The recompute.** `tests/_reproduce.py` gains one case, "Test 22, qubit 143's scan on its sixth date": 3,075 fields,
+**The recompute.** `tests/_reproduce.py` gains one case, "Test 22, qubit 143's scan on its sixth date": 3,048 fields,
 job 2 by test 7's analysis with the run's seeds (`t22_scan`). Its 38 fields that resample shots are compared at 10⁻³,
-test 20's job 1's marks at job 2, less the two span readings test 22's record does not carry. `tests/_reuse_runs.py`'s
+test 20's job 1's marks at job 2, less the two span readings test 22's record does not carry. Under A25's rule for
+test 7, job 2 was recomputed under 40 other seeds of its five random streams, after CI on Linux returned another value
+for one interval of the diagnostic model T: the 38 marked fields each moved by less than 10⁻⁴, and the 24 fields that
+moved more, the diagnostic model T's fit and the bootstrap's intervals among them, are excluded with their movement, as
+test 20's were. `tests/_reuse_runs.py`'s
 `t22_scorer_inputs` writes back from the record the counts, fits and stamps files version 5's scorer read.
 `tests/test_sandhi.py` checks version 5's four files against their digests, runs its worked cases (`--worked-cases`;
 not `--grid`), checks the card's words and counts, recounts version 4.1's scorecard on test 22, and, with the per-shot
