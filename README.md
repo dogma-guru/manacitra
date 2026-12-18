@@ -53,7 +53,7 @@ One sentence each. Each entry with a link is taken from the page it links to, wh
 
 ## Findings
 
-Thirty four findings, from runs on 5 October to 17 December 2026. Here the findings on one thread share a row, and each number links to its finding; each is given in full, with its caveats, in [`docs/findings.md`](docs/findings.md), which also has [the full table](docs/findings.md#the-findings-in-one-table), one row per finding. What has *not* been shown is there too.
+Thirty five findings, from runs on 5 October to 17 December 2026. Here the findings on one thread share a row, and each number links to its finding; each is given in full, with its caveats, in [`docs/findings.md`](docs/findings.md), which also has [the full table](docs/findings.md#the-findings-in-one-table), one row per finding. What has *not* been shown is there too.
 
 | thread | findings | where | where it stands | verdicts |
 |---|---|---|---|---|
@@ -72,6 +72,7 @@ Thirty four findings, from runs on 5 October to 17 December 2026. Here the findi
 | The published readout table on a new date | [32](docs/findings.md#finding-32) | ibm_fez | On 16 November 2026 the published readout error of ibm_fez sat above the measured one by the rule's margin on 4 of 156 qubits and below it on 13, where on 15 October it had sat above on 105; this is the first date of a series that is open. | MIXED |
 | Two kingston qubits on a faster clock | [33](docs/findings.md#finding-33) | ibm_kingston | A month on, qubit 11 got no word, its readout error above the rule's limit in every job, and qubit 95's fringe was not confirmed as two lines, with a state shared within each sweep that a sweep of about 6 ms could not time. | NOT CONFIRMED ON A LATER DATE; SHARED, FASTER THAN THE CLOCK and DUTY NOT READ |
 | The desk model's version 5, scored once | [34](docs/findings.md#finding-34) | ibm_fez | On 17 December 2026 143's fringe read TWO FIXED FREQUENCIES on the sixth date of its record, at a split of 44.65 kHz; Sandhi version 5's three bets, fixed by digest before the run's rule was written, were scored once and none counted against the model, and the monitor before the scan read NEAR THE MONITORS. | TWO FIXED FREQUENCIES; HOLDS, HOLDS and HOLDS; NEAR THE MONITORS |
+| A qubit's readout asymmetry against its bias after a Hadamard | [35](docs/findings.md#finding-35) | ibm_fez | On 17 December 2026 every qubit of ibm_fez was read with no gate, after an X and after a Hadamard in one job; the readout asymmetry measured in that job read NOT SEPARATED FROM A CONSTANT as a prediction of each qubit's bias after the Hadamard, and the published table's WORSE THAN A CONSTANT, with one qubit deciding that word. | NOT SEPARATED FROM A CONSTANT; WORSE THAN A CONSTANT, ONE QUBIT DECIDES |
 
 IBM Quantum Support reproduced the two-line result on ibm_fez qubit 143 (support case, October 2026). IBM's description of the observation is a frequency offset when the qubit is idle and during mid-circuit measurement; its recommendation to users is dynamical decoupling. This does not indicate collaboration with or endorsement by IBM.
 
@@ -193,11 +194,11 @@ Every statistic listed in `tests/expected_fields.json` is recomputed from the ar
 
 **Reading order:** this README, then [`docs/method.md`](docs/method.md), then [`docs/findings.md`](docs/findings.md); [`docs/index.md`](docs/index.md) for the long version; the rest as needed.
 
-- [`docs/findings.md`](docs/findings.md): the thirty four findings in full, with a table of all of them, what was known before them, and what has not been shown.
+- [`docs/findings.md`](docs/findings.md): the thirty five findings in full, with a table of all of them, what was known before them, and what has not been shown.
 - [`docs/method.md`](docs/method.md): the method in six pictures.
 - [`docs/kickoffs.md`](docs/kickoffs.md): how the results were made, and every run.
 - [`docs/install.md`](docs/install.md): installing without a clone, the extras, the provider backends and their guards.
-- [`docs/reproduce.md`](docs/reproduce.md): rerunning finding 13's Part B and the wait test on hardware, and why a rerun is a new measurement; where the records of tests 18 to 22 and their scorers' command lines are.
+- [`docs/reproduce.md`](docs/reproduce.md): rerunning finding 13's Part B and the wait test on hardware, and why a rerun is a new measurement; where the records of tests 18 to 23 and their scorers' and analysis's command lines are.
 - [`docs/index.md`](docs/index.md): the long version: the circuits, the three rules with their thresholds, the backends, the safety guards, reproducing every number, and sealing and signing.
 - [`data/README.md`](data/README.md): the dataset, its formats, and how to recompute the payoff.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`CHANGELOG.md`](CHANGELOG.md), and [`build-report.md`](build-report.md), the record of how this release was built and checked.

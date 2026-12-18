@@ -118,4 +118,17 @@ python -I -B score_model_01_v4_1.py \
   --predictions predictions-model-01-v4.1.json --out scorecard-v41-t22.json
 ```
 
+## The record of test 23
+
+Test 23 (finding 35) was run under a rule posted before it, with its analysis script fixed by digest in the same issue (issue 86). Its record is `data/ibm_fez/t23-asymmetry-and-hadamard.json`, with its rule, `t23-rule.md`, the script, `analyse_t23.py`, its rulings, the report before the go, the hash check and the desk check beside it; the made-up job of its rehearsal and the card fixed for it are in `data/desk/t23/`. Its raw results are named in the record by SHA-256 and not published. Rerunning it on hardware is a new measurement on a new date, as above.
+
+**The analysis,** by the rule's command (its section 6), once for each job, from a folder holding `analyse_t23.py` and the job's counts file. The record holds each counts file in `counts_files` (with its SHA-256), and `json.dumps(content, indent=1)` writes it back byte for byte. It wrote the two cards in the record's `archived/cards`.
+
+```bash
+python3 analyse_t23.py counts-t23-jobA.json card-t23-jobA.json
+python3 analyse_t23.py counts-t23-jobB.json card-t23-jobB.json
+```
+
+`pytest tests/test_t23.py` writes the two counts files back from the record, runs the script on each and on the made-up job, and compares each card with its published one, the versions aside; `pytest tests/test_reproduction.py -k asymmetry` compares every field of the two cards with the record's.
+
 Back to the [README](../README.md).
