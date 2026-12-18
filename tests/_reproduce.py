@@ -2183,6 +2183,7 @@ T20_RUN = "ibm_fez/t20-fifth-date.json"
 T21_RUN = "ibm_kingston/t21-two-qubits.json"
 T20_WORDS = ("CONFIRMED ON THE FIFTH DATE", "NOT CONFIRMED ON THE FIFTH DATE")
 T22_RUN = "ibm_fez/t22-sixth-date.json"
+T23_RUN = "ibm_fez/t23-asymmetry-and-hadamard.json"
 
 
 @cache
@@ -2206,6 +2207,25 @@ def t20_recomputed() -> tuple[dict, dict]:
 def t22_recomputed() -> dict:
     doc = reuse_doc(T22_RUN)
     return reuse.t22_scan(doc, doc["archived"]["analysis"]["jobs"]["2"]["seeds"])
+
+
+def analyse_t23_module():
+    """Test 23's analysis as published beside its record, byte for byte with the digest issue 86 carries (A31)."""
+    import importlib.util
+
+    path = ar.data_dir() / "ibm_fez" / "analyse_t23.py"
+    spec = importlib.util.spec_from_file_location("analyse_t23", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@cache
+def t23_recomputed() -> dict:
+    """Each job's card from its counts file as the record holds it, by analyse_t23.analyse, the versions aside."""
+    mod = analyse_t23_module()
+    doc = reuse_doc(T23_RUN)
+    return {j: mod.analyse(doc["counts_files"][j]["content"]) for j in ("A", "B")}
 
 
 @cache
@@ -2323,6 +2343,26 @@ def t22():
     return rows, leaves
 
 
+def t23():
+    """Test 23, the measured readout asymmetry against the bias after a Hadamard (finding 35): every field of each
+    job's card, the versions aside, from the job's counts file by the published analyse_t23.py (Amendment A31)."""
+    m = t23_recomputed()
+    docs = {T23_RUN: reuse_doc(T23_RUN)}
+    leaves = compare("Test 23, the asymmetry and the Hadamard", {T23_RUN: {"archived": {"cards": m}}}, docs)
+    a = docs[T23_RUN]["archived"]["cards"]
+    rows = _rows(
+        lambda: [
+            ("verdict", a["A"]["measured"]["all"]["word"], m["A"]["measured"]["all"]["word"]),
+            *(
+                (f"job {j}, {k}", a[j][k]["all"]["word"], m[j][k]["all"]["word"])
+                for j in ("A", "B")
+                for k in ("measured", "published")
+            ),
+        ]
+    )
+    return rows, leaves
+
+
 def p11_from(counts, n_pairs):
     from manacitra.keptshare import p11_from_bitstrings
 
@@ -2395,6 +2435,7 @@ CASES = {
     "Test 20, qubit 143 on a fifth date": t20,
     "Test 21, job 1 on qubits 11 and 95": t21,
     "Test 22, qubit 143's scan on its sixth date": t22,
+    "Test 23, the asymmetry and the Hadamard": t23,
 }
 
 #: The acceptance bar as the kickoff states it (the other cases are reproduced too)
@@ -2444,4 +2485,5 @@ REQUIRED = {
     "Test 20, qubit 143 on a fifth date": "CONFIRMED ON THE FIFTH DATE",
     "Test 21, job 1 on qubits 11 and 95": "NOT CONFIRMED ON A LATER DATE",
     "Test 22, qubit 143's scan on its sixth date": "TWO FIXED FREQUENCIES",
+    "Test 23, the asymmetry and the Hadamard": "NOT SEPARATED FROM A CONSTANT",
 }

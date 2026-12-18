@@ -236,9 +236,9 @@ def _utc(s):
 
 
 def test_the_findings_dates():
-    # A30: test 22, on 17 December 2026 (A29: tests 18 to 21, on 21 October and 16 and 17 November 2026)
+    # A31: test 23, on 17 December 2026; A30: test 22, on 17 December 2026 (A29: tests 18 to 21)
     assert "The findings come from runs on 5 October to 17 December 2026." in README
-    assert "Thirty four findings, from runs on 5 October to 17 December 2026." in README
+    assert "Thirty five findings, from runs on 5 October to 17 December 2026." in README
     # a reconstruction (A18, ruling R1: Kickoff 47's Part B circuits) is a record about a run, not a run; nor is a
     # record of the provider's published calibration stamps (A23: calibration history 01)
     runs = [
@@ -277,9 +277,13 @@ def test_the_findings_dates():
         "2026-10-21": ["t18-two-monitors.json"],
         "2026-11-16": ["t19-readout-date1.json"],
         "2026-11-17": ["t20-fifth-date.json", "t21-two-qubits.json"],
-        "2026-12-17": ["t22-sixth-date.json"],  # Amendment A30: finding 34
+        "2026-12-17": ["t22-sixth-date.json", "t23-asymmetry-and-hadamard.json"],  # A30: finding 34; A31: 35
     }
-    assert all("counts" in archive.load(p) for p in runs if p.name in sum(later.values(), []))
+    assert all(
+        "counts" in archive.load(p) or "counts_files" in archive.load(p)  # A31: test 23's counts files
+        for p in runs
+        if p.name in sum(later.values(), [])
+    )
     # Amendment A28: finding 30, test 11 on a third day, test 16's read of it and test 17, on 19 October 2026
     day10 = sorted(p.name for p in runs if archive.load(p)["meta"]["utc"][:10] == "2026-10-19")
     assert day10 == ["t11-day3-monitor.json", "t16-day3-per-shot-read.json", "t17-long-monitor.json"]
@@ -925,7 +929,7 @@ def test_the_findings_table_matches_the_findings():
     table = findings.split("\n## The findings in one table\n", 1)[1].split("\n## ", 1)[0]
     rows = re.findall(r"^\| \[(\d+)\]\(#finding-\1\) \| (.+?) \| [^|]+ \| ([^|]+) \| (.+?) \|$", table, re.M)
     rows = [(n, head, when.rsplit(", ", 1)[0], verdict) for n, head, when, verdict in rows]  # "37, 38, 6 Oct": 37, 38
-    assert [n for n, *_ in rows] == [str(i) for i in range(1, 35)] == list(full)
+    assert [n for n, *_ in rows] == [str(i) for i in range(1, 36)] == list(full)
     for n, head, kicks, verdict in rows:
         assert head == full[n], n
         item = findings.split(f'<a id="finding-{n}"></a>', 1)[1].split("<a id=", 1)[0]
@@ -969,6 +973,7 @@ THREADS = {
     "The published readout table on a new date": (32,),  # A29
     "Two kingston qubits on a faster clock": (33,),  # A29
     "The desk model's version 5, scored once": (34,),  # A30
+    "A qubit's readout asymmetry against its bias after a Hadamard": (35,),  # A31
 }
 
 
@@ -983,7 +988,7 @@ def test_the_readme_table_has_one_row_per_thread():
     kickoffs = (ROOT / "docs" / "kickoffs.md").read_text()
     section = readme.split("\n## Findings\n", 1)[1].split("\n## ", 1)[0]
     assert "](docs/findings.md#the-findings-in-one-table)" in section
-    assert "Thirty four findings, from runs on 5 October to 17 December 2026." in section  # A30: test 22
+    assert "Thirty five findings, from runs on 5 October to 17 December 2026." in section  # A31: test 23
     rows = re.findall(r"^\| ([^|\[]+?) \| (\[.+?) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", section, re.M)
     assert [r_[0] for r_ in rows] == list(THREADS)
     seen = []
@@ -1001,7 +1006,7 @@ def test_the_readme_table_has_one_row_per_thread():
                     kick_rows += next(line for line in kickoffs.splitlines() if line.startswith(f"| {name}, "))
         words = set(re.findall(r"\b[A-Z]{3,}(?: [A-Z]{3,})*\b", verdict))
         assert words and all(w in kick_rows for w in words), (thread, words - {w for w in words if w in kick_rows})
-    assert sorted(seen) == list(range(1, 35))
+    assert sorted(seen) == list(range(1, 36))
     # the record beside finding 26, Kickoff 60, is named in its thread's row and in the kickoffs table
     assert "Kickoff 60" in dict((r_[0], r_[3]) for r_ in rows)["The rule can say no"]
     assert "| 60, 15 October 2026 |" in kickoffs
@@ -1611,7 +1616,7 @@ def test_what_was_known_before_findings_13_and_14():
     flat = " ".join(README.split())
     assert "with refocusing every idle qubit and with ADAPT's choice of qubits to refocus, has not been run." in flat
     assert (
-        "the thirty four findings in full, with a table of all of them, what was known before them, and what has "
+        "the thirty five findings in full, with a table of all of them, what was known before them, and what has "
         "not been shown." in flat
     )  # A25; A29
 
@@ -1647,7 +1652,7 @@ def test_the_wait_test_hardware_picture():
     assert "11 October 2026, 02:13 to 02:14 UTC" in text and "T_M = 10.45 µs" in text
     assert "predicted from M's Ramsey loss at T_M" in text
     index = " ".join((ROOT / "docs" / "index.md").read_text().split())
-    assert len(list(DIAGRAMS.glob("*.svg"))) == 20 and "# the twenty diagrams, from data/" in index  # A30: twenty
+    assert len(list(DIAGRAMS.glob("*.svg"))) == 21 and "# the twenty one diagrams, from data/" in index  # A31
 
 
 # --------------------------------------------------------------------------- findings 15 to 19 (Amendment A22)
@@ -3061,7 +3066,7 @@ def test_findings_20_and_21_beside_the_findings():
     )
 
     readme = " ".join((ROOT / "README.md").read_text().split())
-    assert "the thirty four findings in full, with a table of all of them, what was known before them" in readme  # A30
+    assert "the thirty five findings in full, with a table of all of them, what was known before them" in readme  # A31
     flat = " ".join((ROOT / "docs" / "findings.md").read_text().split())
     r53, r54, r55 = k53_recomputed(), k54_recomputed(), k55_recomputed()
     # the margin's bullet
@@ -3158,11 +3163,11 @@ def test_findings_20_and_21_beside_the_findings():
     many = [j for p in _records() for j in ar.load(p)["meta"].get("job_ids", {}).values()]
     assert (len([i for i in ids if i]), len(many)) == (
         30,
-        43,
+        45,
     )  # A24: 56 and 61; 57 to 59, 62; A25: test 7; A27: 8 to 11; A27, R2: 12 and 14; A28: day 3, 17; A29: 18 to 21
     # A30: test 22
     data = " ".join((ar.data_dir() / "README.md").read_text().split())
-    assert "the thirty IBM `meta.job_id` values and the forty-three of the runs with several jobs" in data  # A30
+    assert "the thirty IBM `meta.job_id` values and the forty-five of the runs with several jobs" in data  # A31
     assert "as do the job IDs that tests 13, 15 and 16 read (`per_shot_results`; test 16's `meta.jobs_read`)" in data
     assert "(`first_submission.job_id`)" in data
 
@@ -7229,7 +7234,8 @@ def test_finding_34_beside_the_finding():
 
 def test_the_changelog_0_12_0():
     """Amendment A30, section 6: the changelog's 0.12.0 heading above 0.11.0, unreleased until its release pull
-    request dates it, with the lead the kickoff fixed, word for word, and the A30 entry; no dashes."""
+    request dates it, with the lead the kickoff fixed, word for word, and the A30 entry; no dashes. Amendment A31,
+    section 6: one sentence put in before "No cause is named.", by the author's ruling; the A31 entry after A30's."""
     log = (ROOT / "CHANGELOG.md").read_text()
     assert log.index("## 0.12.0 (unreleased)") < log.index("## 0.11.0 (20 November 2026)")
     entry = log.split("## 0.12.0 (unreleased)", 1)[1].split("\n## ", 1)[0]
@@ -7245,7 +7251,9 @@ def test_the_changelog_0_12_0():
         "carried from version 4.1 counted against version 5. The bets' bounds were chosen on the dates they were drawn "
         "from and carry no calibrated risk, and one run is a record, not a calibration. Finding 27 gains a dated "
         "cross-reference to another group's public record of ibm_fez's qubit 72. Test 19's series closed with one "
-        "date. No cause is named."
+        "date. A survey of every ibm_fez qubit on 17 December read a qubit's measured readout asymmetry as NOT "
+        "SEPARATED FROM A CONSTANT in predicting its bias after a Hadamard, and the published table as WORSE THAN A "
+        "CONSTANT, with one qubit deciding that word. No cause is named."
     )
     assert entry.strip().split("\n\n", 1)[0] == lead
     c = _v5_card()
@@ -7254,4 +7262,249 @@ def test_the_changelog_0_12_0():
     flat = " ".join(entry.split())
     for part in ("- Amendment A30: finding 34 (test 22)", "`data/desk/sandhi/v5/`", "The package is unchanged."):
         assert part in flat, part
+    assert flat.index("- Amendment A30: finding 34 (test 22)") < flat.index("- Amendment A31: finding 35 (test 23)")
+    assert "`data/desk/t23/`" in flat and "`tests/test_t23.py`" in flat
+    t23 = _t23()["archived"]["cards"]
+    assert t23["A"]["measured"]["all"]["word"] == "NOT SEPARATED FROM A CONSTANT"
+    assert (
+        t23["A"]["published"]["all"]["word"] == "WORSE THAN A CONSTANT" and t23["A"]["published"]["one_qubit_decides"]
+    )
     assert "—" not in entry and "–" not in entry
+
+
+# --------------------------------------------------------------------------- Amendment A31: finding 35
+def _t23() -> dict:
+    from _reproduce import reuse_doc
+
+    return reuse_doc("ibm_fez/t23-asymmetry-and-hadamard.json")
+
+
+def _t23_row(card: dict, qubit: int) -> dict:
+    (row,) = [r for r in card["per_qubit"] if r["qubit"] == qubit]
+    return row
+
+
+def test_finding_35_the_record():
+    """Finding 35's question, what was fixed first, the jobs and the stamps, each against test 23's record, its rule and
+    the files beside it: the rule's sentences quoted whole, the issue's time, the hash check, the rehearsal and the desk
+    check; the circuits, positions, shots, qubits, settings and times; the stamps and the two tables."""
+    item = _item_n(35)
+    t = _t23()
+    m = t["meta"]
+    rule = " ".join((archive.data_dir() / "ibm_fez" / "t23-rule.md").read_text().split()).replace("**", "")
+    for quoted in (
+        "A qubit read with no gate should read 0, and after an X should read 1. Call the two error rates e01 = P(1|0) "
+        "and e10 = P(0|1). For a qubit put through one Hadamard and read with no twirling, a formula with no free "
+        "number says its share of ones is one half plus the bias (e01 − e10) / 2. Call (e01 − e10) / 2 the asymmetry.",
+        "when the asymmetry is measured in the same job as the Hadamard, does it predict the bias better than a "
+        "constant? And does the published table, on this date?",
+        "Not a replication of that preprint. The date, the qubits, the shot counts and the way the published table is "
+        "read all differ.",
+    ):
+        assert quoted in rule and f'"{quoted}"' in item, quoted[:40]
+    assert "(Billah, Masud and Sarker, arXiv:2612.06168v1)" in item and "arXiv:2612.06168v1" in rule
+    # what was fixed first
+    assert (m["rule"]["posted"]["issue"], m["rule"]["posted"]["created_utc"]) == (86, "2026-12-17T21:56:09Z")
+    hc = (archive.data_dir() / "ibm_fez" / "hash-check-t23.md").read_text()
+    assert "issue 86, opened 2026-12-17T21:56:09Z, read at 2026-12-17T21:57:54Z" in hc
+    assert _utc(m["rule"]["posted"]["created_utc"]) < _utc(m["utc"])
+    assert "opened at 2026-12-17T21:56:09Z" in item and "checked both against it at 21:57:54Z" in item
+    assert "| 1. the formula holds | 100 | 0 | 0 | 0 |" in rule  # the rule's table of the desk check
+    desk = (archive.data_dir() / "ibm_fez" / "desk-check-t23-mantri.out.txt").read_text()
+    assert "1 the formula holds | {'BETTER THAN A CONSTANT': 100}" in desk
+    assert "where the formula held, it read BETTER THAN A CONSTANT in 100 of 100" in item
+    # the jobs
+    sub = {j: t["jobs"][j]["submit_record"] for j in "AB"}
+    fet = {j: t["jobs"][j]["fetch_record"] for j in "AB"}
+    for j, sh in (("A", 70000), ("B", 97000)):
+        pos = sub[j]["positions"]
+        assert [(p["circuit"], p["repeat"]) for p in pos] == [(c, r) for r in (1, 2, 3, 4) for c in ("S0", "S1", "SH")]
+        assert {p["circuit"]: p["shots"] for p in pos} == {"S0": 12500, "S1": 12500, "SH": sh}
+        assert len(sub[j]["qubits_read"]) == 156 and sub[j]["not_operational_listed_not_read"] == []
+        o = sub[j]["sampler_options"]
+        assert not (o["dynamical_decoupling_enable"] or o["twirling_enable_gates"] or o["twirling_enable_measure"])
+        assert sub[j]["checks_pass"] is True
+    assert sub["A"]["qubits_read"] == sub["B"]["qubits_read"]
+    assert t["archived"]["decisions"]["job_B"]["n"] == 97000
+    assert "with SH at 97,000 shots, fixed by the rule's formula" in item and "156 qubits were operational" in item
+    times = [
+        fet["A"]["timestamps"]["created"][11:19],
+        fet["A"]["timestamps"]["running"][11:19],
+        fet["A"]["timestamps"]["finished"][11:19],
+        fet["A"]["stamp_after_fetch"]["utc"][11:19],
+        fet["B"]["timestamps"]["created"][11:19],
+        fet["B"]["timestamps"]["running"][11:19],
+        fet["B"]["timestamps"]["finished"][11:19],
+        fet["B"]["stamp_after_fetch"]["utc"][11:19],
+    ]
+    assert times == ["22:28:04", "22:28:05", "22:30:50", "22:33:22", "22:33:37", "22:33:38", "22:36:27", "22:38:55"]
+    assert (
+        "Job A was submitted at 22:28:04 UTC, ran from 22:28:05 to 22:30:50 and was fetched at 22:33:22; job B was "
+        "submitted at 22:33:37, ran from 22:33:38 to 22:36:27 and was fetched at 22:38:55." in item
+    )
+    w = t["calibration_record"]["window_at_the_go"]["walk"]
+    assert (w["started_utc"][11:19], w["finished_utc"][11:19]) == ("22:18:25", "22:27:32")
+    assert "ran from 22:18:25 to 22:27:32 UTC" in item
+    # the stamps
+    rows = t["calibration_record"]["stamps"]
+    assert {r["stamp_utc"] for r in rows if r["kind"] in ("job A build", "job A submission")} == {
+        "2026-12-17T21:45:58Z"
+    }
+    (new,) = [r for r in rows if r["new_stamp_since_last_row"] and r["kind"] != "job A build"]
+    assert (new["utc"], new["stamp_utc"], new["kind"]) == ("2026-12-17T22:33:14Z", "2026-12-17T22:14:14Z", "job A poll")
+    assert new["changed"] == {"q_T1": 0, "q_T2": 0, "q_readout_error": 0, "cz_error": 0}
+    assert _utc(fet["A"]["timestamps"]["finished"]) < _utc(new["utc"]) < _utc(fet["A"]["stamp_after_fetch"]["utc"])
+    assert {r["stamp_utc"] for r in rows if r["kind"].startswith("job B")} == {"2026-12-17T22:14:14Z"}
+    tabs = [v["content"] for k, v in sorted(t["published_tables"].items()) if k.startswith("published-t23-A-")]
+    keys = ("prob_meas1_prep0", "prob_meas0_prep1")
+    assert len(tabs) == 2 and all(
+        {k: tabs[0]["qubits"][qq][k] for k in keys} == {k: tabs[1]["qubits"][qq][k] for k in keys}
+        for qq in tabs[0]["qubits"]
+    )
+    assert len(tabs[0]["qubits"]) == 156
+    assert (
+        "A new stamp, 22:14:14 UTC, was returned at the poll of 22:33:14, after job A had finished and before its fetch"
+        in item
+    )
+    assert "on all 156 qubits, so the word against the other table is the same" in item
+
+
+def test_finding_35_the_words_and_beside():
+    """Finding 35's words, D and intervals for both jobs, with qubit 149 left out; the six items of the rule's section 8
+    as the cards and the runner's computation give them; qubits 72, 143 and 149; qubit 72 set beside its sources; and
+    the one sentence counted after the data, each number recomputed from the cards."""
+    import statistics
+
+    item = _item_n(35)
+    q = _q
+    t = _t23()
+    cards = t["archived"]["cards"]
+    names = {"measured": "measured asymmetry", "published": "published asymmetry"}
+    for j in "AB":
+        for k in ("measured", "published"):
+            x = cards[j][k]
+            word = x["all"]["word"] + (", ONE QUBIT DECIDES" if x["one_qubit_decides"] else "")
+            lo, hi = x["all"]["interval_95"]
+            row = f"| {j} | {names[k]} | {word} | {q(x['all']['D'], 6)} | {q(lo, 6)} to {q(hi, 6)} |"
+            assert row in item, row
+            w = x["without_it"]
+            lo, hi = w["interval_95"]
+            assert x["left_out"] == 149
+            part = f"{w['word']}, D {q(w['D'], 6)} ({q(lo, 6)} to {q(hi, 6)})"
+            assert part in item, part
+            s = (
+                f"| {j} | {k} | {q(x['spearman'], 3)} | {q(x['slope_of_b_on_prediction'], 3)} | "
+                f"{q(x['spearman_without_it'], 3)}, {q(x['slope_without_it'], 3)} |"
+            )
+            assert s in item, s
+    assert [cards[j]["measured"]["one_qubit_decides"] for j in "AB"] == [False, False]
+    assert [cards[j]["published"]["one_qubit_decides"] for j in "AB"] == [True, False]
+    assert (q(cards["A"]["measured"]["all"]["constant"], 6), q(cards["B"]["measured"]["all"]["constant"], 6)) == (
+        "0.003770",
+        "0.004320",
+    )
+    assert "The constant was 0.003770 in job A and 0.004320 in job B." in item
+    assert all(cards[j]["qubits_with_no_published_values"] == [] for j in "AB")
+    for j in "AB":
+        big = max(cards[j]["per_qubit"], key=lambda r: (abs(r["b"]), -r["qubit"]))
+        assert big["qubit"] == 149
+    b = {j: cards[j]["beside"] for j in "AB"}
+    med = {
+        j: (
+            q(b[j]["median_abs_bias"], 5),
+            q(b[j]["median_abs_measured_asymmetry"], 5),
+            q(b[j]["median_abs_published_asymmetry"], 5),
+        )
+        for j in "AB"
+    }
+    assert med == {"A": ("0.00562", "0.00335", "0.00342"), "B": ("0.00573", "0.00312", "0.00342")}
+    assert "were 0.00562, 0.00335 and 0.00342 in job A, and 0.00573, 0.00312 and 0.00342 in job B" in item
+    assert (b["A"]["residuals_beyond_0p005_and_3_se"], b["B"]["residuals_beyond_0p005_and_3_se"]) == (105, 109)
+    assert "105 qubits in job A and 109 in job B" in item
+    ch = {j: b[j]["largest_change_of_b_between_repeats"] for j in "AB"}
+    assert (q(ch["A"]["change"], 5), ch["A"]["qubit"], q(ch["B"]["change"], 5), ch["B"]["qubit"]) == (
+        "0.00799",
+        139,
+        "0.00849",
+        125,
+    )
+    assert "was 0.00799 (qubit 139) in job A and 0.00849 (qubit 125) in job B" in item
+    i6 = t["archived"]["run_analysis"]["item_6"]
+    assert (q(i6["spearman_b_A_with_b_B"], 3), q(i6["spearman_residual_A_with_residual_B"], 3)) == ("0.981", "0.933")
+    assert "the rank correlation of b in job A with b in job B was 0.981, and of the residuals 0.933" in item
+    for j in "AB":
+        for qq in (72, 143):
+            r = _t23_row(cards[j], qq)
+            cells = " | ".join(q(r[k], 5) for k in ("e01", "e10", "a", "b", "residual", "a_published"))
+            assert f"| {j} | {qq} | {cells} |" in item, (j, qq)
+    r149 = _t23_row(cards["A"], 149)
+    assert (q(r149["a"], 3), q(r149["b"], 3), q(r149["a_published"], 3, True)) == ("−0.197", "−0.193", "+0.100")
+    assert "measured asymmetry −0.197 and bias −0.193, with the published asymmetry +0.100" in item
+    r72 = _t23_row(cards["A"], 72)
+    assert (q(0.5 + r72["b"], 3), q(0.5 + r72["a"], 3)) == ("0.334", "0.320")
+    assert "In job A qubit 72 read 1 on 0.334 of its Hadamard shots, where the same job's readout gives 0.320" in item
+    rule = " ".join((archive.data_dir() / "ibm_fez" / "t23-rule.md").read_text().split())
+    assert "the preprint's 0.286 for qubit 72 on 25 October" in rule and "gives by the formula" in rule
+    assert "the preprint's 0.286" in item and "the 0.188 that this repository's survey of 15 October gives" in item
+    # counted after the data
+    after = []
+    for j in "AB":
+        d = [r["b"] - r["a"] for r in cards[j]["per_qubit"]]
+        after.append((sum(x > 0 for x in d), q(statistics.median(d), 4)))
+    assert after == [(140, "0.0078"), (139, "0.0088")]
+    assert (
+        "Counted after the data and under no rule: the bias less the measured asymmetry is above zero on 140 of 156 "
+        "qubits in job A and on 139 in job B, with medians of 0.0078 and 0.0088. This is description and carries no "
+        "word." in item
+    )
+
+
+def test_finding_35_the_meanings_rulings_and_limits():
+    """Finding 35 quotes the rule's section 10 word for word; the rulings by both counts, in rulings-t23.md's order;
+    each fault named; finding 27's one sentence after A30's note; what has not been shown, with its new bullet; the
+    README's row; the rule and the script byte for byte; and none of the claims the kickoff keeps out."""
+    import hashlib
+    import re
+
+    item = _item_n(35)
+    rule = " ".join((archive.data_dir() / "ibm_fez" / "t23-rule.md").read_text().split()).replace("**", "")
+    words = item.split("**What each word means,**", 1)[1].split("**The rulings.**", 1)[0]
+    quoted = re.findall(r"\"(.+?)\"", words)
+    assert len(quoted) == 3 and all(x in rule for x in quoted), [x[:30] for x in quoted if x not in rule]
+    assert "does not say the prediction carries no information" in words and "driven and read at once" in words
+    rulings = (archive.data_dir() / "ibm_fez" / "rulings-t23.md").read_text()
+    assert "22:13:57Z" in rulings and len(re.findall(r"^\d+\. \*\*", rulings, re.M)) == 11
+    assert "The runner counts ten rulings (1 to 9 and 11) and one confirmation (10)." in rulings
+    assert "Eleven numbered items in the author's text, received at 22:13:57 UTC" in item
+    assert "the runner counts ten rulings (1 to 9 and 11) and one confirmation (10)" in item
+    assert all(f"({n}) " in item for n in range(1, 12))
+    assert "Tests 19 to 22 needed five, four, four and eight." in item and "five, four, four and eight" in rule
+    for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 11):
+        assert f"(ruling {n})" in item.split("**Each fault of the rule, named.**", 1)[1], n
+    flat = re.sub(r"\".+?\"", "", item).lower()  # the claims in its own words, not in quotation
+    for word in ("because", "caused", "due to", "holds for", "confirms", "confirmed", "refut", "replicat" + "es"):
+        assert word not in flat, word
+    for word in ("calibration of the gate", "gate calibration", "better qubit", "worse qubit", "allowance", "cost"):
+        assert word not in flat, word
+    assert "—" not in item and "–" not in item
+    findings = " ".join((ROOT / "docs" / "findings.md").read_text().split())
+    i27 = findings.split('<a id="finding-27"></a>', 1)[1].split('<a id="finding-28"></a>', 1)[0]
+    pointer = "Finding 35 measures a qubit's readout and its bias after a Hadamard in one job, on 17 December 2026."
+    assert findings.count(pointer) == 1 and i27.index(pointer) > i27.index(A30_NOTE_27[2:])
+    assert i27.split(A30_NOTE_27, 1)[1].strip().removesuffix("28.").strip() == pointer
+    shown = findings.split("## What it has not shown", 1)[1].split(" ## ", 1)[0]
+    assert (
+        "- **One date of a Hadamard survey.** Test 23 read every qubit of ibm_fez on 17 December 2026, all driven at "
+        "once. NOT SEPARATED FROM A CONSTANT shows neither that the formula holds nor that it fails." in shown
+    )
+    readme = " ".join((ROOT / "README.md").read_text().split())
+    assert (
+        "| A qubit's readout asymmetry against its bias after a Hadamard | [35](docs/findings.md#finding-35) |"
+        in readme
+    )
+    t = _t23()
+    for name, key in (("t23-rule.md", "sha256"), ("analyse_t23.py", None)):
+        digest = hashlib.sha256((archive.data_dir() / "ibm_fez" / name).read_bytes()).hexdigest()
+        want = t["meta"]["rule"][key] if key else t["meta"]["rule"]["analysis"]["sha256"]
+        assert digest == want
+    assert "(diagrams/bias-against-asymmetry-t23.svg)" in (ROOT / "docs" / "findings.md").read_text()
