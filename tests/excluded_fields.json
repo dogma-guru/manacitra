@@ -2898,6 +2898,20 @@
    "archived/analysis/jobs/2/this_scan/b_ci90": "a 90% bootstrap interval: on another random stream it moves by up to 0.000668 (over 40 other seeds of the five random streams job 2's analysis draws), as test 20's analogue does (A29); it reproduces exactly under the run's seeds on macOS; finding 34 quotes it from the archive, checked by tests/test_readme_numbers.py",
    "archived/analysis/jobs/2/this_scan/delta_ci90_kHz": "a 90% bootstrap interval: on another random stream it moves by up to 0.00502 (over 40 other seeds of the five random streams job 2's analysis draws), as test 20's analogue does (A29); it reproduces exactly under the run's seeds on macOS; finding 34 quotes it from the archive, checked by tests/test_readme_numbers.py",
    "archived/analysis/jobs/2/analysis/beside/1_telegraph_T/lines_against_the_band": "the diagnostic model T's fit beside job 2's verdict: from other random starts it lands elsewhere, so its fields move by up to 500 over 40 other seeds of the five random streams job 2's analysis draws, and its two flags change; it reproduces exactly under the run's seeds on macOS; finding 34 quotes nothing from it"
+  },
+  "ibm_fez/t23-asymmetry-and-hadamard.json": {
+   "meta": "record metadata (provenance: the sources and scripts by SHA-256, the job IDs, the rule, its analysis and its rehearsal files with the issue that carried them, the raw results named by SHA-256 and not published, the files beside): not a statistic",
+   "counts_files": "each job's counts file as the analysis read it, with its SHA-256: input",
+   "published_tables": "the published tables as saved, each with its SHA-256: input",
+   "jobs": "each job's submission and fetch records: its ID, tag, qubits, positions, structural checks, sampler options, circuit digests, stamps, window and cycle, status and versions, and IBM's times and the raw result's SHA-256: a record of the run, not a statistic",
+   "archived/cards/A/versions": "the Python and numpy versions the card was written under: provenance",
+   "archived/cards/B/versions": "the Python and numpy versions the card was written under: provenance",
+   "archived/card_files": "each card's file name and SHA-256: provenance",
+   "archived/run_analysis": "the analysis log: the raw, counts and card SHA-256 values, exit codes and output, and section 8 item 6, the runner's computation from the two cards, checked by tests/test_t23.py and tests/test_readme_numbers.py: a record",
+   "archived/decisions": "the decisions before each job, without figures: a record",
+   "archived/rehearsal": "Test 23's record (A31): the rehearsal's outputs (t23-rule.md section 11), on a made-up job, a fake backend and a simulator, which check the code and measure nothing: a record",
+   "calibration_record": "every read of the published calibration stamp by the run and the walk of the 48 hours before the go: a record",
+   "source_code": "the run's code as verbatim lines of the scripts as run, named by their SHA-256: a record, not a statistic"
   }
  }
 }

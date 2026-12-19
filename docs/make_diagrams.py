@@ -1792,6 +1792,57 @@ def diagram_duties_by_span_t22(out: Path):
     save(fig, out, "duties-by-span-143-t22")
 
 
+def diagram_bias_against_asymmetry_t23(out: Path):
+    """Finding 35: each of the 156 qubits of ibm_fez in test 23's job A (17 December 2026), its bias b after a Hadamard
+    against its readout asymmetry a measured in the same job, as the job's card gives them, with the line b = a that the
+    formula draws, of slope one, and the constant the words compare it with. The left panel has every qubit; the right,
+    the same axes drawn close, with the qubits beyond it left to the left panel."""
+    rec = archive.load("ibm_fez/t23-asymmetry-and-hadamard.json")
+    card = rec["archived"]["cards"]["A"]
+    rows = card["per_qubit"]
+    a = np.array([r["a"] for r in rows])
+    b = np.array([r["b"] for r in rows])
+    c = card["measured"]["all"]["constant"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 4.3))
+    for ax, lim in ((ax1, (-0.22, 0.05)), (ax2, (-0.03, 0.03))):
+        ax.plot(lim, lim, color=INK_2, lw=1.0, ls=(0, (4, 3)), zorder=1)
+        ax.plot(lim, [c, c], color=SERIES_2, lw=1.0, ls=(0, (1, 2)), zorder=1)
+        inside = (a >= lim[0]) & (a <= lim[1]) & (b >= lim[0]) & (b <= lim[1])
+        ax.scatter(a[inside], b[inside], s=12, color=SERIES_1, alpha=0.75, lw=0, zorder=2)
+        ax.set_xlim(*lim)
+        ax.set_ylim(*lim)
+        ax.set_aspect("equal")
+        ax.set_xlabel("measured asymmetry a = (e01 − e10) / 2")
+        ax.grid(True, color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+    ax1.set_ylabel("bias b after the Hadamard")
+    for r in rows:
+        if r["qubit"] in (72, 149):
+            ax1.annotate(
+                f"qubit {r['qubit']}",
+                (r["a"], r["b"]),
+                xytext=(8, -4 if r["qubit"] == 149 else 4),
+                textcoords="offset points",
+                fontsize=8,
+                color=INK,
+            )
+    ax1.text(-0.07, -0.08, "b = a", fontsize=8, color=INK_2, ha="left", va="top")
+    ax2.text(0.028, 0.021, "b = a", fontsize=8, color=INK_2, ha="right", va="top")
+    ax2.text(0.029, c + 0.001, f"the constant, {c:.4f}", fontsize=8, color=INK, ha="right", va="bottom")
+    n_out = int(np.sum(~((a >= -0.03) & (a <= 0.03) & (b >= -0.03) & (b <= 0.03))))
+    ax2.set_title(f"drawn close; {n_out} qubits lie beyond these axes", fontsize=9, color=INK_2, loc="left")
+    ax1.set_title("every qubit read", fontsize=9, color=INK_2, loc="left")
+    fig.suptitle(
+        "ibm_fez on 17 December 2026, test 23's job A: each qubit's bias after a Hadamard "
+        "against its measured asymmetry",
+        x=0.06,
+        ha="left",
+        fontsize=10.5,
+        color=INK,
+    )
+    save(fig, out, "bias-against-asymmetry-t23")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parent / "diagrams")
@@ -1816,6 +1867,7 @@ def main(argv=None):
     diagram_duties_by_span_t20(a.out)
     diagram_split_by_date_t22(a.out)
     diagram_duties_by_span_t22(a.out)
+    diagram_bias_against_asymmetry_t23(a.out)
     print(f"wrote 18 diagrams (SVG and PNG) to {a.out}")
 
 
