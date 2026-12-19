@@ -112,6 +112,18 @@ def test_the_script_gives_the_rehearsal_card(tmp_path):
     assert not _differences(mine, expected), _differences(mine, expected)[:10]
 
 
+def test_importing_the_script_writes_nothing_under_data(monkeypatch):
+    """With bytecode writing on, as on CI, the import leaves no file under data/, so data/SHA256SUMS still matches."""
+    from _reproduce import analyse_t23_module
+
+    monkeypatch.setattr(sys, "dont_write_bytecode", False)
+    before = {p for p in DATA.rglob("*")}
+    mod = analyse_t23_module()
+    assert callable(mod.analyse) and callable(mod.spearman)
+    assert {p for p in DATA.rglob("*")} == before
+    assert sys.dont_write_bytecode is False  # put back as it was
+
+
 def test_section_8_item_6_from_the_two_cards():
     """The runner's choice under section 9: the script's own rank correlation of job A's b with job B's, and of the
     residuals, over the qubits read in both, in rising order, from the cards' rows."""

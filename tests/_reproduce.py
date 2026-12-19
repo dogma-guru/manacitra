@@ -2210,13 +2210,20 @@ def t22_recomputed() -> dict:
 
 
 def analyse_t23_module():
-    """Test 23's analysis as published beside its record, byte for byte with the digest issue 86 carries (A31)."""
+    """Test 23's analysis as published beside its record, byte for byte with the digest issue 86 carries (A31). It is
+    imported with no bytecode written: a __pycache__ under data/ would be one more file than data/SHA256SUMS lists."""
     import importlib.util
+    import sys
 
     path = ar.data_dir() / "ibm_fez" / "analyse_t23.py"
     spec = importlib.util.spec_from_file_location("analyse_t23", path)
     mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    old = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.dont_write_bytecode = old
     return mod
 
 
