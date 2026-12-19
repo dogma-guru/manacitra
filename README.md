@@ -14,7 +14,7 @@ Manacitra is for people who run work on shared quantum processors and want to ch
 
 ## Latest findings: the desk model's version 5, scored once
 
-On 17 December 2026 ibm_fez's qubit 143 read TWO FIXED FREQUENCIES on the sixth date of its record, with a split δ of 44.65 kHz, under a rule hashed and posted before the run ([finding 34](docs/findings.md#finding-34)). The desk model Sandhi's version 5 made three bets about that run, fixed by digest in a public issue before the rule was written, and each read HOLDS: none counted against the model, and a monitor run before the scan read NEAR THE MONITORS. The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk, and one run is a record, not a calibration. Finding 27 gains a cross-reference to another group's public record of ibm_fez, and test 19's readout series closed with one date; no cause is named. To be released as 0.12.0.
+On 17 December 2026 ibm_fez's qubit 143 read TWO FIXED FREQUENCIES on the sixth date of its record, with a split δ of 44.65 kHz, under a rule hashed and posted before the run ([finding 34](docs/findings.md#finding-34)). The desk model Sandhi's version 5 made three bets about that run, fixed by digest in a public issue before the rule was written, and each read HOLDS: none counted against the model, and a monitor run before the scan read NEAR THE MONITORS. The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk, and one run is a record, not a calibration. Finding 27 gains a cross-reference to another group's public record of ibm_fez, and test 19's readout series closed with one date; no cause is named. Released as 0.12.0 on 19 December 2026.
 
 ## What it does
 
@@ -207,7 +207,7 @@ Every statistic listed in `tests/expected_fields.json` is recomputed from the ar
 
 Please cite the software and, if you use them, the data, using [`CITATION.cff`](CITATION.cff):
 
-> Patel, A. (2026). *Manacitra: a map of your qubits* (version 0.11.0) [Software and data]. Zenodo. https://doi.org/10.5281/zenodo.23228518. Source: https://github.com/dogma-guru/manacitra
+> Patel, A. (2026). *Manacitra: a map of your qubits* (version 0.12.0) [Software and data]. Zenodo. https://doi.org/10.5281/zenodo.23228518. Source: https://github.com/dogma-guru/manacitra
 
 That DOI is the concept DOI, which the badge at the top also points to: it always resolves to the latest version. Each version also has its own DOI, on its Zenodo record; to cite one version exactly, use that (version 0.11.0: [10.5281/zenodo.24404529](https://doi.org/10.5281/zenodo.24404529)).
 

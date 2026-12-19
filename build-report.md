@@ -4771,3 +4771,76 @@ test 22's nine monitor spans as version 5's card reads them, finding 31's figure
 **Checks.** The full suite and ruff; the identifier scan over the tree, the staged files and the git history, with the
 vocabulary list; the DCO check; `tools/sha256sums.py --check`; every copied file scanned before it was copied; every
 added line checked for dashes and the kickoff's words to avoid.
+
+## 54. Amendment A31: finding 35, test 23, into release 0.12.0 (19 December 2026)
+
+**Why.** By the author's approval of A31 on 17 December 2026 (UTC), in chat, the amendment publishes test 23's record,
+under the rule and the analysis script fixed by digest in issue 86, adds finding 35 and puts it into release 0.12.0.
+This section is written with the release pull request; A31's own pull request, 88, did not carry one.
+
+**Sources.** The hand-back of test 23, every one of its 39 files checked against its `SHA256SUMS`; the rule and the
+script against issue 86; the rehearsal's made-up job and its card against the rule's section 2. Nothing whose name
+contains "SEALED", "mantri-read", "expectations" or "scorecard-and" was read, and the preprint the rule cites was not
+read by the runner.
+
+**The data.** `ibm_fez/t23-asymmetry-and-hadamard.json`, one record: the counts files, the cards, the published tables,
+the stamps and the walk, the submission and fetch records, the decisions and the rehearsal's outputs; the raw results
+are named by SHA-256 and not published. The rule, the script, the rulings, the report before the go and the desk check
+with its output are beside it byte for byte, and the hash check with one replacement, in the record's
+`meta.replacements`. The rehearsal is in `desk/t23/`, since every JSON file in `ibm_fez/` is read as a run's record.
+
+**The recompute.** `tests/_reproduce.py` gains one case, 2,604 fields of the two cards, by the published script.
+`tests/test_t23.py` runs the script as the rule gives it on both counts files and on the rehearsal's job, and compares
+the cards, the versions aside. No field was excluded as seed-sensitive.
+
+**The text.** Finding 35 with one figure; one sentence after finding 27's dated note; one bullet in what has not been
+shown; the README's row and count; the changelog's entry and one sentence in 0.12.0's lead.
+
+**After the review.** The author's review of `ac29d57` asked for two fixes, made in `f277563`. CI then failed on both
+Python versions: a test's import of the published script wrote a bytecode cache under `data/`, one file more than
+`data/SHA256SUMS` lists. `22f4130` imports it without writing bytecode, with a test. The runner's own machine turns
+bytecode writing off, which is why its runs of the suite had passed.
+
+## 55. Release v0.12.0 (19 December 2026)
+
+**What it carries.** Amendments A30 (pull request 87, section 53) and A31 (pull request 88, section 54): findings 34
+and 35, on tests 22 and 23, with their records and posted rules; the desk model Sandhi's version 5, with its card on
+test 22; version 4.1's scorecard on the same test; and the dated notes after findings 27 and 32. Pull request 87 merged
+as `a8163ad` at 01:26:53 UTC on 18 December, and pull request 88 as `0d77d20` at 02:40:57 UTC on 19 December, on the
+author's go ("Merge A31"), each with a merge commit and after every check had passed on its head.
+
+**Signing on `main`** ran after each merge and passed: bundle commits `ad4f4bd`, for A30, and `90565b9`, for A31. At
+`90565b9` every one of the 689 signed targets in `data/` carries a bundle, and no bundle is without its file.
+
+**The version, 0.12.0, as the kickoff of A30 names it,** and the author's go for this pull request, given in chat on 19
+December ("go"):
+- **Where it is set.** In `pyproject.toml`, the package, `CITATION.cff` (`version`, and `date-released` 2026-12-19) and
+  the README's citation. The changelog heading `## 0.12.0 (unreleased)` becomes `## 0.12.0 (19 December 2026)`, and the
+  README's "To be released as 0.12.0." becomes "Released as 0.12.0 on 19 December 2026.". The date is the UTC date of
+  this pull request; if the release is published on a later UTC date, the date is changed before the tag.
+- **What keeps them together.** `test_the_version_is_the_same_everywhere` and `test_the_citation_uses_the_concept_doi`,
+  as they stand. The README's sentence is checked by `test_the_readme_opens_with_the_latest_findings` and the changelog
+  heading by `test_the_changelog_0_12_0`, and "To be released as 0.12.0" joins the retired phrases.
+- **The package.** Since 0.11.0, `src/` changes only in the version line. The workflow's `build-release` job builds the
+  packages from the tag as `manacitra-0.12.0`.
+
+**The citation.** `CITATION.cff` and the README's citation keep the concept DOI, `10.5281/zenodo.23228518`. The README's
+version-DOI parenthetical, and `CITATION.cff`'s identifiers, name v0.11.0's DOI until Zenodo has minted v0.12.0's.
+
+**Signing.** This pull request changes no signed file and no bundle, so its merge has no bundle commit, and the tag goes
+on its merge commit.
+
+**The release assets.** None but what the workflow's `build-release` job builds and `sign-release` signs: the sdist, the
+wheel and their `SHA256SUMS`. A30 and A31 name no other file to attach.
+
+**The release path,** the rest of A30's kickoff section 8, each step on the author's go:
+3. the merge of this pull request with a merge commit; the tree check against `…/sign.yml@refs/heads/main` and the git
+   identity scan; then the annotated tag, `git tag -a v0.12.0 -m "Manacitra 0.12.0"`, on the merge commit;
+4. the release, with the changelog's entry as its notes; its signed assets checked from a fresh download against
+   `@refs/tags/v0.12.0`, with the negative control against `@refs/tags/v0.11.0`;
+5. the version DOI, once Zenodo has minted it (`docs/v0.12.0-doi`); if the Zenodo webhook times out, the author
+   redelivers it.
+
+The issue steps, for issues 84, 85, 77 and 86, follow the release's check from a fresh download, on their own go. The
+merge, the tag, the release and its check, and the DOI are recorded here as each step is taken. The hand-back is
+`release-0.12.0-report.md`.
