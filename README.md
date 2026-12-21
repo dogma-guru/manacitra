@@ -14,7 +14,7 @@ Manacitra is for people who run work on shared quantum processors and want to ch
 
 ## Latest findings: the desk model's version 5, scored once
 
-On 17 December 2026 ibm_fez's qubit 143 read TWO FIXED FREQUENCIES on the sixth date of its record, with a split δ of 44.65 kHz, under a rule hashed and posted before the run ([finding 34](docs/findings.md#finding-34)). The desk model Sandhi's version 5 made three bets about that run, fixed by digest in a public issue before the rule was written, and each read HOLDS: none counted against the model, and a monitor run before the scan read NEAR THE MONITORS. The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk, and one run is a record, not a calibration. Finding 27 gains a cross-reference to another group's public record of ibm_fez, and test 19's readout series closed with one date; no cause is named. Released as 0.12.0 on 19 December 2026.
+On 17 December 2026 ibm_fez's qubit 143 read TWO FIXED FREQUENCIES on the sixth date of its record, with a split δ of 44.65 kHz, under a rule hashed and posted before the run ([finding 34](docs/findings.md#finding-34)). The desk model Sandhi's version 5 made three bets about that run, fixed by digest in a public issue before the rule was written, and each read HOLDS: none counted against the model, and a monitor run before the scan read NEAR THE MONITORS. The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk, and one run is a record, not a calibration. Finding 27 gains a cross-reference to another group's public record of ibm_fez, and test 19's readout series closed with one date; no cause is named. Released as 0.12.0 on 22 December 2026.
 
 ## What it does
 
