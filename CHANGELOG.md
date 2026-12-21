@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.12.0 (19 December 2026)
+## 0.12.0 (22 December 2026)
 
 One record under a rule hashed before it, scored against bets hashed before the rule. On 17 December 2026 ibm_fez's qubit 143 read TWO FIXED FREQUENCIES on its scan's fifth date, the sixth of the qubit's record, with a split of 44.65 kHz. The desk model Sandhi's version 5 made three bets about that run, fixed by digest in a public issue before the run's rule was written: the direction of each monitor state against the same run's scan, the monitors' duty, and the gap between the scan's weight and that duty. Each read HOLDS: ten directions within 8°, the largest 3.87°, where the scan's lines sat about 28° from their place on 17 November; five spans' duties from 0.276 to 0.380, with mean 0.328; a gap of 0.209 against a floor of 0.05. One span of six was not read. A monitor run before the scan read NEAR THE MONITORS. None of the outcomes carried from version 4.1 counted against version 5. The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk, and one run is a record, not a calibration. Finding 27 gains a dated cross-reference to another group's public record of ibm_fez's qubit 72. Test 19's series closed with one date. A survey of every ibm_fez qubit on 17 December read a qubit's measured readout asymmetry as NOT SEPARATED FROM A CONSTANT in predicting its bias after a Hadamard, and the published table as WORSE THAN A CONSTANT, with one qubit deciding that word. No cause is named.
 

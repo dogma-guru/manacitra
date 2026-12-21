@@ -4801,7 +4801,7 @@ Python versions: a test's import of the published script wrote a bytecode cache 
 `data/SHA256SUMS` lists. `22f4130` imports it without writing bytecode, with a test. The runner's own machine turns
 bytecode writing off, which is why its runs of the suite had passed.
 
-## 55. Release v0.12.0 (19 December 2026)
+## 55. Release v0.12.0 (22 December 2026)
 
 **What it carries.** Amendments A30 (pull request 87, section 53) and A31 (pull request 88, section 54): findings 34
 and 35, on tests 22 and 23, with their records and posted rules; the desk model Sandhi's version 5, with its card on
@@ -4817,7 +4817,8 @@ December ("go"):
 - **Where it is set.** In `pyproject.toml`, the package, `CITATION.cff` (`version`, and `date-released` 2026-12-19) and
   the README's citation. The changelog heading `## 0.12.0 (unreleased)` becomes `## 0.12.0 (19 December 2026)`, and the
   README's "To be released as 0.12.0." becomes "Released as 0.12.0 on 19 December 2026.". The date is the UTC date of
-  this pull request; if the release is published on a later UTC date, the date is changed before the tag.
+  this pull request; if the release is published on a later UTC date, the date is changed before the tag. It was
+  (below).
 - **What keeps them together.** `test_the_version_is_the_same_everywhere` and `test_the_citation_uses_the_concept_doi`,
   as they stand. The README's sentence is checked by `test_the_readme_opens_with_the_latest_findings` and the changelog
   heading by `test_the_changelog_0_12_0`, and "To be released as 0.12.0" joins the retired phrases.
@@ -4844,3 +4845,23 @@ wheel and their `SHA256SUMS`. A30 and A31 name no other file to attach.
 The issue steps, for issues 84, 85, 77 and 86, follow the release's check from a fresh download, on their own go. The
 merge, the tag, the release and its check, and the DOI are recorded here as each step is taken. The hand-back is
 `release-0.12.0-report.md`.
+
+**The merge, the tree check and the first tag.** Pull request 89 merged as `6ca0766` with a merge commit, at 11:35:51
+UTC on 19 December, on the author's go ("yes") after every check had passed on its head, `f918f13`. No signed file
+changed, and the signing run on `6ca0766` committed nothing. The tree check, at 11:37:35 to 11:37:37 UTC on 19 December,
+on a fresh clone of `6ca0766`: all 689 signed files in `data/` have a bundle, and all 689 gave OK offline against
+`…/sign.yml@refs/heads/main`, each once. The negative control: `data/ibm_fez/t23-asymmetry-and-hadamard.json`, new in
+A31, against `…/sign.yml@refs/tags/v0.11.0` fails (exit status 1). The git identity scan was clean (246 reachable
+commits). The DCO check names GitHub's merge commit `6ca0766`, which has no Signed-off-by line, as at earlier releases.
+The tool: `sigstore` 4.5.0 (wheel `f045b207…`, the same as 0.11.0's), with Python 3.15.2, by the author's standing leave
+(A20, C2), installed from its 31 downloaded wheels alone into a throwaway environment outside the repository, with no
+credentials, and deleted afterwards. The annotated tag `v0.12.0` (tag object `70460b4`, "Manacitra 0.12.0") was put on
+`6ca0766` and pushed at 11:38 UTC on 19 December.
+
+**The date, and the tag moved.** The release was not published on 19 December. On 21 December (UTC), by the author's
+choice in chat ("Go with your recommendation"), the pull request from `release/v0.12.0-date` changes the date to 22
+December, the UTC date on which the release is published, in the changelog heading, `CITATION.cff`'s `date-released`,
+the README's sentence, this section's heading and the tests that check them, and "Released as 0.12.0 on 19 December
+2026" joins the retired phrases. It changes no signed file. Once it is merged, the tag `v0.12.0` is deleted and put on
+its merge commit, as an annotated tag with the same message. No release, download, Zenodo record or DOI had used the
+first tag.
