@@ -4865,3 +4865,42 @@ the README's sentence, this section's heading and the tests that check them, and
 2026" joins the retired phrases. It changes no signed file. Once it is merged, the tag `v0.12.0` is deleted and put on
 its merge commit, as an annotated tag with the same message. No release, download, Zenodo record or DOI had used the
 first tag.
+
+**The release, each step by the author's go given in chat.**
+- **The merge of the date.** Pull request 90, from `release/v0.12.0-date`, was merged as `2abe53c` with a merge commit,
+  at 23:51:02 UTC on 21 December, after every check had passed on its head, `a07525b`; the full suite in a clean clone
+  passed beforehand (1132 passed, 4 skipped). No signed file changed, and the signing run on `2abe53c` committed
+  nothing, so the tag is on the merge commit.
+- **The tree check, before the tag was moved,** at 23:51:20 to 23:51:22 UTC on 21 December, on a fresh clone of
+  `2abe53c`: all 689 signed files in `data/` have a bundle, and all 689 gave OK offline against
+  `…/sign.yml@refs/heads/main`, each once. The negative control against `…/sign.yml@refs/tags/v0.11.0` fails (exit
+  status 1). The git identity scan was clean (248 reachable commits). The tool is the one named above, in a fresh
+  throwaway environment, deleted afterwards.
+- **The tag and the release.** The tag `v0.12.0` was deleted from `6ca0766` and put on `2abe53c`, annotated and
+  unsigned, as every earlier tag (tag object `cac49f5`, message "Manacitra 0.12.0"), pushed at 23:51:36 UTC on 21
+  December. The release is at <https://github.com/dogma-guru/manacitra/releases/tag/v0.12.0>, published at 00:00:45
+  UTC on 22 December, with the changelog's 0.12.0 entry as its notes. No file was attached beyond what the workflow
+  builds.
+- **The release's signing run:** `build-release` and `sign-release` passed. The release carries the
+  sdist, the wheel and `SHA256SUMS`, and GitHub's two source archives, each with its `.sigstore.json` bundle.
+- **Its assets, from a fresh download,** at 00:02:48 to 00:02:49 UTC on 22 December, each file checked one at a time:
+  all five gave OK offline against `…/sign.yml@refs/tags/v0.12.0`, the wheel (159,337 bytes), the sdist (406,765 bytes),
+  `SHA256SUMS` and GitHub's two source archives; `SHA256SUMS` matches both packages. The negative control: the wheel
+  against `…@refs/tags/v0.11.0` fails (exit status 1). The wheel carries version 0.12.0, and neither package contains
+  `data/` (27 and 74 entries).
+- **Zenodo.** Of GitHub's first release events, `published` and `created` were answered with HTTP 202, and `released`
+  timed out (HTTP 500); no record followed. On 22 December, by the author's delegation in chat ("Go ahead and complete
+  the tasks needed"), `released` was redelivered at 14:52:44 UTC and answered with HTTP 409, and `published` at
+  14:55:00 UTC and timed out (HTTP 504); no further redelivery was made, so as not to risk a second record. Zenodo
+  archived v0.12.0 with its own DOI, `10.5281/zenodo.25788343` (record created 10:24:32 UTC on 30 December, linked to
+  the `v0.12.0` tree), under the concept DOI `10.5281/zenodo.23228518`, which now resolves to it. Checked at 18:29 UTC
+  on 31 December: it is the only v0.12.0 record among the concept's 14 versions, and its archive holds the same 1534
+  files, byte for byte, as GitHub's source archive of the tag, at `2abe53c`. Zenodo dates the record 2026-12-30, the
+  day it was created; the release date this repository gives is 22 December 2026, the day the release was published,
+  and it is not changed.
+- **The issues (section 9 of A30's kickoff, and A31's issue 86),** at 14:57:00 to 14:57:06 UTC on 22 December, after
+  the release's check from a fresh download, by the same delegation. Each issue was read first, and every SHA-256 posted
+  in them is that of a file in the `v0.12.0` tree. Issues 84, 85, 77 and 86 are closed, each with its one comment and
+  no other text.
+- **Step 5.** The README's version-DOI parenthetical names v0.12.0's DOI, `CITATION.cff` lists it among its
+  `identifiers` beside the concept DOI (its `doi` stays the concept DOI), and `VERSION_DOIS` gains its line.
