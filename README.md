@@ -14,7 +14,7 @@ Manacitra is for people who run work on shared quantum processors and want to ch
 
 ## Latest findings: the desk model's version 5, scored a second time
 
-On 1 January 2027 (UTC) the run of finding 34 was made again on ibm_fez's qubit 143, under a rule hashed and posted before any job was built, and the scan read TWO FIXED FREQUENCIES on the seventh date of the qubit's record, with a split δ of 44.29 kHz and a two-line fit at 10.59 in χ² per degree of freedom, against 2.20 on 17 December ([finding 36](docs/findings.md#finding-36)). The desk model Sandhi's version 5 was scored on it by the same three bets, unchanged, and each again read HOLDS: none counted against the model, and the monitor run before the scan read NEAR THE MONITORS. The two scorecards are set side by side and not pooled, and no word is given for the pair. The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk, and no other model was scored beside version 5 on either run; no cause is named. To be released as 0.13.0.
+On 1 January 2027 (UTC) the run of finding 34 was made again on ibm_fez's qubit 143, under a rule hashed and posted before any job was built, and the scan read TWO FIXED FREQUENCIES on the seventh date of the qubit's record, with a split δ of 44.29 kHz and a two-line fit at 10.59 in χ² per degree of freedom, against 2.20 on 17 December ([finding 36](docs/findings.md#finding-36)). The desk model Sandhi's version 5 was scored on it by the same three bets, unchanged, and each again read HOLDS: none counted against the model, and the monitor run before the scan read NEAR THE MONITORS. The two scorecards are set side by side and not pooled, and no word is given for the pair. The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk, and no other model was scored beside version 5 on either run; no cause is named. Released as 0.13.0 on 1 January 2027.
 
 ## What it does
 
@@ -209,7 +209,7 @@ Every statistic listed in `tests/expected_fields.json` is recomputed from the ar
 
 Please cite the software and, if you use them, the data, using [`CITATION.cff`](CITATION.cff):
 
-> Patel, A. (2026). *Manacitra: a map of your qubits* (version 0.12.0) [Software and data]. Zenodo. https://doi.org/10.5281/zenodo.23228518. Source: https://github.com/dogma-guru/manacitra
+> Patel, A. (2027). *Manacitra: a map of your qubits* (version 0.13.0) [Software and data]. Zenodo. https://doi.org/10.5281/zenodo.23228518. Source: https://github.com/dogma-guru/manacitra
 
 That DOI is the concept DOI, which the badge at the top also points to: it always resolves to the latest version. Each version also has its own DOI, on its Zenodo record; to cite one version exactly, use that (version 0.12.0: [10.5281/zenodo.25788343](https://doi.org/10.5281/zenodo.25788343)).
 

@@ -29,7 +29,7 @@ def test_every_reference_names_the_home():
     assert re.search(r'^repository-code: "([^"]+)"$', _read("CITATION.cff"), re.M).group(1) == HOME
     assert tomllib.loads(_read("pyproject.toml"))["project"]["urls"]["Repository"] == HOME
     readme = _read("README.md")
-    citation = [line for line in readme.splitlines() if line.startswith("> Patel, A. (2026).")]
+    citation = [line for line in readme.splitlines() if line.startswith("> Patel, A. (2027).")]
     assert len(citation) == 1 and citation[0].split()[-1] == HOME
     assert f"git clone {HOME}.git" in readme
     assert f'pip install "git+{HOME}"' in readme
@@ -112,8 +112,8 @@ V010_DOI = VERSION_DOIS["0.1.0"]
 
 
 def test_the_version_is_the_same_everywhere():
-    """pyproject.toml, the package, CITATION.cff and the README's citation name one version (0.12.0 since 19
-    December)."""
+    """pyproject.toml, the package, CITATION.cff and the README's citation name one version (0.13.0 since 1
+    January 2027)."""
     import manacitra
 
     version = tomllib.loads(_read("pyproject.toml"))["project"]["version"]
@@ -136,7 +136,7 @@ def test_the_citation_uses_the_concept_doi():
     released = datetime.datetime.strptime(day, "%d %B %Y").date().isoformat()
     assert re.search(r"^date-released: (.+)$", _read("CITATION.cff"), re.M).group(1) == released
     readme = _read("README.md")
-    citation = next(line for line in readme.splitlines() if line.startswith("> Patel, A. (2026)."))
+    citation = next(line for line in readme.splitlines() if line.startswith("> Patel, A. (2027)."))
     assert f"https://doi.org/{CONCEPT_DOI}." in citation
     assert f"(https://doi.org/{CONCEPT_DOI})" in readme.split("\n## What it does", 1)[0], "the badge, at the top"
     latest = max(VERSION_DOIS, key=lambda v: tuple(map(int, v.split("."))))
