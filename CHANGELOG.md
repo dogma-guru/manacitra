@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.13.0 (unreleased)
+## 0.13.0 (1 January 2027)
 
 One run made a second time, under a rule hashed before any job was built, and scored by the same bets, unchanged. On 1 January 2027 (UTC) ibm_fez's qubit 143 read TWO FIXED FREQUENCIES on its scan's sixth date, the seventh of the qubit's record, with a split of 44.29 kHz; the two-line fit's χ² per degree of freedom was 10.59, against 2.20 on 17 December. The desk model Sandhi's version 5 was scored a second time by its three bets: each again read HOLDS, twelve directions within 8°, the largest 4.455°; six spans' duties from 0.247 to 0.341, with mean 0.310; a gap of 0.237 against a floor of 0.05. The monitor run before the scan read NEAR THE MONITORS, and none of the outcomes carried from version 4.1 counted against version 5. The two scorecards are set side by side and not pooled, and no word is given for the pair. The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk. No cause is named.
 

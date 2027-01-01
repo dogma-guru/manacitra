@@ -4969,3 +4969,44 @@ beside others, without the fit's quality that the text sets next to it.
 **Checks.** The full suite and ruff, also in a clean clone; the identifier scan over the tree, the staged files and the
 git history; the DCO check; `tools/sha256sums.py --check`; every added line checked for dashes and the kickoff's words to
 avoid.
+
+## 57. Release v0.13.0 (1 January 2027)
+
+**What it carries.** Amendment A32 (pull request 93, section 56): finding 36, on test 24, with its record and posted
+rule; the desk model Sandhi's version 5's second card, and version 4.1's scorecard on the same test; the rule's made-up
+turned runs; and the scans of tests 22 and 24 by execution span, a reading after the data. Pull request 93 merged as
+`782bbdd` at 22:26:14 UTC on 1 January, on the author's go, with a merge commit and after every check had passed on its
+head.
+
+**Signing on `main`** ran after the merge: bundle commit `1650862`. There, every one of the 703 signed targets in
+`data/` carries a bundle, and no bundle is without its file.
+
+**The version, 0.13.0, as the kickoff of A32 names it.**
+- **Where it is set.** In `pyproject.toml`, the package, `CITATION.cff` (`version`, and `date-released` 2027-01-01) and
+  the README's citation. The changelog heading `## 0.13.0 (unreleased)` becomes `## 0.13.0 (1 January 2027)`, and the
+  README's "To be released as 0.13.0." becomes "Released as 0.13.0 on 1 January 2027.". The date is the UTC date on which
+  the release is to be published; if it is published on a later UTC date, the date is changed before the tag.
+- **The citation's year.** The README's citation names the year of the version it cites, so it becomes "(2027)", with
+  `date-released`.
+- **What keeps them together.** `test_the_version_is_the_same_everywhere` and `test_the_citation_uses_the_concept_doi`.
+  The README's sentence is checked by `test_the_readme_opens_with_the_latest_findings` and the changelog heading by
+  `test_the_changelog_0_12_0`, and "To be released as 0.13.0" joins the retired phrases.
+- **The package.** Since 0.12.0, `src/` changes only in the version line.
+
+**The citation.** `CITATION.cff` and the README's citation keep the concept DOI, `10.5281/zenodo.23228518`. The README's
+version-DOI parenthetical, and `CITATION.cff`'s identifiers, name v0.12.0's DOI until Zenodo has minted v0.13.0's.
+
+**Signing.** This pull request changes no signed file and no bundle, so its merge has no bundle commit, and the tag goes
+on its merge commit.
+
+**The release assets.** None but what the workflow's `build-release` job builds and `sign-release` signs: the sdist, the
+wheel and their `SHA256SUMS`.
+
+**The release path,** A30's kickoff section 8 as A32's names it, each step on the author's go:
+3. the merge of this pull request with a merge commit; the tree check against `…/sign.yml@refs/heads/main` and the git
+   identity scan; then the annotated tag, `git tag -a v0.13.0 -m "Manacitra 0.13.0"`, on the merge commit;
+4. the release, with the changelog's entry as its notes; its signed assets checked from a fresh download against
+   `@refs/tags/v0.13.0`, with the negative control against `@refs/tags/v0.12.0`;
+5. the version DOI, once Zenodo has minted it (`docs/v0.13.0-doi`).
+
+Issue 92 is closed after the release's check from a fresh download, on its own go, with the comment the kickoff fixed.

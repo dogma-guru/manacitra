@@ -856,6 +856,7 @@ RETIRED = [
     "the thirty five findings in full",  # A32: thirty six
     "To be released as 0.12.0",  # the 0.12.0 release: released, with its date
     "Released as 0.12.0 on 19 December 2026",  # the 0.12.0 release: published on 22 December (UTC), dated so
+    "To be released as 0.13.0",  # the 0.13.0 release: released, with its date
     "Thirty findings, from runs on 5 to 19 October 2026",  # A29: thirty three, from 5 October to 17 November
     "The findings come from runs on 5 to 19 October 2026",  # A29, the same
     "the thirty findings in full",  # A29: thirty three
@@ -2589,7 +2590,8 @@ def test_the_readme_opens_with_the_latest_findings():
     second time", in at most six sentences, each claim checked here against the records: 143's word, split and fit on 1
     January, the seventh date of its record; the rule posted before any job; version 5's three words and the first
     monitor's, by the same bets file as test 22; the bets' bounds as the bets file states them. It gives no word for the
-    pair, names no cause, carries none of the words the kickoff keeps out, and ends "To be released as 0.13.0."."""
+    pair, names no cause, carries none of the words the kickoff keeps out, and ends "Released as 0.13.0 on 1
+    January 2027.", as its release pull request dated it."""
     import re
 
     from _reproduce import reuse_doc
@@ -2636,7 +2638,7 @@ def test_the_readme_opens_with_the_latest_findings():
         "The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk, and no other "
         "model was scored beside version 5 on either run; no cause is named." in flat
     )
-    assert flat.endswith("To be released as 0.13.0.")
+    assert flat.endswith("Released as 0.13.0 on 1 January 2027.")  # its release pull request dated it
     for word in ("parit", "veri" + "fied", "valid" + "ated", "prov" + "en", "confirm", "support", "passed"):
         assert word not in flat.lower(), word
     for word in ("later version", "risk of", "odds", "allowance", "expect", "cause of"):
@@ -7252,8 +7254,8 @@ def test_the_changelog_0_12_0():
     section 6: one sentence put in before "No cause is named.", by the author's ruling; the A31 entry after A30's."""
     log = (ROOT / "CHANGELOG.md").read_text()
     assert log.index("## 0.12.0 (22 December 2026)") < log.index("## 0.11.0 (20 November 2026)")
-    assert log.index("## 0.13.0 (unreleased)") < log.index("## 0.12.0 (22 December 2026)")  # A32
-    assert log.count("(unreleased)") == 1 and "## Unreleased" not in log  # the release pull request dated 0.12.0
+    assert log.index("## 0.13.0 (1 January 2027)") < log.index("## 0.12.0 (22 December 2026)")  # A32
+    assert "(unreleased)" not in log and "## Unreleased" not in log  # the release pull request dated it
     entry = log.split("## 0.12.0 (22 December 2026)", 1)[1].split("\n## ", 1)[0]
     lead = (
         "One record under a rule hashed before it, scored against bets hashed before the rule. On 17 December 2026 "
@@ -7883,7 +7885,7 @@ def test_finding_36_beside_the_finding():
     assert any(x.startswith("| test 24, 1 January 2027 |") for x in kick.splitlines())
     index = " ".join((ROOT / "docs" / "index.md").read_text().split())
     assert "they are fixed again in `data/ibm_fez/t24-rule.md`, and stated in finding 36." in index
-    entry = (ROOT / "CHANGELOG.md").read_text().split("## 0.13.0 (unreleased)", 1)[1].split("\n## ", 1)[0]
+    entry = (ROOT / "CHANGELOG.md").read_text().split("## 0.13.0 (1 January 2027)", 1)[1].split("\n## ", 1)[0]
     assert "- Amendment A32: finding 36 (test 24)" in entry and "The package is unchanged." in entry
     assert "—" not in entry and "–" not in entry
     sec = (ROOT / "build-report.md").read_text().split("## 56. Amendment A32:", 1)[1].split("\n## ", 1)[0]
