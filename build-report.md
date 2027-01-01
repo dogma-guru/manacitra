@@ -4941,15 +4941,22 @@ earlier dates changes.
 - `ibm_fez/t22-span-readings.json` and `t24-span-readings.json`: the span reading of each scan, beside the record and
   not in it. Test 22's record, card and rule keep their published bytes.
 
-**The recompute.** `tests/_reproduce.py` gains two cases. "Test 24, qubit 143's scan on its seventh date": 3,003 fields,
+**The recompute.** `tests/_reproduce.py` gains two cases. "Test 24, qubit 143's scan on its seventh date": 2,960 fields,
 job 2 by `t22_scan` with the run's seeds, 39 of them marked as resampling shots and compared at 10⁻³. "Tests 22 and 24,
 the scans by execution span": 861 fields a scan. Under A25's rule for test 7, job 2 was recomputed under 40 other seeds
-of its random streams: each of the 39 marked fields moved by less than 10⁻³, the largest by 0.000667, and the 23 fields
-that moved more are excluded with their movement. They are test 22's 24 less one, which did not move here and is
-compared. The periodogram's peaks and their height over its floor also move with the periodogram's seed; they are
-compared as test 22's are, under the run's seed. `tests/test_sandhi.py` checks the card's words and numbers, recounts
-version 4.1's scorecard, and, with the per-shot arrays in `MANACITRA_SHOTS`, reruns version 5's scorer by the rule's
-command on the inputs written back from the record; it was run so for tests 22 and 24, and each card came back.
+of its random streams: each of the 39 marked fields moved by less than 10⁻³, the largest by 0.000667, and the 66 fields
+that moved more are excluded with their movement. They are 23 of test 22's 24, the other having not moved here and being
+compared, and the 43 heights of the periodogram's peaks over its floor (next paragraph). The peaks and their own heights
+are compared. `tests/test_sandhi.py` checks the card's words and numbers, recounts version 4.1's scorecard, and, with
+the per-shot arrays in `MANACITRA_SHOTS`, reruns version 5's scorer by the rule's command on the inputs written back
+from the record; it was run so for tests 22 and 24, and each card came back.
+
+**CI on the first push.** One test failed on Linux, on both Python versions: test 24's case, at a peak's height over the
+periodogram's floor. It differed by 4.44·10⁻⁶ under Python 3.13 and by 0.0465 under 3.11. The floor comes from 1,000
+draws of binomial noise, which a platform's floating point can move (A17's lesson). The 40 seeds had already moved these
+43 fields, by 0.0468 to 0.306, so A25's rule excludes them, as it did in tests 7 and 11; the first push had left them
+compared at 10⁻⁶ by mistake. They are now excluded with their movement. No other field compared at 10⁻⁶ moved by 10⁻⁶ or
+more under those seeds. The record, its words and finding 36 are unchanged, and the finding quotes none of the 43.
 
 **The text.** Finding 36 in `docs/findings.md`, with its table row; in what has not been shown, version 5's one run
 becomes two, one bullet is added, and two bullets that named six dates and one run are brought up to date. The README's
