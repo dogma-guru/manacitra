@@ -236,9 +236,9 @@ def _utc(s):
 
 
 def test_the_findings_dates():
-    # A31: test 23, on 17 December 2026; A30: test 22, on 17 December 2026 (A29: tests 18 to 21)
-    assert "The findings come from runs on 5 October to 17 December 2026." in README
-    assert "Thirty five findings, from runs on 5 October to 17 December 2026." in README
+    # A32: test 24, on 1 January 2027; A31 and A30: tests 23 and 22, on 17 December 2026 (A29: tests 18 to 21)
+    assert "The findings come from runs on 5 October 2026 to 1 January 2027." in README
+    assert "Thirty six findings, from runs on 5 October 2026 to 1 January 2027." in README
     # a reconstruction (A18, ruling R1: Kickoff 47's Part B circuits) is a record about a run, not a run; nor is a
     # record of the provider's published calibration stamps (A23: calibration history 01)
     runs = [
@@ -267,22 +267,25 @@ def test_the_findings_dates():
         "2026-11-16",
         "2026-11-17",
         "2026-12-17",
+        "2027-01-01",
     }
     # Amendment A29: findings 31 to 33, test 18 on 21 October, test 19's date 1 on 16 November, tests 20 and 21 on 17
     later = {
         d: sorted(p.name for p in runs if archive.load(p)["meta"]["utc"][:10] == d)
-        for d in ("2026-10-21", "2026-11-16", "2026-11-17", "2026-12-17")
+        for d in ("2026-10-21", "2026-11-16", "2026-11-17", "2026-12-17", "2027-01-01")
     }
     assert later == {
         "2026-10-21": ["t18-two-monitors.json"],
         "2026-11-16": ["t19-readout-date1.json"],
         "2026-11-17": ["t20-fifth-date.json", "t21-two-qubits.json"],
-        "2026-12-17": ["t22-sixth-date.json", "t23-asymmetry-and-hadamard.json"],  # A30: finding 34; A31: 35
+        # A30: finding 34; A31: 35; A32: test 22's scan by execution span
+        "2026-12-17": ["t22-sixth-date.json", "t22-span-readings.json", "t23-asymmetry-and-hadamard.json"],
+        "2027-01-01": ["t24-seventh-date.json", "t24-span-readings.json"],  # A32: finding 36
     }
     assert all(
         "counts" in archive.load(p) or "counts_files" in archive.load(p)  # A31: test 23's counts files
         for p in runs
-        if p.name in sum(later.values(), [])
+        if p.name in sum(later.values(), []) and not p.name.endswith("-span-readings.json")
     )
     # Amendment A28: finding 30, test 11 on a third day, test 16's read of it and test 17, on 19 October 2026
     day10 = sorted(p.name for p in runs if archive.load(p)["meta"]["utc"][:10] == "2026-10-19")
@@ -846,6 +849,11 @@ RETIRED = [
     "To be released as 0.10.0",  # the 0.10.0 release: released, with its date
     "To be released as 0.11.0",  # the 0.11.0 release: released, with its date
     "Released as 0.11.0 on 19 November 2026",  # the 0.11.0 release: merged on 20 November (UTC), dated so
+    # the 0.12.0 opening, replaced by A32's
+    "Latest findings: the desk model's version 5, scored once",
+    "Thirty five findings, from runs on 5 October to 17 December 2026",  # A32: thirty six, to 1 January 2027
+    "The findings come from runs on 5 October to 17 December 2026",  # A32, the same
+    "the thirty five findings in full",  # A32: thirty six
     "To be released as 0.12.0",  # the 0.12.0 release: released, with its date
     "Released as 0.12.0 on 19 December 2026",  # the 0.12.0 release: published on 22 December (UTC), dated so
     "Thirty findings, from runs on 5 to 19 October 2026",  # A29: thirty three, from 5 October to 17 November
@@ -931,7 +939,7 @@ def test_the_findings_table_matches_the_findings():
     table = findings.split("\n## The findings in one table\n", 1)[1].split("\n## ", 1)[0]
     rows = re.findall(r"^\| \[(\d+)\]\(#finding-\1\) \| (.+?) \| [^|]+ \| ([^|]+) \| (.+?) \|$", table, re.M)
     rows = [(n, head, when.rsplit(", ", 1)[0], verdict) for n, head, when, verdict in rows]  # "37, 38, 6 Oct": 37, 38
-    assert [n for n, *_ in rows] == [str(i) for i in range(1, 36)] == list(full)
+    assert [n for n, *_ in rows] == [str(i) for i in range(1, 37)] == list(full)
     for n, head, kicks, verdict in rows:
         assert head == full[n], n
         item = findings.split(f'<a id="finding-{n}"></a>', 1)[1].split("<a id=", 1)[0]
@@ -976,6 +984,7 @@ THREADS = {
     "Two kingston qubits on a faster clock": (33,),  # A29
     "The desk model's version 5, scored once": (34,),  # A30
     "A qubit's readout asymmetry against its bias after a Hadamard": (35,),  # A31
+    "The desk model's version 5, scored a second time": (36,),  # A32
 }
 
 
@@ -990,7 +999,7 @@ def test_the_readme_table_has_one_row_per_thread():
     kickoffs = (ROOT / "docs" / "kickoffs.md").read_text()
     section = readme.split("\n## Findings\n", 1)[1].split("\n## ", 1)[0]
     assert "](docs/findings.md#the-findings-in-one-table)" in section
-    assert "Thirty five findings, from runs on 5 October to 17 December 2026." in section  # A31: test 23
+    assert "Thirty six findings, from runs on 5 October 2026 to 1 January 2027." in section  # A32: test 24
     rows = re.findall(r"^\| ([^|\[]+?) \| (\[.+?) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", section, re.M)
     assert [r_[0] for r_ in rows] == list(THREADS)
     seen = []
@@ -1008,7 +1017,7 @@ def test_the_readme_table_has_one_row_per_thread():
                     kick_rows += next(line for line in kickoffs.splitlines() if line.startswith(f"| {name}, "))
         words = set(re.findall(r"\b[A-Z]{3,}(?: [A-Z]{3,})*\b", verdict))
         assert words and all(w in kick_rows for w in words), (thread, words - {w for w in words if w in kick_rows})
-    assert sorted(seen) == list(range(1, 36))
+    assert sorted(seen) == list(range(1, 37))
     # the record beside finding 26, Kickoff 60, is named in its thread's row and in the kickoffs table
     assert "Kickoff 60" in dict((r_[0], r_[3]) for r_ in rows)["The rule can say no"]
     assert "| 60, 15 October 2026 |" in kickoffs
@@ -1618,7 +1627,7 @@ def test_what_was_known_before_findings_13_and_14():
     flat = " ".join(README.split())
     assert "with refocusing every idle qubit and with ADAPT's choice of qubits to refocus, has not been run." in flat
     assert (
-        "the thirty five findings in full, with a table of all of them, what was known before them, and what has "
+        "the thirty six findings in full, with a table of all of them, what was known before them, and what has "
         "not been shown." in flat
     )  # A25; A29
 
@@ -2575,68 +2584,62 @@ def test_the_quick_start_prints_what_the_readme_shows():
 
 
 def test_the_readme_opens_with_the_latest_findings():
-    """A30 (A29's section, replaced): a short section at the top of the README, after the opening description and
-    before what it does, the findings table and installation, headed "Latest findings: the desk model's version 5,
-    scored once", in at most five sentences, each claim checked here against the records: 143's word and split on 17
-    December, the sixth date of its record; the rule posted before the run and the bets before the rule; version 5's
-    three words and the first monitor's; the bets' bounds as the bets file states them; finding 27's note and test 19's
-    series. It names no cause, carries none of the words the kickoff keeps out, and ends "Released as 0.12.0 on 22
-    December 2026.", as its date pull request dated it."""
-    import json
+    """A32 (A30's section, replaced): a short section at the top of the README, after the opening description and before
+    what it does, the findings table and installation, headed "Latest findings: the desk model's version 5, scored a
+    second time", in at most six sentences, each claim checked here against the records: 143's word, split and fit on 1
+    January, the seventh date of its record; the rule posted before any job; version 5's three words and the first
+    monitor's, by the same bets file as test 22; the bets' bounds as the bets file states them. It gives no word for the
+    pair, names no cause, carries none of the words the kickoff keeps out, and ends "To be released as 0.13.0."."""
     import re
 
     from _reproduce import reuse_doc
 
     front = (ROOT / "README.md").read_text()
-    head = "\n## Latest findings: the desk model's version 5, scored once\n"
+    head = "\n## Latest findings: the desk model's version 5, scored a second time\n"
     assert head in front
     before, rest = front.split(head, 1)
     section = rest.split("\n## ", 1)[0]
     assert "**Manacitra makes a map of a quantum processor's qubit pairs" in before
     assert not any(h in before for h in ("\n## What it does", "\n## Findings", "\n## Install and try it"))
-    assert "[Latest findings](#latest-findings-the-desk-models-version-5-scored-once)" in before
+    assert "[Latest findings](#latest-findings-the-desk-models-version-5-scored-a-second-time)" in before
     flat = " ".join(section.split())
-    assert len(re.findall(r"[.!?](?:\s|$)", flat + " ")) <= 5
-    t22 = reuse_doc("ibm_fez/t22-sixth-date.json")
-    m = t22["meta"]
-    assert _utc(m["bets"]["posted"]["created_utc"]) < _utc(m["rule"]["posted"]["created_utc"]) < _utc(m["utc"])
-    j2 = t22["archived"]["analysis"]["jobs"]["2"]
-    assert (j2["package_verdict"], _q(j2["analysis"]["fits"]["P"]["params"]["delta_MHz"] * 1e3, 2)) == (
-        "TWO FIXED FREQUENCIES",
-        "44.65",
-    )
+    assert len(re.findall(r"[.!?](?:\s|$)", flat + " ")) <= 6
+    t24, t22 = (reuse_doc(f"ibm_fez/{f}.json") for f in ("t24-seventh-date", "t22-sixth-date"))
+    m = t24["meta"]
+    assert _utc(m["rule"]["posted"]["created_utc"]) < _utc(m["utc"])
+    assert m["bets"] == {k: t22["meta"]["bets"][k] for k in m["bets"]}  # issue 84's, unchanged
+    j24, j22 = (t["archived"]["analysis"]["jobs"]["2"] for t in (t24, t22))
+    assert j24["package_verdict"] == "TWO FIXED FREQUENCIES"
     scans = ("t7-ramsey-xy", "t11-day2-monitor", "t11-day3-monitor", "t20-fifth-date", "t22-sixth-date")
-    dates = sorted({archive.load(f"ibm_fez/{f}.json")["meta"]["utc"][:10] for f in (*scans, "t18-two-monitors")})
-    # the two lines' record, from test 7 on: the scan's five dates and test 18's monitors of 21 October; the sixth date
-    assert dates == ["2026-10-16", "2026-10-17", "2026-10-19", "2026-10-21", "2026-11-17", "2026-12-17"]
+    scans = (*scans, "t24-seventh-date", "t18-two-monitors")
+    dates = sorted({archive.load(f"ibm_fez/{f}.json")["meta"]["utc"][:10] for f in scans})
+    assert len(dates) == 7 and dates[-1] == "2027-01-01"  # the scan's six dates and test 18's monitors of 21 October
+    delta = _q(j24["analysis"]["fits"]["P"]["params"]["delta_MHz"] * 1e3, 2)
+    chi = [_q(j["analysis"]["fits"]["P"]["chi2_per_dof"], 2) for j in (j24, j22)]
     assert (
-        "On 17 December 2026 ibm_fez's qubit 143 read TWO FIXED FREQUENCIES on the sixth date of its record, with a "
-        "split δ of 44.65 kHz, under a rule hashed and posted before the run "
-        "([finding 34](docs/findings.md#finding-34))." in flat
+        "On 1 January 2027 (UTC) the run of finding 34 was made again on ibm_fez's qubit 143, under a rule hashed and "
+        "posted before any job was built, and the scan read TWO FIXED FREQUENCIES on the seventh date of the qubit's "
+        f"record, with a split δ of {delta} kHz and a two-line fit at {chi[0]} in χ² per degree of freedom, against "
+        f"{chi[1]} on 17 December ([finding 36](docs/findings.md#finding-36))." in flat
     )
-    card = json.loads((archive.data_dir() / "desk" / "sandhi" / "v5" / "sandhi-v5-card-t22.json").read_text())
-    words = [card[k]["word"] for k in ("bet_3_1_direction", "bet_3_2_duty", "bet_3_3_gap")]
-    assert words == ["HOLDS"] * 3 and not any(card[k]["counts_against"] for k in ("bet_3_1_direction", "bet_3_3_gap"))
-    assert card["section_4_M0"]["word"] == "NEAR THE MONITORS"
+    card = _v5_card("t24")
+    bets3 = ("bet_3_1_direction", "bet_3_2_duty", "bet_3_3_gap")
+    assert [card[k]["word"] for k in bets3] == ["HOLDS"] * 3 and card["section_4_M0"]["word"] == "NEAR THE MONITORS"
     assert (
-        "The desk model Sandhi's version 5 made three bets about that run, fixed by digest in a public issue before "
-        "the rule was written, and each read HOLDS: none counted against the model, and a monitor run before the scan "
-        "read NEAR THE MONITORS." in flat
+        "The desk model Sandhi's version 5 was scored on it by the same three bets, unchanged, and each again read "
+        "HOLDS: none counted against the model, and the monitor run before the scan read NEAR THE MONITORS. The two "
+        "scorecards are set side by side and not pooled, and no word is given for the pair." in flat
     )
     bets = " ".join((archive.data_dir() / "desk" / "sandhi" / "v5" / "sandhi-v5-bets.md").read_text().split())
     assert "Its bounds are in sample" in bets and "They carry no calibrated risk" in bets
     assert (
-        "The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk, and one run is a "
-        "record, not a calibration." in flat
+        "The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk, and no other "
+        "model was scored beside version 5 on either run; no cause is named." in flat
     )
-    assert (
-        "Finding 27 gains a cross-reference to another group's public record of ibm_fez, and test 19's readout series "
-        "closed with one date; no cause is named." in flat
-    )
-    assert flat.endswith("Released as 0.12.0 on 22 December 2026.")  # its date pull request dated it
-    for word in ("parit", "veri" + "fied", "valid" + "ated", "prov" + "en", "confirm" + "s version", "support" + "ed"):
+    assert flat.endswith("To be released as 0.13.0.")
+    for word in ("parit", "veri" + "fied", "valid" + "ated", "prov" + "en", "confirm", "support", "passed"):
         assert word not in flat.lower(), word
-    for word in ("second run", "later version", "risk of", "odds", "allowance", "expect", "cause of"):
+    for word in ("later version", "risk of", "odds", "allowance", "expect", "cause of"):
         assert word not in flat.lower(), word
     assert flat.lower().count("cause") == 1 and "—" not in flat and "–" not in flat
 
@@ -3069,7 +3072,7 @@ def test_findings_20_and_21_beside_the_findings():
     )
 
     readme = " ".join((ROOT / "README.md").read_text().split())
-    assert "the thirty five findings in full, with a table of all of them, what was known before them" in readme  # A31
+    assert "the thirty six findings in full, with a table of all of them, what was known before them" in readme  # A32
     flat = " ".join((ROOT / "docs" / "findings.md").read_text().split())
     r53, r54, r55 = k53_recomputed(), k54_recomputed(), k55_recomputed()
     # the margin's bullet
@@ -3166,11 +3169,11 @@ def test_findings_20_and_21_beside_the_findings():
     many = [j for p in _records() for j in ar.load(p)["meta"].get("job_ids", {}).values()]
     assert (len([i for i in ids if i]), len(many)) == (
         30,
-        45,
+        49,
     )  # A24: 56 and 61; 57 to 59, 62; A25: test 7; A27: 8 to 11; A27, R2: 12 and 14; A28: day 3, 17; A29: 18 to 21
-    # A30: test 22
+    # A30: test 22; A32: test 24
     data = " ".join((ar.data_dir() / "README.md").read_text().split())
-    assert "the thirty IBM `meta.job_id` values and the forty-five of the runs with several jobs" in data  # A31
+    assert "the thirty IBM `meta.job_id` values and the forty-nine of the runs with several jobs" in data  # A32
     assert "as do the job IDs that tests 13, 15 and 16 read (`per_shot_results`; test 16's `meta.jobs_read`)" in data
     assert "(`first_submission.job_id`)" in data
 
@@ -6792,16 +6795,16 @@ def test_the_changelog_0_11_0():
 
 
 # --------------------------------------------------------------------------- Amendment A30: finding 34
-def _v5_card() -> dict:
+def _v5_card(test: str = "t22") -> dict:
     import json
 
-    return json.loads((archive.data_dir() / "desk" / "sandhi" / "v5" / "sandhi-v5-card-t22.json").read_text())
+    return json.loads((archive.data_dir() / "desk" / "sandhi" / "v5" / f"sandhi-v5-card-{test}.json").read_text())
 
 
-def _v41_t22() -> dict:
+def _v41_t22(test: str = "t22") -> dict:
     import json
 
-    return json.loads((archive.data_dir() / "desk" / "sandhi" / "v4.1" / "scorecard-v41-t22.json").read_text())
+    return json.loads((archive.data_dir() / "desk" / "sandhi" / "v4.1" / f"scorecard-v41-{test}.json").read_text())
 
 
 def test_finding_34_the_record():
@@ -7164,15 +7167,23 @@ def test_finding_34_beside_the_finding():
         "one wait; nothing about other qubits, later dates or other processors.",
         "- **One date of a readout series.** Test 19's first date does not say what the table reads on other dates.",
     )
+    before = (  # A32: each brought to two runs and seven dates
+        *before,
+        "- **One qubit, six dates.**",
+        "- **Version 5, one run.**",
+        "On one run the first monitor's duty read near the later monitors'.",
+    )
     assert not any(b_ in shown for b_ in before)
     for bullet in (
-        "- **One qubit, six dates.** The two lines of ibm_fez's 143 are a record of 16 October to 17 December 2026 at "
-        "one wait; nothing about other qubits, later dates or other processors.",
-        "- **Version 5, one run.** Sandhi version 5's three bets were scored once and none counted against it. Their "
-        "bounds were chosen on the dates they were drawn from and carry no calibrated risk. One run is a record, not a "
-        "calibration.",
-        "- **One monitor before a scan.** On one run the first monitor's duty read near the later monitors'. The word "
-        "describes closeness and names no reason.",
+        "- **One qubit, seven dates.** The two lines of ibm_fez's 143 are a record of 16 October 2026 to 1 January "
+        "2027 at one wait; nothing about other qubits, later dates or other processors.",
+        "- **Version 5, two runs.** Sandhi version 5's three bets were scored twice and none counted against it either "
+        "time. The two runs are not pooled. Their bounds were chosen on the dates they were drawn from and carry no "
+        "calibrated risk. Two runs are a record, not a calibration.",
+        "- **Version 5 reads in Y alone, and nothing was scored beside it.** On a date when the lines turn so that "
+        "they lie too close together in Y it reads nothing, and no other model was scored beside it on either run.",
+        "- **One monitor before a scan.** On each of two runs the first monitor's duty read near the later monitors'. "
+        "The word describes closeness and names no reason.",
         "- **A readout series of one date.** Test 19's series closed on 30 November 2026 (UTC) with one date. It does "
         "not say what the table reads on other dates.",
         "- **One qubit, four days of monitors.**",
@@ -7241,7 +7252,8 @@ def test_the_changelog_0_12_0():
     section 6: one sentence put in before "No cause is named.", by the author's ruling; the A31 entry after A30's."""
     log = (ROOT / "CHANGELOG.md").read_text()
     assert log.index("## 0.12.0 (22 December 2026)") < log.index("## 0.11.0 (20 November 2026)")
-    assert "(unreleased)" not in log and "## Unreleased" not in log  # the release pull request dated it
+    assert log.index("## 0.13.0 (unreleased)") < log.index("## 0.12.0 (22 December 2026)")  # A32
+    assert log.count("(unreleased)") == 1 and "## Unreleased" not in log  # the release pull request dated 0.12.0
     entry = log.split("## 0.12.0 (22 December 2026)", 1)[1].split("\n## ", 1)[0]
     lead = (
         "One record under a rule hashed before it, scored against bets hashed before the rule. On 17 December 2026 "
@@ -7516,3 +7528,357 @@ def test_finding_35_the_meanings_rulings_and_limits():
         want = t["meta"]["rule"][key] if key else t["meta"]["rule"]["analysis"]["sha256"]
         assert digest == want
     assert "(diagrams/bias-against-asymmetry-t23.svg)" in (ROOT / "docs" / "findings.md").read_text()
+
+
+# --------------------------------------------------------------------------- Amendment A32: finding 36
+def _t24() -> dict:
+    from _reproduce import reuse_doc
+
+    return reuse_doc("ibm_fez/t24-seventh-date.json")
+
+
+def test_finding_36_the_record():
+    """Finding 36's order of fixing, jobs, stamps, scan and fit, each number against test 24's record and the five
+    earlier ones: the issue, the go and job 1; the spans; the one stamp that changed, which lies after every span; the
+    scan's word, errors, split, weight and readout beside the earlier scans; and how well the two-line form fits,
+    beside test 22's."""
+    from _reproduce import reuse_doc
+
+    item, q, t24 = _item_n(36), _q, _t24()
+    m = t24["meta"]
+    assert (m["label"], m["rule"]["posted"]["issue"], m["bets"]["posted"]["issue"]) == ("SECOND RUN", 92, 84)
+    created = {j: t24["jobs"][j]["timestamps"]["created"] for j in "1234"}
+    assert m["rule"]["posted"]["created_utc"] == "2027-01-01T02:53:44Z" and created["1"][:19] == "2027-01-01T03:33:21"
+    assert "2027-01-01T03:18:37Z" in (archive.data_dir() / "ibm_fez" / "hash-check-t24.md").read_text()
+    for part in (
+        "unchanged and not refitted to test 22",
+        "fixed by its SHA-256 in public [issue 92](https://github.com/dogma-guru/manacitra/issues/92) at "
+        "2027-01-01T02:53:44Z, before any job was built",
+        "at the go, at 03:18:37Z, and job 1 was submitted at 03:33:21Z",
+        '"will be published unchanged with the run, whatever the result"',
+    ):
+        assert part in item, part[:50]
+    assert ", ".join(hhmm(created[j]) for j in "123") + " and " + hhmm(created["4"]) == "03:33, 03:35, 03:38 and 03:40"
+    assert "submitted at 03:33, 03:35, 03:38 and 03:40 UTC" in item
+    shots = {j: {t24["shots"][k] for k, lab in enumerate(t24["labels"]) if lab["job"] == int(j)} for j in "1234"}
+    assert shots == {"1": {1000}, "2": {1500}, "3": {1000}, "4": {1000}}
+    for j in "1234":
+        opts = t24["jobs"][j]["job_options_as_recorded_by_ibm"]
+        assert opts["dynamical_decoupling"]["enable"] is False
+        assert opts["twirling"] == {"enable_gates": False, "enable_measure": False}
+        assert t24["jobs"][j]["positions"] == (260 if j == "2" else 300)
+        assert t24["jobs"][j]["built_from"]["manacitra_commit"].startswith("b782d00")
+    spans = {j: t24["jobs"][j]["execution_metadata"]["execution_spans"] for j in "1234"}
+    assert all(len(x) == 3 for x in spans.values())
+    dur = {j: [s["duration_s"] for s in spans[j]] for j in spans}
+    d2 = [q(x, 2) for x in dur["2"]]
+    first, last = spans["1"][0]["start_utc"][11:19], spans["4"][-1]["stop_utc"]
+    end = _utc(last if last.endswith(("Z", "+00:00")) else last + "Z")
+    assert (
+        f"from {first} to {last[11:19]} UTC: job 1's spans {_rng(dur['1'], 2)} s, the scan's {d2[0]}, {d2[1]} and "
+        f"{d2[2]} s, and jobs 3 and 4's {_rng(dur['3'] + dur['4'], 2)} s" in item
+    )
+    assert hhmm(spans["2"][0]["start_utc"]) == "03:35" and spans["2"][-1]["stop_utc"][11:16] == "03:37"
+    # the stamps
+    rows = t24["calibration_record"]["stamps"]
+    (change,) = [r for r in rows if r["new_stamp"] == "True" and r["stamp_utc"] > rows[0]["stamp_utc"]]
+    sf = t24["calibration_record"]["stamps_file"]
+    assert sf["changes_utc"] == [change["stamp_utc"]] == ["2027-01-01T03:41:46Z"]
+    assert change["utc"] == "2027-01-01T03:44:59Z" and _utc(change["stamp_utc"]) > end
+    assert round((_utc(change["stamp_utc"]) - end).total_seconds()) == 26
+    (fetched,) = [r for r in rows if r["kind"] == "job 4 after fetch"]
+    assert (_utc(change["stamp_utc"]) - _utc(fetched["utc"])).total_seconds() == 12
+    zero = ("q_readout_error", "g1_any", "cz_error", "cz_length")
+    assert (change["q_T1"], change["q_T2"]) == ("145", "153") and all(change[k] == "0" for k in zero)
+    assert change["other_values_changed"] == ""
+    before = rows[rows.index(change) - 1]
+    assert {r["stamp_utc"] for r in rows[: rows.index(change)]} == {"2027-01-01T03:21:57Z"}
+    assert before["utc"] == "2027-01-01T03:42:58Z"
+    t = [[q(float(r[k]), 1) for k in ("q143_T1_us", "q143_T2_us")] for r in (before, change)]
+    assert f"T1 went from {t[0][0]} to {t[1][0]} µs and its T2 from {t[0][1]} to {t[1][1]} µs" in item
+    assert {r["q143_readout_error"] for r in rows} == {"0.003906"} and "its readout error stayed 0.003906" in item
+    assert (len(sf["reads"]), sf["window_end_utc"], sf["longest_gap_between_reads_s"]) == (
+        22,
+        "2027-01-01T03:51:51Z",
+        412.0,
+    )
+    for part in (
+        "It carries the time 03:41:46 UTC and was first returned by the read at 03:44:59.",
+        "12 seconds after job 4's result was fetched and 26 seconds after the last execution span ended, so it lies "
+        "after every span",
+        "T1 changed on 145 qubits and T2 on 153",
+        "The last of 22 reads was at 03:51:51 UTC, and the longest gap between reads was 412 s.",
+    ):
+        assert part in item, part[:50]
+    # the scan, and the record's six scans; the first five rows are finding 34's
+    j2 = t24["archived"]["analysis"]["jobs"]["2"]
+    a = j2["analysis"]
+    dec, p = a["deciding"], a["fits"]["P"]["params"]
+    assert a["verdict"] == j2["package_verdict"] == "TWO FIXED FREQUENCIES"
+    assert j2["code"]["commit"].startswith("938cb4a") and j2["seeds"]["bootstrap"] == 24304
+    assert (dec["bootstrap_refits_returned"], dec["bootstrap_refits_failed_to_converge"]) == (2000, 0)
+    delta, b = (q(p["delta_MHz"] * 1e3, 2), _rng(dec["delta_ci90_kHz"], 2)), (q(p["b"], 3), _rng(dec["b_ci90"], 3))
+    assert (
+        f"P's held-out error was {q(dec['held_out_error_P'], 4)} against S's {q(dec['held_out_error_S'], 4)}, the "
+        f"split δ {delta[0]} kHz (90% interval {delta[1]}), its lower bound above 5 kHz, and the weight b {b[0]} "
+        f"({b[1]}), inside 0.05 to 0.95" in item
+    )
+    ro = j2["readout"]
+    assert f"P(1|0) {q(ro['P1_given_0'], 4)}, P(0|1) {q(ro['P0_given_1'], 4)}, e {q(ro['e'], 4)}" in item
+    row = f"| 1 January | test 24 | TWO FIXED FREQUENCIES | {delta[0]} | {delta[1]} | {b[0]} | {b[1]} | "
+    assert row + q(p["Delta0_MHz"] * 1e3, 1, True) + " |" in item
+    head = "| date | test | word | δ (kHz) | δ interval | b | b interval | P's centre Δ0 (kHz) |"
+    table = item.split(head, 1)[1].split("| 1 January |", 1)[0]
+    assert table.strip() and table.strip() in _item_n(34)
+    # the fit's quality
+    t22 = reuse_doc("ibm_fez/t22-sixth-date.json")["archived"]["analysis"]["jobs"]["2"]
+    fits = [j["analysis"]["fits"]["P"] for j in (t22, j2)]
+    copies = [j["readings_after_the_data"]["A_copy_agreement"]["ramsey"] for j in (t22, j2)]
+    assert [c["n"] for c in copies] == [128, 128]
+    tau = [next(f["params"][k] for k in f["params"] if k.startswith("tau")) for f in fits]
+    for label, vals in (
+        ("the two-line fit's χ² per degree of freedom", [q(f["chi2_per_dof"], 2) for f in fits]),
+        ("its decay time τ′ (µs)", [q(x, 2) for x in tau]),
+        (
+            "the two copies of each circuit: Σz² per degree of freedom, over 128 pairs",
+            [q(c["per_dof"], 2) for c in copies],
+        ),
+        ("pairs of copies more than 3 standard errors apart", [str(c["n_abs_z_over_3"]) for c in copies]),
+    ):
+        assert f"| {label} | {vals[0]} | {vals[1]} |" in item, label
+    assert "come from the package's bootstrap as it stands, and they are not widened for this" in item
+
+
+def test_finding_36_the_reading_by_execution_span():
+    """Finding 36's table of the span reading, for the six scans, from the published readings; labelled as made after
+    the data; and, by ruling R1, the boundary part not quoted, with one sentence that says why. Each of the two new
+    records carries the note and the true spans, which the scan's own execution metadata gives."""
+    from _reproduce import reuse_doc
+
+    item, q = _item_n(36), _q
+
+    def row(r: dict) -> str:
+        c = r["copies_by_span"]
+        cells = [f"{q(w['weighted_mean'], 3)} ± {q(w['se'], 3)}" for w in r["weight_per_span"]]
+        for k in ("same_span", "cross_span"):
+            cells.append(f"{q(c[k]['sum_z2'], 1)} over {c[k]['n']} pairs, {c[k]['n_abs_z_over_3']}")
+        return " | ".join(cells)
+
+    def old(f: str) -> dict:
+        return archive.load(f"ibm_fez/{f}.json")["archived"]["analysis"]["jobs"]["1"]["span_readings_A26"]
+
+    new = {t: archive.load(f"ibm_fez/{t}-span-readings.json") for t in ("t22", "t24")}
+    for label, r in (
+        ("16 October, test 7", archive.load("ibm_fez/t7-span-readings.json")),
+        ("17 October, test 11, day 2", old("t11-day2-monitor")),
+        ("19 October, test 11, day 3", old("t11-day3-monitor")),
+        ("17 November, test 20", old("t20-fifth-date")),
+        ("17 December, test 22", new["t22"]),
+        ("1 January, test 24", new["t24"]),
+    ):
+        assert f"| {label} | {row(r)} |" in item, label
+    assert "**A reading after the data, under no rule: the scans by execution span**" in item
+    assert (
+        "The reading's third part, the positions on either side of each span boundary, is not quoted for these two "
+        "scans, since it takes each span to be one unbroken run of positions and theirs are not." in item
+    )
+    for t, f in (("t22", "t22-sixth-date"), ("t24", "t24-seventh-date")):
+        r1 = new[t]["ruling_R1"]
+        spans = reuse_doc(f"ibm_fez/{f}.json")["jobs"]["2"]["execution_metadata"]["execution_spans"]
+        true = [set(s["positions"]) for s in spans]
+        assert sorted(x for s in true for x in s) == list(range(260))
+        assert any(max(s) - min(s) + 1 != len(s) for s in true)  # not each one unbroken run
+        assert (
+            "boundary in time" in r1["note"]
+            and [{p for lo, hi in x["position_runs"] for p in range(lo, hi + 1)} for x in r1["true_spans"]] == true
+        )
+
+
+def test_finding_36_the_card_and_the_scorecard():
+    """Finding 36's two scoring records, each number against the published card and scorecard, and the rule's section 10
+    table, both columns from the two runs' cards, with its five sentences."""
+    item, q = _item_n(36), _q
+    c, c22 = _v5_card("t24"), _v5_card()
+    rules = c["rules"]
+    b1, b2, b3, m0 = (c[k] for k in ("bet_3_1_direction", "bet_3_2_duty", "bet_3_3_gap", "section_4_M0"))
+    read = [s["duty"] for s in c["monitor_spans"] if s["read"]]
+    assert b1["misses"] == b2["spans_outside"] == 0 and len(read) == b2["spans"] == 6
+    sd, md = rules["SPAN_DUTY"], rules["MEAN_DUTY"]
+    for row in (
+        f"| bet 3.1, direction | {b1['word']} | {b1['comparisons']} comparisons, none outside {rules['TOL_DEG']}°, "
+        f"cutoff {b1['cutoff']}; the largest {q(b1['largest_abs'], 3)}°, the mean signed {q(b1['mean_signed'], 3)}° |",
+        f"| bet 3.2, duty | {b2['word']} | 6 spans read, none outside {sd[0]} to {sd[1]}, cutoff {b2['cutoff']}; their "
+        f"duties {_rng(read, 3)}, the mean {q(b2['mean'], 4)}, inside {md[0]} to {md[1]} |",
+        f"| bet 3.3, the gap | {b3['word']} | w {q(b3['w'], 4)}, d {q(b3['d'], 4)}, G {q(b3['gap'], 4)}, against a "
+        f"floor of {rules['GAP_FLOOR']} |",
+        f"| section 4, the first monitor | {m0['word']} | Z {q(m0['Z'], 3)}, {q(m0['Z_less_d'], 4)} from d and "
+        f"{q(m0['w_less_Z'], 4)} from w; {m0['m0_spans_read']} spans read |",
+    ):
+        assert row in item, row
+    s = c["scan"]
+    hi, lo = s["lines"]["high"], s["lines"]["low"]
+    assert (hi["line"], lo["line"]) == ("Delta0 - delta", "Delta0 + delta")
+    assert (
+        f"the line Δ0 − δ is the high line, weight {q(hi['weight'], 4)}, at {q(hi['angle'], 2, True)}°, and the line "
+        f"Δ0 + δ has weight {q(lo['weight'], 4)}, at {q(lo['angle'], 2, True)}°, the two {q(s['y_apart'], 3)} apart in "
+        f"Y, with χ² per dof {q(s['chi2_per_dof'], 2)}." in item
+    )
+    assert f"{q(s['high_less_17_nov'], 1)}° for the high line and {q(s['low_less_17_nov'], 1)}° for the low" in item
+    every = c["monitor_spans"] + c["m0_spans"]
+    assert all(sp["read"] and sp["lag_measured"] for sp in every)
+    for sp in every:
+        h, low = sp["placed"]["H"], sp["placed"]["L"]
+        after_s = f" {round(sp['after_the_scan_s'])} |" if "after_the_scan_s" in sp else " |"
+        row = (
+            f"| {sp['job']} | {sp['span']} | {sp['rows']} | yes | {q(sp['duty'], 3)} ± {q(sp['duty_sd'], 3)} | "
+            f"{q(h['diff_deg'], 2)} / {q(low['diff_deg'], 2)} | {q(h['length_share'], 2)} / "
+            f"{q(low['length_share'], 2)} |{after_s}"
+        )
+        assert row in item, row
+    smallest = min(sp["separation"] for sp in c["monitor_spans"])
+    assert smallest >= float(rules["SEPARATION_MIN"]) and f"the smallest separation {q(smallest, 3)}" in item
+    # the rule's section 10 table, the two cards side by side
+    two = [(x["bet_3_1_direction"], x["bet_3_2_duty"], x["bet_3_3_gap"], x["section_4_M0"], x) for x in (c22, c)]
+    cells = [
+        (
+            f"{d['word']}: {d['comparisons']} comparisons, {d['misses']} outside, largest {q(d['largest_abs'], 3)}°, "
+            f"mean signed {q(d['mean_signed'], 3)}°",
+            f"{u['word']}: {u['spans']} spans read, {u['spans_outside']} outside, mean {q(u['mean'], 4)}",
+            f"{g['word']}: w {q(g['w'], 4)}, d {q(g['d'], 4)}, G {q(g['gap'], 4)}",
+            f"{z['word']}: Z {q(z['Z'], 3)}",
+            f"{q(x['scan']['y_apart'], 3)}; {sum(sp['read'] for sp in x['monitor_spans'])} of 6",
+        )
+        for d, u, g, z, x in two
+    ]
+    labels = ("direction", "duty", "the gap", "section 4", "the scan's lines apart in Y; spans of M1 and M2 read")
+    for label, left, right in zip(labels, *cells, strict=True):
+        assert f"| {label} | {left} | {right} |" in item, label
+    rule = " ".join((archive.data_dir() / "ibm_fez" / "t24-rule.md").read_text().split()).replace("**", "")
+    for sentence in (
+        "They are not pooled.",
+        "No word is given for the pair.",
+        "Neither changes the other.",
+        "Agreement is not calibration.",
+        "A difference between the columns is reported and not reconciled.",
+    ):
+        assert sentence in rule and f'"{sentence}"' in item, sentence
+    # version 4.1's scorecard, for the carried outcomes
+    v41 = _v41_t22("t24")
+    fam = {f["family"]: f for f in v41["families"]}
+    assert v41["sharing_spans_counting_against"] == [] and v41["more_than_one_monitor_dwell_failure"] is False
+    assert v41["monitor_dwell_tests_complete"] is True and v41["boundary_counts"]["NO CHANGE"] == 4
+    (actual,) = [x for x in v41["scenario_scores"] if x["scenario"] == "actual"]
+    rows = actual["boundary_CHANGE_against_low_probability"]
+    assert len(rows) == 4 and not any(r["counts_against"] for r in rows)
+    probs = [str(r["predicted_CHANGE_probability"]) for r in rows]
+    assert f"at predicted CHANGE probabilities of {', '.join(probs[:3])} and {probs[3]} |" in item
+    jm = next(x for x in v41["prediction_scores"] if x["quantity"] == "job_mean_duty_difference")
+    (obs,) = jm["observations"]
+    assert obs["inside_90"] and fam["job_mean_duty_difference"]["status"] == "not fully testable"
+    assert f"{q(obs['value'], 4)}, inside its 90% interval of {_rng(jm['interval_90'], 4)}, marked" in item
+    assert v41["any_monitor_boundary_LR_p_under_0p01"] is False
+    assert (v41["returned_order_favoured_span_count"], v41["returned_order_span_count"]) == (6, 6)
+    n = {k: (f["misses"], f["bets_scored"], f["smallest_miss_count_under_0p05"]) for k, f in fam.items()}
+    assert (n["correlation"], n["duty"], n["emissions"]) == ((0, 24, 9), (0, 12, 5), (2, 8, 4))
+    assert not any(fam[k]["counts_against"] for k in ("correlation", "duty", "emissions"))
+    assert (
+        "Version 4.1's words, not version 5's: the scorecard's duty family, 0 misses of 12 at a cutoff of 5, and its "
+        "emissions family, 2 misses of 8 at a cutoff of 4, did not count against version 4.1." in item
+    )
+    assert item.count("| DOES NOT COUNT AGAINST |") == 4
+
+
+def test_finding_36_in_the_rules_words():
+    """Finding 36 quotes the rule word for word, with the table of the six scans from the rule's section 8 and the card,
+    and the made-up runs from their table; the two rulings and the count beside tests 19 to 23; the script's fault; and
+    none of the claims the kickoff keeps out."""
+    import json
+    import re
+
+    item, q = _item_n(36), _q
+    d = archive.data_dir()
+    rule = " ".join((d / "ibm_fez" / "t24-rule.md").read_text().split()).replace("**", "")
+    quotes = [x.replace("**", "") for x in re.findall(r"\"(.+?)\"", item)]
+    other = ("will be published unchanged with the run, whatever the result", "not fully testable")
+    assert all(x in quotes for x in other) and len(quotes) == 19
+    for x in quotes:
+        assert x in other or x in rule, x
+    s = _v5_card("t24")["scan"]
+    rows = item.split("| apart in Y | 0.55 or more |", 1)[1].split("**The made-up", 1)[0]
+    for day, deg, apart, word in re.findall(r"\| (\d+ \w+) \| (\S+)° \| (\S+) \| (yes|no) \|", rows):
+        assert (float(apart) >= 0.55) is (word == "yes")
+        if day == "1 January":
+            assert (deg, apart) == (q(s["lines"]["high"]["angle"], 1), q(s["y_apart"], 3))
+        else:
+            assert re.search(rf"\| {day}[^|]*\| {re.escape(deg.replace('−', '-'))}° \| {apart} \|", rule), day
+    assert rows.count("° |") == 6
+    # the made-up turned runs
+    rows = {r["turn_deg"]: r for r in json.loads((d / "desk" / "t24" / "t24-turned-table.json").read_text())["rows"]}
+    bets = ("bet_3_1_direction", "bet_3_2_duty", "bet_3_3_gap")
+    unread = lambda t: [rows[t]["words"][k].get("NOT READ", 0) for k in bets]  # noqa: E731
+    assert all(rows[t]["mean_spans_read_of_6"] == 4 and unread(t) == [0] * 3 for t in (-2, -4))
+    assert unread(-6) == [19] * 3
+    for t in rows:
+        if t in (-6, 0, 180, -100, 90, -2, -4):
+            continue
+        assert unread(t) == ([0] * 3 if 10 <= t <= 80 else [20] * 3), t
+        assert rows[t]["mean_spans_read_of_6"] == 6 or not 10 <= t <= 80
+    for t in (-100, 180):
+        assert all(rows[t]["words"][k].get("COUNTS AGAINST") == 20 for k in bets[1:]), t
+    assert rows[0]["words"]["bet_3_2_duty"] == {"HOLDS": 19, "COUNTS AGAINST": 1}
+    assert "Everything in them is synthetic." in item and "They say nothing of how likely a turn is." in item
+    # the rulings
+    rulings = (d / "ibm_fez" / "rulings-t24.md").read_text()
+    assert "03:15:05Z" in rulings and len(re.findall(r"^> \d\. ", rulings, re.M)) == 2
+    assert "Neither case arose" in item and "Tests 19 to 23 needed five, four, four, eight and ten" in item
+    assert "Tests 19 to 23 needed five, four, four, eight and ten, by the runners' counts." in rule
+    assert "**A fault of the runner's script, after job 4.**" in item
+    flat = re.sub(r"\".+?\"", "", item).lower()  # the claims in its own words, not in quotation
+    for word in ("because", "confirms", "validat", "support", "prov" + "es", "proof", "is right", "passes", "pooled"):
+        assert word not in flat, word
+    for word in ("odds", "allowance", "expectation", "cost", "usage", "instance", "split changed", "twelve of"):
+        assert word not in flat, word
+    assert "—" not in item and "–" not in item
+
+
+def test_finding_36_beside_the_finding():
+    """A32, section 3: the rule, and the made-up runs' two files, byte for byte with the digests issue 92 and the rule
+    carry; the README's row and limits line; the reproduce page's commands; the kickoffs row; the long documentation's
+    lines; the changelog's entry; and the build report's section, with no CI run ID."""
+    import hashlib
+    import re
+
+    from _reproduce import CASES
+
+    d = archive.data_dir()
+    digest = lambda p: hashlib.sha256((d / p).read_bytes()).hexdigest()  # noqa: E731
+    rule = " ".join((d / "ibm_fez" / "t24-rule.md").read_text().split())
+    assert digest("ibm_fez/t24-rule.md") == _t24()["meta"]["rule"]["sha256"]
+    assert digest("ibm_fez/t24-rule.md") == "3f18888eb67f2fe56b7e5918801e5e8fa7d5c1b444e9ef615d2a0a6318ba31a8"
+    folder = (d / "desk" / "t24" / "README.md").read_text()
+    for f in ("t24_turned_runs.py", "t24-turned-table.json"):
+        assert digest(f"desk/t24/{f}") in rule and digest(f"desk/t24/{f}") in folder
+    readme = " ".join((ROOT / "README.md").read_text().split())
+    assert (
+        "| The desk model's version 5, scored a second time | [36](docs/findings.md#finding-36) | ibm_fez |" in readme
+    )
+    assert "- **One qubit on a seventh date, and a second run of version 5, for finding 36.**" in readme
+    rep = " ".join((ROOT / "docs" / "reproduce.md").read_text().split())
+    for case in ("Test 24, qubit 143's scan on its seventh date", "Tests 22 and 24, the scans by execution span"):
+        assert case in CASES and f'"{case}"' in rep
+    command = (
+        "python3 score_sandhi_v5.py --src PACKAGE/src --stamps stamps-t24.json --out sandhi-v5-card-t24.json \\ --scan "
+        "counts-t24-job2.json fits-t24-job2.json --scan-job 2 \\ --m1 counts-t24-job3.json shots-t24-job3.npz \\ --m2 "
+        "counts-t24-job4.json shots-t24-job4.npz \\ --m0 counts-t24-job1.json shots-t24-job1.npz"
+    )
+    assert command in rule and command in rep
+    kick = (ROOT / "docs" / "kickoffs.md").read_text()
+    assert any(x.startswith("| test 24, 1 January 2027 |") for x in kick.splitlines())
+    index = " ".join((ROOT / "docs" / "index.md").read_text().split())
+    assert "they are fixed again in `data/ibm_fez/t24-rule.md`, and stated in finding 36." in index
+    entry = (ROOT / "CHANGELOG.md").read_text().split("## 0.13.0 (unreleased)", 1)[1].split("\n## ", 1)[0]
+    assert "- Amendment A32: finding 36 (test 24)" in entry and "The package is unchanged." in entry
+    assert "—" not in entry and "–" not in entry
+    sec = (ROOT / "build-report.md").read_text().split("## 56. Amendment A32:", 1)[1].split("\n## ", 1)[0]
+    assert not re.search(r"\b\d{10,11}\b", sec)  # no CI run IDs
+    assert "—" not in sec and "–" not in sec

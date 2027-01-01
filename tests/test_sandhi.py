@@ -410,21 +410,25 @@ V5_POSTED = {
     "sandhi-v5-bets-direction-simulation.json": "affbbe58e661fe1c97115754b756e4a6e4568c55329f7e331237282b058e176b",
 }
 V5_CARD = "67c58ade421d446234ef477784c6b6a5785ab0cfd6f1cfdeafce52ec733a6d95"
+#: Amendment A32: the card of test 24, the SECOND RUN, as the scorer wrote it
+V5_CARD_T24 = "84398868ac2cad418e4bbd04f25e34d3a74bcad0140e831e4e27597fb3d78646"
 
 
 def test_version_5_is_published_as_fixed():
     """Amendment A30, section 1: the four files of version 5 carry the digests issue 84 posted and its own
-    sandhi-v5-SHA256SUMS lists, byte for byte; the card is test 22's as the scorer wrote it; the folder holds nothing
-    else but its README, which names every digest and the issue."""
+    sandhi-v5-SHA256SUMS lists, byte for byte; the cards are test 22's and (A32) test 24's as the scorer wrote
+    them; the folder holds nothing else but its README, which names every digest and the issue."""
     assert _sums_of(V5 / "sandhi-v5-SHA256SUMS") == V5_POSTED
     for name, h in V5_POSTED.items():
         assert _sha(V5 / name) == h, name
     assert _sha(V5 / "sandhi-v5-card-t22.json") == V5_CARD
+    assert _sha(V5 / "sandhi-v5-card-t24.json") == V5_CARD_T24
     names = {p.name for p in V5.iterdir() if p.is_file() and not archive.is_bundle(p)}
-    assert names == set(V5_POSTED) | {"sandhi-v5-SHA256SUMS", "sandhi-v5-card-t22.json", "README.md"}
+    cards = {"sandhi-v5-card-t22.json", "sandhi-v5-card-t24.json"}
+    assert names == set(V5_POSTED) | cards | {"sandhi-v5-SHA256SUMS", "README.md"}
     readme = (V5 / "README.md").read_text()
     assert "[issue 84](https://github.com/dogma-guru/manacitra/issues/84)" in readme
-    assert all(h in readme for h in (*V5_POSTED.values(), V5_CARD, _sha(V5 / "sandhi-v5-SHA256SUMS")))
+    assert all(h in readme for h in (*V5_POSTED.values(), V5_CARD, V5_CARD_T24, _sha(V5 / "sandhi-v5-SHA256SUMS")))
 
 
 def test_version_5s_worked_cases():
@@ -513,40 +517,109 @@ def test_version_4_1s_scorecard_on_test_22():
     assert (ROOT / "v4.1" / "scorecard-v41-t22.json").read_text().count('"[local path]"') == 8
 
 
+def test_version_5s_card_on_test_24():
+    """Amendment A32: the words and counts finding 36 quotes, read from test 24's card and recounted from its spans:
+    twelve directions within 8 degrees, the largest 4.455, mean signed -0.177; six spans' duties from 0.247 to 0.341,
+    mean 0.3103; the gap 0.5474 less 0.3103; the first monitor's duty 0.314; every span read."""
+    c = json.loads((V5 / "sandhi-v5-card-t24.json").read_text())
+    tol = float(c["rules"]["TOL_DEG"])
+    assert c["rules"] == json.loads((V5 / "sandhi-v5-card-t22.json").read_text())["rules"]
+    spans = c["monitor_spans"]
+    assert len(spans) == 6 and all(s["read"] and s["set_against_the_scan"] for s in spans)
+    diffs = [p["diff_deg"] for s in spans for p in s["placed"].values() if p["direction_read"]]
+    b1 = c["bet_3_1_direction"]
+    assert (b1["word"], b1["comparisons"], b1["misses"], b1["counts_against"]) == ("HOLDS", 12, 0, False)
+    assert len(diffs) == 12 and sum(abs(d) > tol for d in diffs) == 0 and tol == 8
+    assert round(max(map(abs, diffs)), 3) == round(b1["largest_abs"], 3) == 4.455
+    assert round(sum(diffs) / 12, 3) == round(b1["mean_signed"], 3) == -0.177
+    duties = [s["duty"] for s in spans]
+    b2 = c["bet_3_2_duty"]
+    assert (b2["word"], b2["spans"], b2["spans_outside"], b2["mean_outside"]) == ("HOLDS", 6, 0, False)
+    assert (min(duties), max(duties), round(sum(duties) / 6, 4)) == (0.247, 0.341, 0.3103)
+    b3 = c["bet_3_3_gap"]
+    assert (b3["word"], b3["counts_against"]) == ("HOLDS", False)
+    assert (round(b3["w"], 4), round(b3["d"], 4), round(b3["gap"], 4)) == (0.5474, 0.3103, 0.2371)
+    m0 = c["section_4_M0"]
+    z = [s["duty"] for s in c["m0_spans"] if s["read"]]
+    assert (m0["word"], len(z), round(sum(z) / 3, 3), round(m0["Z"], 3)) == ("NEAR THE MONITORS", 3, 0.314, 0.314)
+    s = c["scan"]
+    assert (s["job_id"], s["package_word"], s["high_line"]) == (
+        "dcrhtv7qvvas73arjuj0",
+        "TWO FIXED FREQUENCIES",
+        "Delta0 - delta",
+    )
+    assert (round(s["y_apart"], 3), round(s["high_angle"], 1), round(s["chi2_per_dof"], 2)) == (0.836, 69.0, 10.59)
+    assert c["stamps"]["changes_utc"] == ["2027-01-01T03:41:46+00:00"]
+
+
+def test_version_4_1s_scorecard_on_test_24():
+    """Amendment A32: version 4.1's scorecard on test 24's two monitors after the scan, recounted by the scorer's
+    definitions as test 22's was: duty 0 misses of 12 at a cutoff of 5, correlation 0 of 24 at 9, emissions 2 of 8 at 4.
+    These are version 4.1's words, not version 5's. Its local paths are written "[local path]", eight times."""
+    import _reuse_runs as rr
+
+    card = json.loads((ROOT / "v4.1" / "scorecard-v41-t24.json").read_text())
+    calib = json.loads((ROOT / "v4.1" / "scorecard-v41-t24.calibration.json").read_text())
+    families = {
+        "duty": (12, 0, 5, False),
+        "correlation": (24, 0, 9, False),
+        "emissions": (8, 2, 4, False),
+        "job_mean_duty_difference": (1, 0, None, None),
+    }
+    stored = {
+        f["family"]: (f["bets_scored"], f["misses"], f["smallest_miss_count_under_0p05"], f["counts_against"])
+        for f in card["families"]
+    }
+    assert stored == families
+    r = rr.scorecard_t17_recount(card, calib)
+    assert {f: (g["bets"], g["misses"], g["cutoff"], g["counts_against"]) for f, g in r["families"].items()} == families
+    assert rr.scorecard_t17_differences(card, calib) == []
+    assert card["prediction_sha256"] == POSTED_V4["v4.1"][1]["predictions-model-01-v4.1.json"]
+    assert (ROOT / "v4.1" / "scorecard-v41-t24.json").read_text().count('"[local path]"') == 8
+
+
 SHOTS = os.environ.get("MANACITRA_SHOTS")
 
 
-@pytest.mark.skipif(not SHOTS, reason="needs test 22's per-shot arrays, which are not published (MANACITRA_SHOTS)")
-def test_version_5s_scorer_reruns_test_22(tmp_path):
-    """Amendment A30, section 3: with test 22's three monitors' per-shot arrays (named by SHA-256 in the record), the
-    scorer run by the rule's command on the inputs written back from the record, against the package at the commit
-    given (MANACITRA_V5_SRC, the src/ folder of a checkout at v0.11.0; else this checkout's), writes the published
-    card. Each array is checked against its digest first."""
+@pytest.mark.skipif(not SHOTS, reason="needs the tests' per-shot arrays, which are not published (MANACITRA_SHOTS)")
+@pytest.mark.parametrize("test,record", [("t22", "t22-sixth-date"), ("t24", "t24-seventh-date")])
+def test_version_5s_scorer_reruns(test, record, tmp_path):
+    """Amendment A30, section 3, and A32: with a test's three monitors' per-shot arrays (named by SHA-256 in the
+    record), the scorer run by the rule's command on the inputs written back from the record, against the package at
+    the commit given (MANACITRA_V5_SRC, the src/ folder of a checkout at v0.11.0; else this checkout's), writes the
+    published card. Each array is checked against its digest first."""
     import shutil
     import subprocess
     import sys
 
     import _reuse_runs as rr
 
-    rec = archive.load("ibm_fez/t22-sixth-date.json")
+    rec = archive.load(f"ibm_fez/{record}.json")
     arrays = {a["file"]: a["sha256"] for a in rec["meta"]["arrays_not_published"]}
     for j in (1, 3, 4):
-        name = f"shots-t22-job{j}.npz"
+        name = f"shots-{test}-job{j}.npz"
         path = Path(SHOTS) / name
         if not path.exists():
             pytest.skip(f"{name} is not in MANACITRA_SHOTS")
         assert _sha(path) == arrays[name]
         shutil.copy(path, tmp_path / name)
-    rr.t22_scorer_inputs(rec, tmp_path)
+    rr.t22_scorer_inputs(rec, tmp_path, test)
     shutil.copy(V5 / "score_sandhi_v5.py", tmp_path)
     src = os.environ.get("MANACITRA_V5_SRC") or str(Path(archive.__file__).resolve().parents[1])
-    cmd = [sys.executable, "-I", "score_sandhi_v5.py", "--src", src, "--stamps", "stamps-t22.json"]
-    cmd += ["--out", "card.json", "--scan", "counts-t22-job2.json", "fits-t22-job2.json", "--scan-job", "2"]
-    cmd += ["--m1", "counts-t22-job3.json", "shots-t22-job3.npz", "--m2", "counts-t22-job4.json", "shots-t22-job4.npz"]
-    cmd += ["--m0", "counts-t22-job1.json", "shots-t22-job1.npz"]
+    cmd = [sys.executable, "-I", "score_sandhi_v5.py", "--src", src, "--stamps", f"stamps-{test}.json"]
+    cmd += ["--out", "card.json", "--scan", f"counts-{test}-job2.json", f"fits-{test}-job2.json", "--scan-job", "2"]
+    cmd += [
+        "--m1",
+        f"counts-{test}-job3.json",
+        f"shots-{test}-job3.npz",
+        "--m2",
+        f"counts-{test}-job4.json",
+        f"shots-{test}-job4.npz",
+    ]
+    cmd += ["--m0", f"counts-{test}-job1.json", f"shots-{test}-job1.npz"]
     r = subprocess.run(cmd, cwd=tmp_path, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
     got = json.loads((tmp_path / "card.json").read_text())
-    want = json.loads((V5 / "sandhi-v5-card-t22.json").read_text())
+    want = json.loads((V5 / f"sandhi-v5-card-{test}.json").read_text())
     got.pop("versions"), want.pop("versions")
     assert got == want

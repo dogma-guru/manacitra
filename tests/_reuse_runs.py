@@ -4593,9 +4593,10 @@ def t22_scan(rec: dict, seeds: dict) -> dict:
     }
 
 
-def t22_scorer_inputs(rec: dict, folder) -> None:
-    """Amendment A30: the inputs that Sandhi version 5's scorer read on test 22, written back from the record into
-    `folder` under their hand-back names: each job's counts file (its metadata, its labels, shots and counts; the
+def t22_scorer_inputs(rec: dict, folder, test: str = "t22") -> None:
+    """Amendment A30: the inputs that Sandhi version 5's scorer read on test 22 (and, by A32, on test 24, whose record
+    has the same layout: `test` is the name its files carry), written back from the record into `folder` under their
+    hand-back names: each job's counts file (its metadata, its labels, shots and counts; the
     scan's labels, which the counts file writes without their job, as fetched), the scan's fits file and the stamps
     file. The scorer reads them as JSON; the per-shot arrays are not published and come from MANACITRA_SHOTS."""
     import json as _json
@@ -4611,6 +4612,47 @@ def t22_scorer_inputs(rec: dict, folder) -> None:
         out |= {"qubit": rec["meta"]["qubit"], "dt_s": rec["meta"]["dt_s"]}
         out |= {k: v for k, v in job.items() if k not in ("name_in_the_bets_file", "tag", "positions", "built_from")}
         out |= {"labels": labels, "shots": [rec["shots"][k] for k in idx], "counts": [rec["counts"][k] for k in idx]}
-        (folder / f"counts-t22-job{j}.json").write_text(_json.dumps(out))
-    (folder / "fits-t22-job2.json").write_text(_json.dumps(rec["archived"]["analysis"]))
-    (folder / "stamps-t22.json").write_text(_json.dumps(rec["calibration_record"]["stamps_file"]))
+        (folder / f"counts-{test}-job{j}.json").write_text(_json.dumps(out))
+    (folder / f"fits-{test}-job2.json").write_text(_json.dumps(rec["archived"]["analysis"]))
+    (folder / f"stamps-{test}.json").write_text(_json.dumps(rec["calibration_record"]["stamps_file"]))
+
+
+# --------------------------------------------------------------------------- the scans of tests 22 and 24 by span (A32)
+#: Ruling R1 on Amendment A32: what stands beside the reading in both records
+A32_R1_NOTE = (
+    "The reading above is t7_span_readings' full output, unchanged. Its boundary part takes each execution span "
+    "to be one unbroken run of positions. On this record they are not all so: true_spans gives each span's runs "
+    "of positions as the provider recorded them. So 'between_positions', 'before' and 'after' are not a reading "
+    "of a boundary in time, and listed_positions gives each position they name with the span it ran in. For the "
+    "same reason the 'positions' pair in the weight per span is the span's lowest and highest position, not a "
+    "run. The weight per span and the copies check take each position by the span it ran in, and the note does "
+    "not bear on them."
+)
+
+
+def a32_span_readings(rec: dict) -> dict:
+    """Amendment A32: A26's reading (t7_span_readings, unchanged) of job 2 of a record in test 22's layout, from the
+    job's counts, its archived readings after the data and the provider's spans; and, by ruling R1, beside it the note,
+    each span's true runs of positions, and each position the boundary part lists with the span it ran in. A reading
+    after the data, under no rule."""
+    spans = rec["jobs"]["2"]["execution_metadata"]["execution_spans"]
+    after = rec["archived"]["analysis"]["jobs"]["2"]["readings_after_the_data"]
+    reading = t7_span_readings({**_t11_job(rec, 2), "archived": {"readings_after_the_data": after}}, {"spans": spans})
+    span_of = {p: s["span"] for s in spans for p in s["positions"]}
+    return {
+        **reading,
+        "ruling_R1": {
+            "note": A32_R1_NOTE,
+            "true_spans": [
+                {"span": s["span"], "n_positions": len(s["positions"]), "position_runs": _runs(s["positions"])}
+                for s in spans
+            ],
+            "listed_positions": {
+                name: {
+                    side: [{"position": x["position"], "span": span_of[x["position"]]} for x in b[side]]
+                    for side in ("before", "after")
+                }
+                for name, b in reading["span_boundaries"].items()
+            },
+        },
+    }

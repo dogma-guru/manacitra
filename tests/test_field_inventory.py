@@ -292,7 +292,8 @@ def test_the_marked_fields_are_exactly_the_intended_ones():
     283 interval fields of Kickoffs 43 to 47, (Amendment A19) Kickoff 48's 75, (Amendment A22) Kickoffs 49 to 53's
     336, (Amendment A23) Kickoffs 54 and 55's 147, (Amendment A24) Kickoffs 56 to 62's 385, (Amendment A25) test 7's
     32, (Amendment A27) test 11's job 1's 26, (Amendment A28) day 3's 30 and (Amendment A29) test 20's job 1's
-    40 and test 21's job 1's 15 and (Amendment A30) test 22's job 2's 38, enumerated below."""
+    40 and test 21's job 1's 15 and (Amendment A30) test 22's job 2's 38 and (Amendment A32) test 24's job 2's
+    39, enumerated below."""
     marked = {
         (g["file"], f, o["compare"])
         for groups in load_inventory()["cases"].values()
@@ -332,10 +333,12 @@ def test_the_marked_fields_are_exactly_the_intended_ones():
         | A28_MARKED
         | A29_MARKED
         | A30_MARKED
+        | A32_MARKED
     )
     assert (len(shots), len(boot), len(REUSE_MARKED), len(WAIT_TEST_MARKED)) == (9, 19, 283, 75)
     assert (len(A22_MARKED), len(A23_MARKED), len(A24_MARKED), len(A25_MARKED)) == (336, 147, 385, 32)
     assert (len(A27_MARKED), len(A28_MARKED), len(A29_MARKED), len(A30_MARKED)) == (26, 30, 55, 38)
+    assert len(A32_MARKED) == 39
 
 
 def _reuse_marked() -> set:
@@ -905,4 +908,14 @@ A30_MARKED = {
     ("ibm_fez/t22-sixth-date.json", "archived/analysis/jobs/2/" + f[len(J1) :], "resampled-shots")
     for file, f, _ in A29_MARKED
     if file == "ibm_fez/t20-fifth-date.json" and "span_readings_A26" not in f
+}
+
+# Amendment A32: test 24's scan is job 2, read by test 22's analysis unchanged. Its marked fields are test 22's, and the
+# ten blocks' chi-squared per degree of freedom, which moved by 1.3e-6 over 40 other seeds.
+A32_MARKED = {("ibm_fez/t24-seventh-date.json", f, c) for _, f, c in A30_MARKED} | {
+    (
+        "ibm_fez/t24-seventh-date.json",
+        "archived/analysis/jobs/2/readings_after_the_data/B_weight_in_execution_order/chi2_per_dof_against_one_weight",
+        "resampled-shots",
+    )
 }

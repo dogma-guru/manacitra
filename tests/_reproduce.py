@@ -2184,6 +2184,9 @@ T21_RUN = "ibm_kingston/t21-two-qubits.json"
 T20_WORDS = ("CONFIRMED ON THE FIFTH DATE", "NOT CONFIRMED ON THE FIFTH DATE")
 T22_RUN = "ibm_fez/t22-sixth-date.json"
 T23_RUN = "ibm_fez/t23-asymmetry-and-hadamard.json"
+T24_RUN = "ibm_fez/t24-seventh-date.json"
+T22_SPAN_READINGS = "ibm_fez/t22-span-readings.json"
+T24_SPAN_READINGS = "ibm_fez/t24-span-readings.json"
 
 
 @cache
@@ -2207,6 +2210,21 @@ def t20_recomputed() -> tuple[dict, dict]:
 def t22_recomputed() -> dict:
     doc = reuse_doc(T22_RUN)
     return reuse.t22_scan(doc, doc["archived"]["analysis"]["jobs"]["2"]["seeds"])
+
+
+@cache
+def t24_recomputed() -> dict:
+    """Test 24's scan by test 22's analysis, unchanged, with test 24's seeds (A32)."""
+    doc = reuse_doc(T24_RUN)
+    return reuse.t22_scan(doc, doc["archived"]["analysis"]["jobs"]["2"]["seeds"])
+
+
+@cache
+def a32_spans_recomputed() -> dict:
+    return {
+        T22_SPAN_READINGS: reuse.a32_span_readings(reuse_doc(T22_RUN)),
+        T24_SPAN_READINGS: reuse.a32_span_readings(reuse_doc(T24_RUN)),
+    }
 
 
 def analyse_t23_module():
@@ -2350,6 +2368,56 @@ def t22():
     return rows, leaves
 
 
+def t24():
+    """Test 24, qubit 143's scan on its seventh date (finding 36): job 2's fits, held-out errors, bootstrap, verdict and
+    readings by test 22's analysis, unchanged, with the run's seeds (S 7302, P 7303, bootstrap 24304, T 7305,
+    periodogram 7306), its split and weight, the spans the provider recorded and its readout, from the counts
+    (Amendment A32). The bets' card is checked in tests/test_sandhi.py."""
+    m = t24_recomputed()
+    docs = {T24_RUN: reuse_doc(T24_RUN)}
+    leaves = compare(
+        "Test 24, qubit 143's scan on its seventh date", {T24_RUN: {"archived": {"analysis": {"jobs": {"2": m}}}}}, docs
+    )
+    a = docs[T24_RUN]["archived"]["analysis"]["jobs"]["2"]
+    P = a["analysis"]["fits"]["P"]["params"]
+    rows = _rows(
+        lambda: [
+            ("verdict", a["package_verdict"], m["package_verdict"]),
+            ("job 2, delta (MHz)", P["delta_MHz"], m["analysis"]["fits"]["P"]["params"]["delta_MHz"]),
+            ("job 2, b", P["b"], m["analysis"]["fits"]["P"]["params"]["b"]),
+        ]
+    )
+    return rows, leaves
+
+
+def a32_spans():
+    """The scans of tests 22 and 24 read by execution span, with Amendment A26's reading unchanged, and what stands
+    beside it by ruling R1: the note, each span's runs of positions and the listed positions' spans (Amendment A32;
+    readings after the data, under no rule)."""
+    m = a32_spans_recomputed()
+    docs = {f: reuse_doc(f) for f in m}
+    leaves = compare("Tests 22 and 24, the scans by execution span", m, docs)
+    rows = _rows(
+        lambda: [
+            *(
+                (f"{f[8:11]}, weight, span {x['span']}", x["weighted_mean"], y["weighted_mean"])
+                for f in m
+                for x, y in zip(docs[f]["weight_per_span"], m[f]["weight_per_span"])
+            ),
+            *(
+                (
+                    f"{f[8:11]}, sum of z², {k}",
+                    docs[f]["copies_by_span"][k]["sum_z2"],
+                    m[f]["copies_by_span"][k]["sum_z2"],
+                )
+                for f in m
+                for k in ("same_span", "cross_span")
+            ),
+        ]
+    )
+    return rows, leaves
+
+
 def t23():
     """Test 23, the measured readout asymmetry against the bias after a Hadamard (finding 35): every field of each
     job's card, the versions aside, from the job's counts file by the published analyse_t23.py (Amendment A31)."""
@@ -2443,6 +2511,8 @@ CASES = {
     "Test 21, job 1 on qubits 11 and 95": t21,
     "Test 22, qubit 143's scan on its sixth date": t22,
     "Test 23, the asymmetry and the Hadamard": t23,
+    "Test 24, qubit 143's scan on its seventh date": t24,
+    "Tests 22 and 24, the scans by execution span": a32_spans,
 }
 
 #: The acceptance bar as the kickoff states it (the other cases are reproduced too)
@@ -2493,4 +2563,5 @@ REQUIRED = {
     "Test 21, job 1 on qubits 11 and 95": "NOT CONFIRMED ON A LATER DATE",
     "Test 22, qubit 143's scan on its sixth date": "TWO FIXED FREQUENCIES",
     "Test 23, the asymmetry and the Hadamard": "NOT SEPARATED FROM A CONSTANT",
+    "Test 24, qubit 143's scan on its seventh date": "TWO FIXED FREQUENCIES",
 }
