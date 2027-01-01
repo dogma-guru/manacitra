@@ -2,7 +2,7 @@
 
 This page holds every finding in full, each with its rule, its verdict words and the numbers that decide them, a table of all of them, what was known before them, and what has not been shown. It is for readers checking a result or its limits. If it is too deep, read the [README](../README.md#findings)'s table first, then [the method](method.md).
 
-The findings come from runs on 5 October to 17 December 2026. The counts are in `data/`. Every statistic listed in `tests/expected_fields.json` is recomputed from the archived inputs: the raw counts where the release includes them; for the Kickoff 29 settling runs and some Rigetti comparisons, the archived probability or level tables, whose counts are not in this release; for Kickoff 43's chain search, its map, the published figures and the coupling map; and, for elapsed times, the archived timestamps, and compared at 10⁻⁶, except the seeded resampling fields: the intervals that also resample shots (Kickoff 33's, and Kickoffs 43 to 48's bootstraps with their recorded seeds), at 10⁻³, and Kickoff 42's bootstrap SDs, at 10⁻⁶ under numpy 2.5 or later (each marked in `tests/expected_fields.json`). Fields that cannot be recomputed from this release are named, with reasons, in `tests/excluded_fields.json`, and so are the 117 bootstrap fields of Kickoffs 43 to 48 in families that move by more than 10⁻³ with the platform's random stream (Kickoff 48's measured over 200 other seeds), and five ranks and rank correlations whose ties the platform's sort orders, none of them in the text. Both lists are checked by `pytest tests/test_reproduction.py tests/test_field_inventory.py` (from a clone, after `pip install -e ".[dev,aer]"`, which gives `pytest`). Every measured statistic in the README and on this page is checked by a test; times, ranges and counts are taken from the data files and listed in `tests/test_readme_numbers.py`.
+The findings come from runs on 5 October 2026 to 1 January 2027. The counts are in `data/`. Every statistic listed in `tests/expected_fields.json` is recomputed from the archived inputs: the raw counts where the release includes them; for the Kickoff 29 settling runs and some Rigetti comparisons, the archived probability or level tables, whose counts are not in this release; for Kickoff 43's chain search, its map, the published figures and the coupling map; and, for elapsed times, the archived timestamps, and compared at 10⁻⁶, except the seeded resampling fields: the intervals that also resample shots (Kickoff 33's, and Kickoffs 43 to 48's bootstraps with their recorded seeds), at 10⁻³, and Kickoff 42's bootstrap SDs, at 10⁻⁶ under numpy 2.5 or later (each marked in `tests/expected_fields.json`). Fields that cannot be recomputed from this release are named, with reasons, in `tests/excluded_fields.json`, and so are the 117 bootstrap fields of Kickoffs 43 to 48 in families that move by more than 10⁻³ with the platform's random stream (Kickoff 48's measured over 200 other seeds), and five ranks and rank correlations whose ties the platform's sort orders, none of them in the text. Both lists are checked by `pytest tests/test_reproduction.py tests/test_field_inventory.py` (from a clone, after `pip install -e ".[dev,aer]"`, which gives `pytest`). Every measured statistic in the README and on this page is checked by a test; times, ranges and counts are taken from the data files and listed in `tests/test_readme_numbers.py`.
 
 ## The findings in one table
 
@@ -45,6 +45,7 @@ One row per finding; the number links to it below. The README groups them by thr
 | [33](#finding-33) | Two kingston qubits a month on, on a faster clock | ibm_kingston | test 21, 17 Nov | no word for qubit 11; NOT CONFIRMED ON A LATER DATE for qubit 95, and SHARED, FASTER THAN THE CLOCK and DUTY NOT READ in both its monitors |
 | [34](#finding-34) | The desk model's version 5, scored once: three bets on qubit 143's sixth date, and none counted against it | ibm_fez | test 22, 17 Dec | TWO FIXED FREQUENCIES; Sandhi version 5's three bets: HOLDS, HOLDS and HOLDS; the first monitor NEAR THE MONITORS |
 | [35](#finding-35) | On ibm_fez, a qubit's measured readout asymmetry against its bias after a Hadamard: not separated from a constant, and the published table worse than one | ibm_fez, all 156 qubits | test 23, 17 Dec | the measured asymmetry NOT SEPARATED FROM A CONSTANT; the published asymmetry WORSE THAN A CONSTANT, ONE QUBIT DECIDES |
+| [36](#finding-36) | The desk model's version 5, scored a second time: on qubit 143's seventh date its three bets again read HOLDS, and the two scorecards are set side by side | ibm_fez | test 24, 1 Jan 2027 | TWO FIXED FREQUENCIES; Sandhi version 5's three bets, SECOND RUN: HOLDS, HOLDS and HOLDS; the first monitor NEAR THE MONITORS |
 
 ## The findings in full
 
@@ -683,6 +684,121 @@ One row per finding; the number links to it below. The README groups them by thr
 
     These are records of one processor's readout and bias on one date, all its qubits driven and read at once. They name no cause for a bias, an asymmetry, a residual, a change or a sign, and say nothing about how the provider makes or publishes its table. Manacitra does not rank machines.
 
+36. <a id="finding-36"></a>**The desk model's version 5, scored a second time: on qubit 143's seventh date its three bets again read HOLDS, and the two scorecards are set side by side** (test 24; ibm_fez, 1 January 2027 UTC). Finding 34 scored the three bets of Sandhi version 5 once, on test 22's run of design D5: a monitor, test 7's scan, then two more monitors. Test 24 is the SECOND RUN of design D5 and version 5's second scoring. It asks what the same three bets read on the same run made again. The bets are issue 84's, unchanged and not refitted to test 22: direction, duty and the gap, with their bounds, gates, counts and quadrature as they stood. The order of fixing: the bets and the scorer were fixed by digest in public [issue 84](https://github.com/dogma-guru/manacitra/issues/84) on 17 December 2026, before test 22; test 24's rule was fixed by its SHA-256 in public [issue 92](https://github.com/dogma-guru/manacitra/issues/92) at 2027-01-01T02:53:44Z, before any job was built, and that issue states that the rule file "will be published unchanged with the run, whatever the result"; the runner checked the rule against that digest again at the go, at 03:18:37Z, and job 1 was submitted at 03:33:21Z. The rule is published byte for byte (`data/ibm_fez/t24-rule.md`), and so are the card the scorer wrote on this run (`data/desk/sandhi/v5/`) and the made-up runs the rule rests on (`data/desk/t24/`).
+
+    **NOT READ was a live outcome.** Version 5 reads its two states in Y and nowhere else, and the rule said before the run what would follow if Y could not be read. In its words (its section 1): "On test 22 the scan's two lines were 0.704 apart in Y, down from 0.896 in November, and one span of six fell below the gate of 0.55, at 0.508." "NOT READ counts neither for nor against version 5." "Y stays the quadrature whatever the data show." And (its section 8): "This is the run's main risk, and it is not small." "It is not a success, and the report does not present it as one." "The run is not repeated under this rule, no bet is read in X or at another wait, and no threshold is moved." On this date Y could be read. The scan's two lines at 5.6 µs on each date, from that date's own two-line fit, the first five as the rule's section 8 gives them:
+
+    | scan | direction of the line at Δ0 − δ | apart in Y | 0.55 or more |
+    |---|---|---|---|
+    | 16 October | −175.7° | 0.077 | no |
+    | 17 October | 60.9° | 0.831 | yes |
+    | 19 October | 66.5° | 0.879 | yes |
+    | 17 November | 75.7° | 0.896 | yes |
+    | 17 December | 47.8° | 0.704 | yes |
+    | 1 January | 69.0° | 0.836 | yes |
+
+    On 1 January the line at Δ0 − δ was the high line, as on the four earlier dates that could be read, and all six spans of M1 and M2 passed the gate, the smallest separation 0.636.
+
+    **The made-up turned runs,** published with the rule. Before the run the desk took test 22's own spans, turned their directions by a fixed angle, made up twenty runs at each angle with test 22's lengths, weights and duties, and gave them to version 5's scorer. Everything in them is synthetic. In the rule's table, a turn down by 2° or 4° from 17 December left four spans read and every bet read; down by 6°, every bet was NOT READ in 19 of 20; down by 8° to 80°, and up by 100° to 160°, every bet was NOT READ; up by 10° to 80°, all six spans and every bet were read; up by 90°, about five spans and every bet; down by 100°, or by 180°, the lines had changed places in Y, and duty and the gap read COUNTS AGAINST; and with no turn, the duty bet read COUNTS AGAINST in 1 of 20. They say nothing of how likely a turn is.
+
+    **The jobs** (ibm_fez, 1 January, submitted at 03:33, 03:35, 03:38 and 03:40 UTC). Qubit 143 alone, with dynamical decoupling, gate twirling and measurement twirling off and no readout error mitigation; IBM's record of each job lists all three off. Job 1, the bets' M0: the monitor, 300 positions of 1,000 shots at 5.6 µs. Job 2, the bets' S: test 7's scan, 260 positions of 1,500 shots, interleaving seed 24301. Jobs 3 and 4, M1 and M2: the monitor again. Each job was submitted once, returned DONE and ran as three execution spans in the provider's record, from 03:33:25 to 03:41:20 UTC: job 1's spans 27.48 to 27.51 s, the scan's 44.74, 44.70 and 26.80 s, and jobs 3 and 4's 27.49 to 27.55 s. Every position lies in exactly one span with all its shots. The circuits were built with v0.7.0 (b782d00); the scan's fit and the scorer's package were v0.11.0 (938cb4a).
+
+    **The stamps, and the one that changed.** The read that opens the stretch, at 03:33:19 UTC, returned the stamp of 03:21:57 UTC, and so did every other read up to 03:42:58. One stamp changed inside the stretch. It carries the time 03:41:46 UTC and was first returned by the read at 03:44:59. Its time is 12 seconds after job 4's result was fetched and 26 seconds after the last execution span ended, so it lies after every span. At it T1 changed on 145 qubits and T2 on 153; no readout error, one-qubit gate value, CZ error, CZ length or general value changed. Qubit 143's T1 went from 175.2 to 133.6 µs and its T2 from 134.0 to 119.6 µs, and its readout error stayed 0.003906. The last of 22 reads was at 03:51:51 UTC, and the longest gap between reads was 412 s.
+
+    **The scan, the seventh date of the qubit's record** (job 2, 03:35 to 03:37 UTC in the provider's record). Test 7's analysis and verdict table, as test 22's job 2 was analysed, at v0.11.0 with the seeds the rule gives; test 24 adds no word of its own to the scan. The package returned TWO FIXED FREQUENCIES: P's held-out error was 0.0188 against S's 0.0927, the split δ 44.29 kHz (90% interval 44.17 to 44.40), its lower bound above 5 kHz, and the weight b 0.453 (0.440 to 0.465), inside 0.05 to 0.95; the bootstrap's 2,000 refits all converged. Beside it, job 2's readout from its four readout circuits: P(1|0) 0.0003, P(0|1) 0.0090, e 0.0047. The six scans of the record, each from its own record, the first five as finding 34 gives them; the differences are reported, not reconciled:
+
+    | date | test | word | δ (kHz) | δ interval | b | b interval | P's centre Δ0 (kHz) |
+    |---|---|---|---|---|---|---|---|
+    | 16 October | test 7 | TWO FIXED FREQUENCIES | 44.82 | 44.72 to 44.92 | 0.355 | 0.333 to 0.377 | +48.7 |
+    | 17 October | test 11, day 2 | CONFIRMED ON DAY 2 | 44.70 | 44.65 to 44.76 | 0.466 | 0.458 to 0.474 | −14.1 |
+    | 19 October | test 11, day 3 | CONFIRMED ON DAY 2 | 44.97 | 44.91 to 45.02 | 0.452 | 0.442 to 0.462 | −10.3 |
+    | 17 November | test 20 | CONFIRMED ON THE FIFTH DATE | 44.99 | 44.92 to 45.05 | 0.485 | 0.476 to 0.495 | −4.7 |
+    | 17 December | test 22 | TWO FIXED FREQUENCIES | 44.65 | 44.60 to 44.71 | 0.462 | 0.456 to 0.468 | −20.4 |
+    | 1 January | test 24 | TWO FIXED FREQUENCIES | 44.29 | 44.17 to 44.40 | 0.453 | 0.440 to 0.465 | −9.1 |
+
+    **How well the two-line form fits,** beside test 22's scan. No verdict and no bet reads these:
+
+    | | test 22 | test 24 |
+    |---|---|---|
+    | the two-line fit's χ² per degree of freedom | 2.20 | 10.59 |
+    | its decay time τ′ (µs) | 123.49 | 67.59 |
+    | the two copies of each circuit: Σz² per degree of freedom, over 128 pairs | 1.58 | 6.35 |
+    | pairs of copies more than 3 standard errors apart | 2 | 32 |
+
+    The two-line form fits less well on 1 January than on 17 December, and the two copies of a circuit, run at different positions of the same job, differ by more than their counting error allows. The intervals of δ and b above come from the package's bootstrap as it stands, and they are not widened for this.
+
+    **A reading after the data, under no rule: the scans by execution span** (Amendment A32). The reading of Amendment A26, unchanged, applied to this scan and to test 22's; the four earlier dates already carried it. Tests 22 and 24 left it out of their hand-backs by their rules, and no verdict and no bet reads it. For each scan, the upper line's weight in each of the job's three spans, in the order they ran, with its error from the shots, not widened for the fit's quality; and the copies check split by whether a circuit's two copies ran in the same span or in different ones, each as Σz² over its pairs, with the number of pairs more than 3 standard errors apart:
+
+    | scan | span 0 | span 1 | span 2 | copies in the same span | copies in different spans |
+    |---|---|---|---|---|---|
+    | 16 October, test 7 | 0.457 ± 0.004 | 0.315 ± 0.003 | 0.274 ± 0.004 | 34.9 over 43 pairs, 0 | 836.8 over 85 pairs, 27 |
+    | 17 October, test 11, day 2 | 0.496 ± 0.003 | 0.433 ± 0.003 | 0.448 ± 0.005 | 31.0 over 44 pairs, 0 | 255.5 over 84 pairs, 7 |
+    | 19 October, test 11, day 3 | 0.440 ± 0.003 | 0.521 ± 0.003 | 0.389 ± 0.004 | 41.6 over 44 pairs, 0 | 453.4 over 84 pairs, 17 |
+    | 17 November, test 20 | 0.465 ± 0.004 | 0.533 ± 0.004 | 0.438 ± 0.005 | 31.5 over 43 pairs, 0 | 278.4 over 85 pairs, 9 |
+    | 17 December, test 22 | 0.442 ± 0.004 | 0.469 ± 0.003 | 0.496 ± 0.005 | 42.1 over 45 pairs, 0 | 159.7 over 83 pairs, 2 |
+    | 1 January, test 24 | 0.415 ± 0.004 | 0.500 ± 0.004 | 0.442 ± 0.007 | 46.9 over 48 pairs, 0 | 766.0 over 80 pairs, 32 |
+
+    The reading's third part, the positions on either side of each span boundary, is not quoted for these two scans, since it takes each span to be one unbroken run of positions and theirs are not. The full output is in `data/ibm_fez/t22-span-readings.json` and `data/ibm_fez/t24-span-readings.json`, with a note and each span's true positions beside it. Differences between spans and between dates are reported, not reconciled.
+
+    **Version 5's card, SECOND RUN** (`data/desk/sandhi/v5/sandhi-v5-card-t24.json`). Its scorer ran once, unchanged, at 03:52:45 UTC, by the rule's command, and ended with exit code 0, its digest the same before and after. As the card gives them:
+
+    | reading | word | numbers |
+    |---|---|---|
+    | bet 3.1, direction | HOLDS | 12 comparisons, none outside 8°, cutoff 3; the largest 4.455°, the mean signed −0.177° |
+    | bet 3.2, duty | HOLDS | 6 spans read, none outside 0.18 to 0.52, cutoff 2; their duties 0.247 to 0.341, the mean 0.3103, inside 0.25 to 0.46 |
+    | bet 3.3, the gap | HOLDS | w 0.5474, d 0.3103, G 0.2371, against a floor of 0.05 |
+    | section 4, the first monitor | NEAR THE MONITORS | Z 0.314, 0.0037 from d and 0.2334 from w; 3 spans read |
+
+    Every lag was measured. The scan as the card reads it: at 5.6 µs the line Δ0 − δ is the high line, weight 0.5474, at +69.04°, and the line Δ0 + δ has weight 0.4526, at −112.40°, the two 0.836 apart in Y, with χ² per dof 10.59. Each line's direction less its direction on 17 November: −6.7° for the high line and −9.5° for the low. The spans as the card reads them, each duty with the sd the card prints beside it:
+
+    | job | span | repeats | read | duty ± sd | direction, high / low (°) | length share, high / low | after the scan (s) |
+    |---|---|---|---|---|---|---|---|
+    | M1 | 0 | 49 | yes | 0.293 ± 0.054 | 0.31 / 1.89 | 0.88 / 0.89 | 30 |
+    | M1 | 1 | 49 | yes | 0.341 ± 0.052 | −4.46 / −0.57 | 0.80 / 0.75 | 57 |
+    | M1 | 2 | 48 | yes | 0.247 ± 0.047 | −3.71 / −2.69 | 0.85 / 0.86 | 85 |
+    | M2 | 0 | 49 | yes | 0.334 ± 0.052 | 0.32 / 2.05 | 0.85 / 0.89 | 152 |
+    | M2 | 1 | 49 | yes | 0.329 ± 0.047 | 0.09 / 1.17 | 0.85 / 0.89 | 180 |
+    | M2 | 2 | 48 | yes | 0.318 ± 0.051 | 1.16 / 2.33 | 0.89 / 0.89 | 207 |
+    | M0 | 0 | 48 | yes | 0.321 ± 0.055 | −3.59 / −2.30 | 0.87 / 0.87 | |
+    | M0 | 1 | 48 | yes | 0.341 ± 0.060 | −3.14 / −0.50 | 0.87 / 0.89 | |
+    | M0 | 2 | 48 | yes | 0.280 ± 0.053 | −4.89 / −3.30 | 0.89 / 0.90 | |
+
+    M0's spans enter no bet; they give the first monitor's description.
+
+    **Version 4.1's scorecard, for the carried outcomes, SECOND RUN** (`data/desk/sandhi/v4.1/scorecard-v41-t24.json`). Version 4.1's scorer ran once, unchanged, on jobs 3 and 4 as D1's two monitor jobs, from 03:52:45 to 03:56:38 UTC, with exit code 0, its files matching their posted sums before and after. Each outcome version 5 carries, read from that scorecard by the rule's section 9:
+
+    | carried outcome | what the scorecard holds | word |
+    |---|---|---|
+    | the correlation family | 24 bets, 0 misses, cutoff 9 | DOES NOT COUNT AGAINST |
+    | every monitor span SHARED | no span counting against | DOES NOT COUNT AGAINST |
+    | the dwell description | complete, no dwell failure under 0.01 | DOES NOT COUNT AGAINST |
+    | a CHANGE boundary | 4 rows, each NO CHANGE, at predicted CHANGE probabilities of 0.004, 0.004, 0.0035 and 0.002 | DOES NOT COUNT AGAINST |
+    | the difference of the two jobs' mean duties | 0.0333, inside its 90% interval of −0.0723 to 0.0643, marked "not fully testable" | REPORTED |
+    | the counts of the boundary words, any likelihood rejection, the preference for the returned order | NO CHANGE at all 4 boundaries; no likelihood ratio with p under 0.01; the returned order favoured in 6 of 6 spans | REPORTED |
+
+    Version 4.1's words, not version 5's: the scorecard's duty family, 0 misses of 12 at a cutoff of 5, and its emissions family, 2 misses of 8 at a cutoff of 4, did not count against version 4.1. Version 5's words for the duty and the direction are its card's, above.
+
+    **The two scorecards, side by side,** in the form the rule fixed before the run (its section 10):
+
+    | reading | test 22, 17 December 2026 | test 24, 1 January 2027, SECOND RUN |
+    |---|---|---|
+    | direction | HOLDS: 10 comparisons, 0 outside, largest 3.870°, mean signed −1.643° | HOLDS: 12 comparisons, 0 outside, largest 4.455°, mean signed −0.177° |
+    | duty | HOLDS: 5 spans read, 0 outside, mean 0.3284 | HOLDS: 6 spans read, 0 outside, mean 0.3103 |
+    | the gap | HOLDS: w 0.5375, d 0.3284, G 0.2091 | HOLDS: w 0.5474, d 0.3103, G 0.2371 |
+    | section 4 | NEAR THE MONITORS: Z 0.343 | NEAR THE MONITORS: Z 0.314 |
+    | the scan's lines apart in Y; spans of M1 and M2 read | 0.704; 5 of 6 | 0.836; 6 of 6 |
+    | the four carried outcomes with a word | DOES NOT COUNT AGAINST, all four | DOES NOT COUNT AGAINST, all four |
+
+    In the rule's words: "They are not pooled." "No word is given for the pair." "Neither changes the other." "Agreement is not calibration." "A difference between the columns is reported and not reconciled." Of the fourth it says: "Two runs put no risk on bounds that were chosen on the dates they were drawn from."
+
+    **What each word means,** in the rule's own words (its section 12): "**HOLDS** means the run did not count against that bet by its rule. It does not show the bet is right." "**NOT READ** counts neither for nor against." "**The section 4 words** describe closeness and nothing more." "**DOES NOT COUNT AGAINST** does not show a carried outcome right." The bets file's limits, which finding 34 quotes, stand for this run too.
+
+    **The rulings, and the two faults of the rule they answer.** Two, both given in one message at 03:15:05 UTC, before the go and before any job; the author's text states that none changes the rule's text, a word or a threshold. (1) The rule treats a job whose result cannot be fetched as failed and set no limit to the trying: the ruling sets two hours in all from the first failed try. (2) The rule's table for a failed job covers a job the service refuses, while its row for job 1 begins "once submitted", so a refused job 1 could be read two ways: the ruling counts it as once submitted, and the run goes on without M0; a submission call with no answer is looked up for five minutes and not made again. Neither case arose: no fetch failed, and no submission was refused or left without an answer. Tests 19 to 23 needed five, four, four, eight and ten, by the runners' counts.
+
+    **A fault of the runner's script, after job 4.** As the runner's report gives it, the script that ran the jobs in order looked for the fetch of job 4's per-shot outcomes before that fetch had started up, took it for stopped, and ended. The fetch finished by itself at 03:41:37 UTC. The script's two remaining steps, the last read of the stamp and the walk of the run's stamps, were then started by hand with the same commands. Nothing was submitted or fetched again. The script is published as it ran.
+
+    These are records of one qubit on one processor on one date, set beside its earlier records, and a second run scored against version 5's bets; on this run none of the three counted against the model. They name no cause for the lines, their directions, a turn, the duty, the gap, a span's weight, the fit's quality or a difference between spans or dates. Manacitra does not rank machines.
+
 ![Four copies of ibm_fez's heavy-hex coupling map with all 176 couplers, from Kickoff 35. Three show the map on 5, 6 and 7 October 2026 at 17:02, 14:56 and 14:21 UTC, each coupler shaded and drawn thicker by its rank that day, darker for kept more; the fourth shows IBM's published score x on Day 1, darker for lower x. Rank correlations: Day 2 with Day 1, 0.76; Day 3 with Day 1, 0.66, and with Day 2, 0.70; the published score with Day 1's map, −0.08. Four couplers IBM listed at a two-qubit error of 1.0 are drawn dotted grey. The verdict: HOLDS under the original rule (corrected r from Day 1 to Day 3, 0.89) and under Amendment A1.](diagrams/whole-chip-days.svg)
 
 Finding 7, coupler by coupler. The dark couplers of Day 1 are mostly still dark on Days 2 and 3 (rank correlations 0.76 and 0.66 with Day 1), while the published score orders the same couplers in a pattern of its own (−0.08 against Day 1's map).
@@ -729,12 +845,13 @@ These are established findings, cited and not tested here. What findings 13 and 
 - **The published readout table was shown not to describe ibm_fez's readout at one time (findings 26 and 27).** The screen on measured readout is a response to that; finding 32 sets the table beside a measured one on one more date, and nothing is claimed about the table at other times or on other processors.
 - **The MERA-style comparison.** Kickoff 43's brief required it before any claim about placing reuse circuits by the map; it has not been run.
 - **Whether the kept share chooses better pairs on the Rigetti processor.** Twice NOT SETTLED (findings 8 and 9). The plain level did, both times. On both IBM chips the level was scored as a chooser for reference and gained less than the kept share did; no run has yet compared the two scores against each other under a rule naming either as the primary test.
-- **One qubit, six dates.** The two lines of ibm_fez's 143 are a record of 16 October to 17 December 2026 at one wait; nothing about other qubits, later dates or other processors.
+- **One qubit, seven dates.** The two lines of ibm_fez's 143 are a record of 16 October 2026 to 1 January 2027 at one wait; nothing about other qubits, later dates or other processors.
 - **One design, two runs.** Sandhi version 4.1's D1 has been scored twice, and one family counted against it once. Two runs are a record, not a calibration.
 - **A readout series of one date.** Test 19's series closed on 30 November 2026 (UTC) with one date. It does not say what the table reads on other dates.
 - **No second qubit on a faster clock.** Test 21 gave no word for one qubit and no confirmation for the other.
-- **Version 5, one run.** Sandhi version 5's three bets were scored once and none counted against it. Their bounds were chosen on the dates they were drawn from and carry no calibrated risk. One run is a record, not a calibration.
-- **One monitor before a scan.** On one run the first monitor's duty read near the later monitors'. The word describes closeness and names no reason.
+- **Version 5, two runs.** Sandhi version 5's three bets were scored twice and none counted against it either time. The two runs are not pooled. Their bounds were chosen on the dates they were drawn from and carry no calibrated risk. Two runs are a record, not a calibration.
+- **Version 5 reads in Y alone, and nothing was scored beside it.** On a date when the lines turn so that they lie too close together in Y it reads nothing, and no other model was scored beside it on either run.
+- **One monitor before a scan.** On each of two runs the first monitor's duty read near the later monitors'. The word describes closeness and names no reason.
 - **One date of a Hadamard survey.** Test 23 read every qubit of ibm_fez on 17 December 2026, all driven at once. NOT SEPARATED FROM A CONSTANT shows neither that the formula holds nor that it fails.
 
 What would discredit the map: a NOISE verdict (it does not repeat), a REDUNDANT verdict (the published figures already carry it), NOT USEFUL (it picks no better pairs), or FADES (it does not last long enough to plan by).

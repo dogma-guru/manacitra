@@ -50,6 +50,7 @@ def test_run_records_name_a_kickoff_and_a_time(path):
     tests += ("Test 18", "Test 19, date 1", "Test 20", "Test 21")  # A29
     tests += ("Test 22",)  # A30
     tests += ("Test 23",)  # A31
+    tests += ("Test 24",)  # A32
     assert (m["kickoff"].startswith("Kickoff") or m["kickoff"] in tests) and m["utc"][:10] in (
         "2026-10-05",
         "2026-10-06",
@@ -67,6 +68,7 @@ def test_run_records_name_a_kickoff_and_a_time(path):
         "2026-11-16",
         "2026-11-17",
         "2026-12-17",
+        "2027-01-01",
     )
     assert m["shots_per_circuit"] == NA or isinstance(m["shots_per_circuit"], int)
 

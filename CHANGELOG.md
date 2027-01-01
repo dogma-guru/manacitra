@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.13.0 (unreleased)
+
+One run made a second time, under a rule hashed before any job was built, and scored by the same bets, unchanged. On 1 January 2027 (UTC) ibm_fez's qubit 143 read TWO FIXED FREQUENCIES on its scan's sixth date, the seventh of the qubit's record, with a split of 44.29 kHz; the two-line fit's χ² per degree of freedom was 10.59, against 2.20 on 17 December. The desk model Sandhi's version 5 was scored a second time by its three bets: each again read HOLDS, twelve directions within 8°, the largest 4.455°; six spans' duties from 0.247 to 0.341, with mean 0.310; a gap of 0.237 against a floor of 0.05. The monitor run before the scan read NEAR THE MONITORS, and none of the outcomes carried from version 4.1 counted against version 5. The two scorecards are set side by side and not pooled, and no word is given for the pair. The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk. No cause is named.
+
+- Amendment A32: finding 36 (test 24), with its data in `data/ibm_fez/` (one record, in A30's layout; the per-shot
+  arrays named by their SHA-256 and not published; the posted rule published unchanged; the hash check, rulings,
+  report before the go and format check; the run's code as verbatim lines of the scripts as run). The card version 5's
+  scorer wrote on test 24's run, as written, in `data/desk/sandhi/v5/`, and version 4.1's scorecard for the carried
+  outcomes in `data/desk/sandhi/v4.1/`, the local paths the scorer wrote replaced. The made-up turned runs of the
+  rule, the script and its table, byte for byte, in `data/desk/t24/`. Two records of a reading after the data, the
+  scans of tests 22 and 24 by execution span with Amendment A26's reading, unchanged, `t22-span-readings.json` and
+  `t24-span-readings.json`, each with a note that its boundary part is not a reading of a boundary in time; test 22's
+  published record is unchanged. `tests/_reuse_runs.py` recomputes the scan and the two span readings, and
+  `tests/test_sandhi.py` checks the card and the scorecard and, with the per-shot arrays given, reruns version 5's
+  scorer by the rule's command. What has not been shown says that version 5 has been scored twice, that it reads in Y
+  alone and that no other model was scored beside it. The README opens with the second scoring, and its table of
+  findings gains one row. The package is unchanged.
+
 ## 0.12.0 (22 December 2026)
 
 One record under a rule hashed before it, scored against bets hashed before the rule. On 17 December 2026 ibm_fez's qubit 143 read TWO FIXED FREQUENCIES on its scan's fifth date, the sixth of the qubit's record, with a split of 44.65 kHz. The desk model Sandhi's version 5 made three bets about that run, fixed by digest in a public issue before the run's rule was written: the direction of each monitor state against the same run's scan, the monitors' duty, and the gap between the scan's weight and that duty. Each read HOLDS: ten directions within 8°, the largest 3.87°, where the scan's lines sat about 28° from their place on 17 November; five spans' duties from 0.276 to 0.380, with mean 0.328; a gap of 0.209 against a floor of 0.05. One span of six was not read. A monitor run before the scan read NEAR THE MONITORS. None of the outcomes carried from version 4.1 counted against version 5. The bets' bounds were chosen on the dates they were drawn from and carry no calibrated risk, and one run is a record, not a calibration. Finding 27 gains a dated cross-reference to another group's public record of ibm_fez's qubit 72. Test 19's series closed with one date. A survey of every ibm_fez qubit on 17 December read a qubit's measured readout asymmetry as NOT SEPARATED FROM A CONSTANT in predicting its bias after a Hadamard, and the published table as WORSE THAN A CONSTANT, with one qubit deciding that word. No cause is named.

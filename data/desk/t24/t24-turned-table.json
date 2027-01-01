@@ -1,0 +1,502 @@
+{
+ "synthetic": true,
+ "reps": 20,
+ "numpy": "2.5.3",
+ "rows": [
+  {
+   "turn_deg": 0,
+   "scan_lines_apart_in_Y": 0.704,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 5.0,
+   "words": {
+    "bet_3_1_direction": {
+     "HOLDS": 20
+    },
+    "bet_3_2_duty": {
+     "HOLDS": 19,
+     "COUNTS AGAINST": 1
+    },
+    "bet_3_3_gap": {
+     "HOLDS": 20
+    },
+    "section_4_M0": {
+     "NEAR THE MONITORS": 18,
+     "NEAR NEITHER": 2
+    }
+   }
+  },
+  {
+   "turn_deg": 10,
+   "scan_lines_apart_in_Y": 0.804,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 6.0,
+   "words": {
+    "bet_3_1_direction": {
+     "HOLDS": 20
+    },
+    "bet_3_2_duty": {
+     "HOLDS": 20
+    },
+    "bet_3_3_gap": {
+     "HOLDS": 20
+    },
+    "section_4_M0": {
+     "NEAR THE MONITORS": 18,
+     "NEAR NEITHER": 2
+    }
+   }
+  },
+  {
+   "turn_deg": 20,
+   "scan_lines_apart_in_Y": 0.88,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 6.0,
+   "words": {
+    "bet_3_1_direction": {
+     "HOLDS": 20
+    },
+    "bet_3_2_duty": {
+     "HOLDS": 20
+    },
+    "bet_3_3_gap": {
+     "HOLDS": 20
+    },
+    "section_4_M0": {
+     "NEAR THE MONITORS": 15,
+     "NEAR NEITHER": 5
+    }
+   }
+  },
+  {
+   "turn_deg": 40,
+   "scan_lines_apart_in_Y": 0.949,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 6.0,
+   "words": {
+    "bet_3_1_direction": {
+     "HOLDS": 20
+    },
+    "bet_3_2_duty": {
+     "HOLDS": 20
+    },
+    "bet_3_3_gap": {
+     "HOLDS": 20
+    },
+    "section_4_M0": {
+     "NEAR THE MONITORS": 20
+    }
+   }
+  },
+  {
+   "turn_deg": 60,
+   "scan_lines_apart_in_Y": 0.904,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 6.0,
+   "words": {
+    "bet_3_1_direction": {
+     "HOLDS": 20
+    },
+    "bet_3_2_duty": {
+     "HOLDS": 20
+    },
+    "bet_3_3_gap": {
+     "HOLDS": 20
+    },
+    "section_4_M0": {
+     "NEAR THE MONITORS": 15,
+     "NEAR NEITHER": 5
+    }
+   }
+  },
+  {
+   "turn_deg": 80,
+   "scan_lines_apart_in_Y": 0.75,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 6.0,
+   "words": {
+    "bet_3_1_direction": {
+     "HOLDS": 20
+    },
+    "bet_3_2_duty": {
+     "HOLDS": 20
+    },
+    "bet_3_3_gap": {
+     "HOLDS": 20
+    },
+    "section_4_M0": {
+     "NEAR THE MONITORS": 19,
+     "NEAR NEITHER": 1
+    }
+   }
+  },
+  {
+   "turn_deg": 90,
+   "scan_lines_apart_in_Y": 0.637,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 4.9,
+   "words": {
+    "bet_3_1_direction": {
+     "HOLDS": 20
+    },
+    "bet_3_2_duty": {
+     "HOLDS": 20
+    },
+    "bet_3_3_gap": {
+     "HOLDS": 20
+    },
+    "section_4_M0": {
+     "NEAR THE MONITORS": 13,
+     "NEAR NEITHER": 7
+    }
+   }
+  },
+  {
+   "turn_deg": 100,
+   "scan_lines_apart_in_Y": 0.505,
+   "scan_usable": false,
+   "mean_spans_read_of_6": 0.0,
+   "words": {
+    "bet_3_1_direction": {
+     "NOT READ": 20
+    },
+    "bet_3_2_duty": {
+     "NOT READ": 20
+    },
+    "bet_3_3_gap": {
+     "NOT READ": 20
+    },
+    "section_4_M0": {
+     "NOT READ": 20
+    }
+   }
+  },
+  {
+   "turn_deg": 120,
+   "scan_lines_apart_in_Y": 0.2,
+   "scan_usable": false,
+   "mean_spans_read_of_6": 0.0,
+   "words": {
+    "bet_3_1_direction": {
+     "NOT READ": 20
+    },
+    "bet_3_2_duty": {
+     "NOT READ": 20
+    },
+    "bet_3_3_gap": {
+     "NOT READ": 20
+    },
+    "section_4_M0": {
+     "NOT READ": 20
+    }
+   }
+  },
+  {
+   "turn_deg": 140,
+   "scan_lines_apart_in_Y": 0.13,
+   "scan_usable": false,
+   "mean_spans_read_of_6": 0.0,
+   "words": {
+    "bet_3_1_direction": {
+     "NOT READ": 20
+    },
+    "bet_3_2_duty": {
+     "NOT READ": 20
+    },
+    "bet_3_3_gap": {
+     "NOT READ": 20
+    },
+    "section_4_M0": {
+     "NOT READ": 20
+    }
+   }
+  },
+  {
+   "turn_deg": 160,
+   "scan_lines_apart_in_Y": 0.444,
+   "scan_usable": false,
+   "mean_spans_read_of_6": 0.0,
+   "words": {
+    "bet_3_1_direction": {
+     "NOT READ": 20
+    },
+    "bet_3_2_duty": {
+     "NOT READ": 20
+    },
+    "bet_3_3_gap": {
+     "NOT READ": 20
+    },
+    "section_4_M0": {
+     "NOT READ": 20
+    }
+   }
+  },
+  {
+   "turn_deg": 180,
+   "scan_lines_apart_in_Y": 0.704,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 5.0,
+   "words": {
+    "bet_3_1_direction": {
+     "HOLDS": 20
+    },
+    "bet_3_2_duty": {
+     "COUNTS AGAINST": 20
+    },
+    "bet_3_3_gap": {
+     "COUNTS AGAINST": 20
+    },
+    "section_4_M0": {
+     "NEAR THE MONITORS": 15,
+     "NEAR NEITHER": 5
+    }
+   }
+  },
+  {
+   "turn_deg": -2,
+   "scan_lines_apart_in_Y": 0.682,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 4.0,
+   "words": {
+    "bet_3_1_direction": {
+     "HOLDS": 20
+    },
+    "bet_3_2_duty": {
+     "HOLDS": 20
+    },
+    "bet_3_3_gap": {
+     "HOLDS": 20
+    },
+    "section_4_M0": {
+     "NEAR THE MONITORS": 13,
+     "NEAR NEITHER": 7
+    }
+   }
+  },
+  {
+   "turn_deg": -4,
+   "scan_lines_apart_in_Y": 0.658,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 4.0,
+   "words": {
+    "bet_3_1_direction": {
+     "HOLDS": 20
+    },
+    "bet_3_2_duty": {
+     "HOLDS": 20
+    },
+    "bet_3_3_gap": {
+     "HOLDS": 20
+    },
+    "section_4_M0": {
+     "NEAR THE MONITORS": 16,
+     "NEAR NEITHER": 4
+    }
+   }
+  },
+  {
+   "turn_deg": -6,
+   "scan_lines_apart_in_Y": 0.634,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 3.05,
+   "words": {
+    "bet_3_1_direction": {
+     "NOT READ": 19,
+     "HOLDS": 1
+    },
+    "bet_3_2_duty": {
+     "NOT READ": 19,
+     "HOLDS": 1
+    },
+    "bet_3_3_gap": {
+     "NOT READ": 19,
+     "HOLDS": 1
+    },
+    "section_4_M0": {
+     "NOT READ": 19,
+     "NEAR THE MONITORS": 1
+    }
+   }
+  },
+  {
+   "turn_deg": -8,
+   "scan_lines_apart_in_Y": 0.609,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 2.0,
+   "words": {
+    "bet_3_1_direction": {
+     "NOT READ": 20
+    },
+    "bet_3_2_duty": {
+     "NOT READ": 20
+    },
+    "bet_3_3_gap": {
+     "NOT READ": 20
+    },
+    "section_4_M0": {
+     "NOT READ": 20
+    }
+   }
+  },
+  {
+   "turn_deg": -10,
+   "scan_lines_apart_in_Y": 0.583,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 0.0,
+   "words": {
+    "bet_3_1_direction": {
+     "NOT READ": 20
+    },
+    "bet_3_2_duty": {
+     "NOT READ": 20
+    },
+    "bet_3_3_gap": {
+     "NOT READ": 20
+    },
+    "section_4_M0": {
+     "NOT READ": 20
+    }
+   }
+  },
+  {
+   "turn_deg": -12,
+   "scan_lines_apart_in_Y": 0.556,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 0.0,
+   "words": {
+    "bet_3_1_direction": {
+     "NOT READ": 20
+    },
+    "bet_3_2_duty": {
+     "NOT READ": 20
+    },
+    "bet_3_3_gap": {
+     "NOT READ": 20
+    },
+    "section_4_M0": {
+     "NOT READ": 20
+    }
+   }
+  },
+  {
+   "turn_deg": -14,
+   "scan_lines_apart_in_Y": 0.529,
+   "scan_usable": false,
+   "mean_spans_read_of_6": 0.0,
+   "words": {
+    "bet_3_1_direction": {
+     "NOT READ": 20
+    },
+    "bet_3_2_duty": {
+     "NOT READ": 20
+    },
+    "bet_3_3_gap": {
+     "NOT READ": 20
+    },
+    "section_4_M0": {
+     "NOT READ": 20
+    }
+   }
+  },
+  {
+   "turn_deg": -20,
+   "scan_lines_apart_in_Y": 0.444,
+   "scan_usable": false,
+   "mean_spans_read_of_6": 0.0,
+   "words": {
+    "bet_3_1_direction": {
+     "NOT READ": 20
+    },
+    "bet_3_2_duty": {
+     "NOT READ": 20
+    },
+    "bet_3_3_gap": {
+     "NOT READ": 20
+    },
+    "section_4_M0": {
+     "NOT READ": 20
+    }
+   }
+  },
+  {
+   "turn_deg": -28,
+   "scan_lines_apart_in_Y": 0.323,
+   "scan_usable": false,
+   "mean_spans_read_of_6": 0.0,
+   "words": {
+    "bet_3_1_direction": {
+     "NOT READ": 20
+    },
+    "bet_3_2_duty": {
+     "NOT READ": 20
+    },
+    "bet_3_3_gap": {
+     "NOT READ": 20
+    },
+    "section_4_M0": {
+     "NOT READ": 20
+    }
+   }
+  },
+  {
+   "turn_deg": -60,
+   "scan_lines_apart_in_Y": 0.2,
+   "scan_usable": false,
+   "mean_spans_read_of_6": 0.0,
+   "words": {
+    "bet_3_1_direction": {
+     "NOT READ": 20
+    },
+    "bet_3_2_duty": {
+     "NOT READ": 20
+    },
+    "bet_3_3_gap": {
+     "NOT READ": 20
+    },
+    "section_4_M0": {
+     "NOT READ": 20
+    }
+   }
+  },
+  {
+   "turn_deg": -80,
+   "scan_lines_apart_in_Y": 0.505,
+   "scan_usable": false,
+   "mean_spans_read_of_6": 0.0,
+   "words": {
+    "bet_3_1_direction": {
+     "NOT READ": 20
+    },
+    "bet_3_2_duty": {
+     "NOT READ": 20
+    },
+    "bet_3_3_gap": {
+     "NOT READ": 20
+    },
+    "section_4_M0": {
+     "NOT READ": 20
+    }
+   }
+  },
+  {
+   "turn_deg": -100,
+   "scan_lines_apart_in_Y": 0.75,
+   "scan_usable": true,
+   "mean_spans_read_of_6": 6.0,
+   "words": {
+    "bet_3_1_direction": {
+     "HOLDS": 20
+    },
+    "bet_3_2_duty": {
+     "COUNTS AGAINST": 20
+    },
+    "bet_3_3_gap": {
+     "COUNTS AGAINST": 20
+    },
+    "section_4_M0": {
+     "NEAR NEITHER": 2,
+     "NEAR THE MONITORS": 18
+    }
+   }
+  }
+ ]
+}
