@@ -1,0 +1,519 @@
+{
+ "status": "DRAFT scorer, third version, not hashed",
+ "rules": {
+  "TOL_DEG": "8",
+  "SPAN_DUTY": [
+   "0.18",
+   "0.52"
+  ],
+  "MEAN_DUTY": [
+   "0.25",
+   "0.46"
+  ],
+  "GAP_FLOOR": "0.05",
+  "M0_NEAR": "0.06",
+  "SEPARATION_MIN": "0.55",
+  "LENGTH_MIN": "0.05",
+  "MAX_GAP_S": "600",
+  "MIN_SPANS": 4,
+  "MIN_M0_SPANS": 2,
+  "MIN_REPEATS": 10,
+  "compared_after_rounding_to": "1e-10",
+  "high_or_low": "exact, on whole counts; a sweep on the threshold is low"
+ },
+ "stamps": {
+  "usable": true,
+  "source": "ibm_fez's published calibration stamp, the last update time of the backend's properties as IBM Quantum's runtime service returns it (backend.properties().last_update_date), read at each stamp read of the run and walked across the stretch from the first read to the last with dated reads (properties(datetime=t)).",
+  "changes_utc": [
+   "2027-01-01T03:41:46+00:00"
+  ],
+  "window_start_utc": "2027-01-01T03:33:19+00:00",
+  "window_end_utc": "2027-01-01T03:51:51+00:00"
+ },
+ "bet_3_1_direction": {
+  "comparisons": 12,
+  "misses": 0,
+  "cutoff": 3,
+  "counts_against": false,
+  "largest_abs": 4.455338147959793,
+  "mean_signed": -0.1767768739652927,
+  "word": "HOLDS"
+ },
+ "bet_3_2_duty": {
+  "spans": 6,
+  "spans_outside": 0,
+  "cutoff": 2,
+  "mean": 0.31033333333333335,
+  "mean_outside": false,
+  "counts_against": false,
+  "mean_sd_assuming_independent_spans": 0.020620960210426673,
+  "every_lag_was_measured": true,
+  "word": "HOLDS"
+ },
+ "bet_3_3_gap": {
+  "w": 0.54739596748891,
+  "d": 0.31033333333333335,
+  "gap": 0.2370626341555766,
+  "counts_against": false,
+  "d_sd_assuming_independent_spans": 0.020620960210426673,
+  "every_lag_was_measured": true,
+  "w_ci90_given_the_point_fits_high_line": [
+   0.5352947645311741,
+   0.5597502074234599
+  ],
+  "word": "HOLDS"
+ },
+ "section_4_M0": {
+  "word": "NEAR THE MONITORS",
+  "d": 0.31033333333333335,
+  "w": 0.54739596748891,
+  "Z_less_d": 0.0036666666666666514,
+  "w_less_Z": 0.23339596748890995,
+  "Z": 0.314,
+  "Z_sd_assuming_independent_spans": 0.032436827492493436,
+  "every_lag_was_measured": true,
+  "m0_spans_read": 3
+ },
+ "scan": {
+  "job_id": "dcrhtv7qvvas73arjuj0",
+  "usable": true,
+  "lines": {
+   "c": 0.4948875213452901,
+   "high": {
+    "line": "Delta0 - delta",
+    "f_MHz": -0.05340202134865919,
+    "weight": 0.54739596748891,
+    "X": 0.655817841113401,
+    "Y": 0.9150578980393145,
+    "angle": 69.04255776803178,
+    "length": 0.44993523230778976
+   },
+   "low": {
+    "line": "Delta0 + delta",
+    "f_MHz": 0.035168073964129826,
+    "weight": 0.4526040325110901,
+    "X": 0.3234295886041504,
+    "Y": 0.07890207620087214,
+    "angle": -112.40013008138556,
+    "length": 0.4499352323077898
+   }
+  },
+  "package_word": "TWO FIXED FREQUENCIES",
+  "high_line": "Delta0 - delta",
+  "w": 0.54739596748891,
+  "start_utc": "2027-01-01T03:35:28.849503+00:00",
+  "stop_utc": "2027-01-01T03:37:25.098366+00:00",
+  "y_apart": 0.8361558218384424,
+  "chi2_per_dof": 10.589039395760809,
+  "lines_at_5p6_us": [
+   {
+    "line": "Delta0 + delta",
+    "weight": 0.4526040325110901,
+    "X": 0.3234295886041504,
+    "Y": 0.07890207620087214,
+    "angle": -112.40013008138556
+   },
+   {
+    "line": "Delta0 - delta",
+    "weight": 0.54739596748891,
+    "X": 0.655817841113401,
+    "Y": 0.9150578980393145,
+    "angle": 69.04255776803178
+   }
+  ],
+  "why_not_usable": null,
+  "w_ci90_given_the_point_fits_high_line": [
+   0.5352947645311741,
+   0.5597502074234599
+  ],
+  "high_angle": 69.04255776803178,
+  "low_angle": -112.40013008138556,
+  "high_less_17_nov": -6.680475737406994,
+  "low_less_17_nov": -9.504751887961561,
+  "used_for_scan_side_readings": true,
+  "why_not_used": null
+ },
+ "monitor_spans": [
+  {
+   "job": "M1",
+   "span": 0,
+   "rows": 49,
+   "start_utc": "2027-01-01T03:37:54.690225+00:00",
+   "stop_utc": "2027-01-01T03:38:22.207273+00:00",
+   "read": true,
+   "duty": 0.293,
+   "why_not_read": null,
+   "n_high": 293,
+   "n_low": 707,
+   "threshold": 0.47959183673469385,
+   "sweeps_on_the_threshold": 0,
+   "package_duty_beside": 0.293,
+   "sharing_ratio": 26.42667940618673,
+   "lag": 7,
+   "lag_found": true,
+   "XH": 0.6346033293863621,
+   "YH": 0.8655708016995194,
+   "XL": 0.35389544785382326,
+   "YL": 0.11800363709840372,
+   "separation": 0.7475671646011157,
+   "duty_sd": 0.053852706524370714,
+   "lag_measured": true,
+   "after_the_scan_s": 29.591859,
+   "time_and_stamp_allow_it": true,
+   "set_against_the_scan": true,
+   "why_not_set_against_the_scan": null,
+   "placed": {
+    "H": {
+     "length": 0.39613962355556126,
+     "length_share": 0.880436994284039,
+     "direction_read": true,
+     "diff_deg": 0.30530148064664786
+    },
+    "L": {
+     "length": 0.4023931249318801,
+     "length_share": 0.8943356644198353,
+     "direction_read": true,
+     "diff_deg": 1.8893319770958783
+    }
+   }
+  },
+  {
+   "job": "M1",
+   "span": 1,
+   "rows": 49,
+   "start_utc": "2027-01-01T03:38:22.212462+00:00",
+   "stop_utc": "2027-01-01T03:38:49.739654+00:00",
+   "read": true,
+   "duty": 0.341,
+   "why_not_read": null,
+   "n_high": 341,
+   "n_low": 659,
+   "threshold": 0.4897959183673469,
+   "sweeps_on_the_threshold": 2,
+   "package_duty_beside": 0.341,
+   "sharing_ratio": 20.791968386143996,
+   "lag": 6,
+   "lag_found": true,
+   "XH": 0.6485726255311509,
+   "YH": 0.818361362140164,
+   "XL": 0.3625158712954074,
+   "YL": 0.18262054442414294,
+   "separation": 0.6357408177160211,
+   "duty_sd": 0.051929067004905835,
+   "lag_measured": true,
+   "after_the_scan_s": 57.114096,
+   "time_and_stamp_allow_it": true,
+   "set_against_the_scan": true,
+   "why_not_set_against_the_scan": null,
+   "placed": {
+    "H": {
+     "length": 0.35812628628349286,
+     "length_share": 0.7959507515039573,
+     "direction_read": true,
+     "diff_deg": -4.455338147959793
+    },
+    "L": {
+     "length": 0.3391650315294914,
+     "length_share": 0.7538085643790544,
+     "direction_read": true,
+     "diff_deg": -0.5722188210098693
+    }
+   }
+  },
+  {
+   "job": "M1",
+   "span": 2,
+   "rows": 48,
+   "start_utc": "2027-01-01T03:38:49.745054+00:00",
+   "stop_utc": "2027-01-01T03:39:17.273553+00:00",
+   "read": true,
+   "duty": 0.247,
+   "why_not_read": null,
+   "n_high": 247,
+   "n_low": 753,
+   "threshold": 0.4791666666666667,
+   "sweeps_on_the_threshold": 1,
+   "package_duty_beside": 0.247,
+   "sharing_ratio": 21.363415970654977,
+   "lag": 6,
+   "lag_found": true,
+   "XH": 0.6544365721997301,
+   "YH": 0.8423582995951417,
+   "XL": 0.3305942895086321,
+   "YL": 0.1440626383355467,
+   "separation": 0.6982956612595951,
+   "duty_sd": 0.04724290422910091,
+   "lag_measured": true,
+   "after_the_scan_s": 84.646688,
+   "time_and_stamp_allow_it": true,
+   "set_against_the_scan": true,
+   "why_not_set_against_the_scan": null,
+   "placed": {
+    "H": {
+     "length": 0.3823504169817397,
+     "length_share": 0.8497899020279058,
+     "direction_read": true,
+     "diff_deg": -3.7058471594849607
+    },
+    "L": {
+     "length": 0.3873891642342801,
+     "length_share": 0.8609887299718653,
+     "direction_read": true,
+     "diff_deg": -2.6938224539108546
+    }
+   }
+  },
+  {
+   "job": "M2",
+   "span": 0,
+   "rows": 49,
+   "start_utc": "2027-01-01T03:39:57.528923+00:00",
+   "stop_utc": "2027-01-01T03:40:25.037080+00:00",
+   "read": true,
+   "duty": 0.334,
+   "why_not_read": null,
+   "n_high": 334,
+   "n_low": 666,
+   "threshold": 0.47959183673469385,
+   "sweeps_on_the_threshold": 0,
+   "package_duty_beside": 0.334,
+   "sharing_ratio": 26.80742148808207,
+   "lag": 6,
+   "lag_found": true,
+   "XH": 0.6292313332518636,
+   "YH": 0.8515825491873396,
+   "XL": 0.355120426548998,
+   "YL": 0.11800576086290372,
+   "separation": 0.7335767883244358,
+   "duty_sd": 0.05166553977265697,
+   "lag_measured": true,
+   "after_the_scan_s": 152.430557,
+   "time_and_stamp_allow_it": true,
+   "set_against_the_scan": true,
+   "why_not_set_against_the_scan": null,
+   "placed": {
+    "H": {
+     "length": 0.3811556147885391,
+     "length_share": 0.8471344038419285,
+     "direction_read": true,
+     "diff_deg": 0.3193148090323348
+    },
+    "L": {
+     "length": 0.40196355826380403,
+     "length_share": 0.8933809344115343,
+     "direction_read": true,
+     "diff_deg": 2.05276519169621
+    }
+   }
+  },
+  {
+   "job": "M2",
+   "span": 1,
+   "rows": 49,
+   "start_utc": "2027-01-01T03:40:25.042117+00:00",
+   "stop_utc": "2027-01-01T03:40:52.588488+00:00",
+   "read": true,
+   "duty": 0.329,
+   "why_not_read": null,
+   "n_high": 329,
+   "n_low": 671,
+   "threshold": 0.47959183673469385,
+   "sweeps_on_the_threshold": 0,
+   "package_duty_beside": 0.329,
+   "sharing_ratio": 26.46143917286709,
+   "lag": 5,
+   "lag_found": true,
+   "XH": 0.6317846287451151,
+   "YH": 0.8539172507908939,
+   "XL": 0.3500410596429332,
+   "YL": 0.12211441953830712,
+   "separation": 0.7318028312525867,
+   "duty_sd": 0.04698499760561876,
+   "lag_measured": true,
+   "after_the_scan_s": 179.943751,
+   "time_and_stamp_allow_it": true,
+   "set_against_the_scan": true,
+   "why_not_set_against_the_scan": null,
+   "placed": {
+    "H": {
+     "length": 0.3842436266748255,
+     "length_share": 0.8539976402914226,
+     "direction_read": true,
+     "diff_deg": 0.08572260529459186
+    },
+    "L": {
+     "length": 0.3999253466567125,
+     "length_share": 0.888850923288295,
+     "direction_read": true,
+     "diff_deg": 1.1657617978666508
+    }
+   }
+  },
+  {
+   "job": "M2",
+   "span": 2,
+   "rows": 48,
+   "start_utc": "2027-01-01T03:40:52.594056+00:00",
+   "stop_utc": "2027-01-01T03:41:20.086638+00:00",
+   "read": true,
+   "duty": 0.318,
+   "why_not_read": null,
+   "n_high": 318,
+   "n_low": 682,
+   "threshold": 0.4895833333333333,
+   "sweeps_on_the_threshold": 0,
+   "package_duty_beside": 0.318,
+   "sharing_ratio": 26.765354534173703,
+   "lag": 6,
+   "lag_found": true,
+   "XH": 0.6302410901467506,
+   "YH": 0.870872641509434,
+   "XL": 0.3576185239491691,
+   "YL": 0.11919599217986315,
+   "separation": 0.7516766493295708,
+   "duty_sd": 0.051014821375753146,
+   "lag_measured": true,
+   "after_the_scan_s": 207.49569,
+   "time_and_stamp_allow_it": true,
+   "set_against_the_scan": true,
+   "why_not_set_against_the_scan": null,
+   "placed": {
+    "H": {
+     "length": 0.399606555466921,
+     "length_share": 0.8881423964450951,
+     "direction_read": true,
+     "diff_deg": 1.1587108270299495
+    },
+    "L": {
+     "length": 0.3999836280809418,
+     "length_share": 0.8889804562078008,
+     "direction_read": true,
+     "diff_deg": 2.3289954061197022
+    }
+   }
+  }
+ ],
+ "m0_spans": [
+  {
+   "job": "M0",
+   "span": 0,
+   "rows": 48,
+   "start_utc": "2027-01-01T03:33:25.634289+00:00",
+   "stop_utc": "2027-01-01T03:33:53.116212+00:00",
+   "read": true,
+   "duty": 0.321,
+   "why_not_read": null,
+   "n_high": 321,
+   "n_low": 679,
+   "threshold": 0.4895833333333333,
+   "sweeps_on_the_threshold": 0,
+   "package_duty_beside": 0.321,
+   "sharing_ratio": 24.097121561823787,
+   "lag": 7,
+   "lag_found": true,
+   "XH": 0.6576453790238836,
+   "YH": 0.8512461059190031,
+   "XL": 0.33090942562592046,
+   "YL": 0.13843888070692195,
+   "separation": 0.7128072252120812,
+   "duty_sd": 0.055239713974639656,
+   "lag_measured": true,
+   "placed": {
+    "H": {
+     "length": 0.39176722812852205,
+     "length_share": 0.8707191613314772,
+     "direction_read": true,
+     "diff_deg": -3.5899206939544968
+    },
+    "L": {
+     "length": 0.392357552863063,
+     "length_share": 0.8720311829118123,
+     "direction_read": true,
+     "diff_deg": -2.3038551328104404
+    }
+   }
+  },
+  {
+   "job": "M0",
+   "span": 1,
+   "rows": 48,
+   "start_utc": "2027-01-01T03:33:53.120902+00:00",
+   "stop_utc": "2027-01-01T03:34:20.633002+00:00",
+   "read": true,
+   "duty": 0.341,
+   "why_not_read": null,
+   "n_high": 341,
+   "n_low": 659,
+   "threshold": 0.4791666666666667,
+   "sweeps_on_the_threshold": 2,
+   "package_duty_beside": 0.341,
+   "sharing_ratio": 25.290827449609854,
+   "lag": 8,
+   "lag_found": true,
+   "XH": 0.654508797653959,
+   "YH": 0.8518450635386119,
+   "XL": 0.3398457258472433,
+   "YL": 0.12790844714213453,
+   "separation": 0.7239366163964773,
+   "duty_sd": 0.059962521628097,
+   "lag_measured": true,
+   "placed": {
+    "H": {
+     "length": 0.3910212766322384,
+     "length_share": 0.8690612527199254,
+     "direction_read": true,
+     "diff_deg": -3.1353952896525925
+    },
+    "L": {
+     "length": 0.39838624380651416,
+     "length_share": 0.885430202394081,
+     "direction_read": true,
+     "diff_deg": -0.5030184610156425
+    }
+   }
+  },
+  {
+   "job": "M0",
+   "span": 2,
+   "rows": 48,
+   "start_utc": "2027-01-01T03:34:20.638468+00:00",
+   "stop_utc": "2027-01-01T03:34:48.122186+00:00",
+   "read": true,
+   "duty": 0.28,
+   "why_not_read": null,
+   "n_high": 280,
+   "n_low": 720,
+   "threshold": 0.4791666666666667,
+   "sweeps_on_the_threshold": 0,
+   "package_duty_beside": 0.28,
+   "sharing_ratio": 23.88784046116055,
+   "lag": 7,
+   "lag_found": true,
+   "XH": 0.6698660714285715,
+   "YH": 0.8561011904761905,
+   "XL": 0.3201967592592593,
+   "YL": 0.1318287037037037,
+   "separation": 0.7242724867724868,
+   "duty_sd": 0.053126264690828776,
+   "lag_measured": true,
+   "placed": {
+    "H": {
+     "length": 0.40136368514883725,
+     "length_share": 0.8920476911536328,
+     "direction_read": true,
+     "diff_deg": -4.888959692053675
+    },
+    "L": {
+     "length": 0.4029001953654341,
+     "length_share": 0.895462649810495,
+     "direction_read": true,
+     "diff_deg": -3.2950457902452968
+    }
+   }
+  }
+ ],
+ "versions": {
+  "python": "3.14.8",
+  "numpy": "2.5.3"
+ }
+}
