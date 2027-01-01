@@ -5010,3 +5010,37 @@ wheel and their `SHA256SUMS`.
 5. the version DOI, once Zenodo has minted it (`docs/v0.13.0-doi`).
 
 Issue 92 is closed after the release's check from a fresh download, on its own go, with the comment the kickoff fixed.
+
+**The merge, the tree check and the tag, by the author's go given in chat on 1 January,** for the whole path: the merge
+of pull request 93 once CI was green, the release pull request, the tag, the release, its check from a fresh download,
+the DOI and its pull request, and the closing of issue 92.
+- **The merge.** Pull request 94 merged as `e90775b` with a merge commit, at 23:07:15 UTC on 1 January, after every
+  check had passed on its head, `ee725fa`. No signed file changed, and the signing run on `e90775b` committed nothing.
+- **The tree check,** at 23:07:43 to 23:07:45 UTC, on a fresh clone of `e90775b`: all 703 signed files in `data/` have a
+  bundle, and all 703 gave OK offline against `…/sign.yml@refs/heads/main`, each once. The negative control,
+  `data/ibm_fez/t24-seventh-date.json` against `…/sign.yml@refs/tags/v0.12.0`, fails (exit status 1). The git identity
+  scan was clean (260 reachable commits). The tool: `sigstore` 4.5.0 (wheel `f045b207…`, the same as 0.12.0's), by the
+  author's standing leave (A20, C2), installed from its 31 downloaded wheels alone into a throwaway environment outside
+  the repository, with no credentials, and deleted afterwards.
+- **The tag and the release.** The tag `v0.13.0` is annotated and unsigned, as every earlier tag (tag object `fe6e396`,
+  message "Manacitra 0.13.0"), on `e90775b`. The release is at
+  <https://github.com/dogma-guru/manacitra/releases/tag/v0.13.0>, published at 23:07:58 UTC on 1 January, with the
+  changelog's 0.13.0 entry as its notes. No file was attached beyond what the workflow builds.
+- **The release's signing run:** `build-release` and `sign-release` passed. The release carries the sdist, the wheel and
+  `SHA256SUMS`, and GitHub's two source archives, each with its `.sigstore.json` bundle.
+- **Its assets, from a fresh download,** at 23:09:50 to 23:09:51 UTC, each file checked one at a time: all five gave OK
+  offline against `…/sign.yml@refs/tags/v0.13.0`, the wheel (159,532 bytes), the sdist (415,886 bytes), `SHA256SUMS` and
+  GitHub's two source archives; `SHA256SUMS` matches both packages. The negative control: the wheel against
+  `…@refs/tags/v0.12.0` fails (exit status 1). The wheel carries version 0.13.0, and neither package contains `data/`
+  (27 and 74 entries).
+- **Issue 92** was read first: the SHA-256 posted in it is that of `data/ibm_fez/t24-rule.md` in the `v0.13.0` tree. It
+  was closed at 23:10:17 UTC, after the release's check, with its one comment and no other text.
+- **Zenodo.** Of GitHub's first release events, `created` and `published` were answered with HTTP 202, and `released`
+  with HTTP 500; nothing was redelivered. Zenodo archived v0.13.0 with its own DOI, `10.5281/zenodo.25882132`
+  (registered 23:08:20 UTC on 1 January, linked to the `v0.13.0` tree), under the concept DOI `10.5281/zenodo.23228518`,
+  which now resolves to it. Checked at 23:19 UTC: it is the only v0.13.0 record among the concept's 15 versions. Its
+  archive, downloaded at 23:26 UTC, holds the same 1562 files, byte for byte, as GitHub's source archive of the tag, at
+  `e90775b`. Zenodo dates the record 2027-01-02; the release date this repository gives is 1 January 2027, the day the
+  release was published in UTC, and it is not changed.
+- **Step 5.** The README's version-DOI parenthetical names v0.13.0's DOI, `CITATION.cff` lists it among its
+  `identifiers` beside the concept DOI (its `doi` stays the concept DOI), and `VERSION_DOIS` gains its line.
