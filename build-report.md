@@ -4904,3 +4904,61 @@ first tag.
   no other text.
 - **Step 5.** The README's version-DOI parenthetical names v0.12.0's DOI, `CITATION.cff` lists it among its
   `identifiers` beside the concept DOI (its `doi` stays the concept DOI), and `VERSION_DOIS` gains its line.
+
+## 56. Amendment A32: finding 36, the desk model's version 5 scored a second time, into release 0.13.0 (1 January 2027)
+
+**Why.** By the author's kickoff of 1 January 2027 (UTC), the amendment publishes test 24's record under the rule posted
+in issue 92, which states that the rule file "will be published unchanged with the run, whatever the result"; applies
+Amendment A26's reading by execution span to the scans of tests 22 and 24, after the data; and adds finding 36. The
+release and the issue step each wait for their own go.
+
+**Order.** A new branch, `findings/t24-version-5-second-run`, from `main` at `d1129c4`. No hardware, no provider job, and
+no contact with anyone. One commit per step: the data, the tests that recompute and check them, the finding and the
+pages beside it, the changelog and this section.
+
+**Sources.** The kickoff, by its SHA-256; the rule and its two files against issue 92 and the rule's section 2; the
+hand-back of test 24, every one of its 83 files checked against its `SHA256SUMS` before anything was taken from it.
+Nothing whose name contains "SEALED", "mantri-read", "mantri-check", "expectations" or "scorecard-and" was read.
+
+**Ruling R1, and the fault it answers.** The kickoff said to apply the span reading unchanged. The reading's boundary
+part takes each span to be one unbroken run of positions, and on these two scans the spans are not all so: test 22's
+position 196 ran in span 2 and 197 to 200 in span 1; test 24's position 99 ran in span 1 and 100 in span 0, and its 197
+in span 2 and 198 to 200 in span 1. The work stopped there, and the author ruled: the full output is kept unchanged and
+the code is not changed; each record carries a note and the true spans beside it, with every listed position given the
+span it ran in; the finding quotes the weight per span and the copies check only, and says why. Nothing about the four
+earlier dates changes.
+
+**The data.**
+- `ibm_fez/t24-seventh-date.json`: one record, in A30's layout. The per-shot arrays are named by their SHA-256 and not
+  published. Each script is kept as verbatim lines, every top-level statement whole unless it reads the account, names
+  or reads an instance, reads the allowance, or locates the author's working folders.
+- The rule, the rulings, the report before the go and the format check byte for byte; the hash check with one
+  replacement, the login that posted issue 92 written "the author", both SHA-256 values in `meta.replacements`.
+- `desk/sandhi/v5/sandhi-v5-card-t24.json` as written; `desk/sandhi/v4.1/scorecard-v41-t24.json` with its calibration
+  file, the eight local paths the scorer wrote written "[local path]", both SHA-256 values in the folder's README.
+- `desk/t24/`: the script of the rule's made-up turned runs and its table, byte for byte, with a README that labels
+  them synthetic.
+- `ibm_fez/t22-span-readings.json` and `t24-span-readings.json`: the span reading of each scan, beside the record and
+  not in it. Test 22's record, card and rule keep their published bytes.
+
+**The recompute.** `tests/_reproduce.py` gains two cases. "Test 24, qubit 143's scan on its seventh date": 3,003 fields,
+job 2 by `t22_scan` with the run's seeds, 39 of them marked as resampling shots and compared at 10⁻³. "Tests 22 and 24,
+the scans by execution span": 861 fields a scan. Under A25's rule for test 7, job 2 was recomputed under 40 other seeds
+of its random streams: each of the 39 marked fields moved by less than 10⁻³, the largest by 0.000667, and the 23 fields
+that moved more are excluded with their movement. They are test 22's 24 less one, which did not move here and is
+compared. The periodogram's peaks and their height over its floor also move with the periodogram's seed; they are
+compared as test 22's are, under the run's seed. `tests/test_sandhi.py` checks the card's words and numbers, recounts
+version 4.1's scorecard, and, with the per-shot arrays in `MANACITRA_SHOTS`, reruns version 5's scorer by the rule's
+command on the inputs written back from the record; it was run so for tests 22 and 24, and each card came back.
+
+**The text.** Finding 36 in `docs/findings.md`, with its table row; in what has not been shown, version 5's one run
+becomes two, one bullet is added, and two bullets that named six dates and one run are brought up to date. The README's
+opening, its row, the count of thirty six and one line under its limits; `docs/reproduce.md`, `docs/kickoffs.md` and
+`docs/index.md`. No figure: a figure of the split by date would draw this scan's interval as the bootstrap gives it,
+beside others, without the fit's quality that the text sets next to it.
+
+**The changelog.** `## 0.13.0 (unreleased)`, with a lead drafted here, for the author's reading, and the entry for A32.
+
+**Checks.** The full suite and ruff, also in a clean clone; the identifier scan over the tree, the staged files and the
+git history; the DCO check; `tools/sha256sums.py --check`; every added line checked for dashes and the kickoff's words to
+avoid.
