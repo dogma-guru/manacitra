@@ -7823,6 +7823,8 @@ def test_finding_36_in_the_rules_words():
             continue
         assert unread(t) == ([0] * 3 if 10 <= t <= 80 else [20] * 3), t
         assert rows[t]["mean_spans_read_of_6"] == 6 or not 10 <= t <= 80
+    assert unread(90) == [0] * 3 and rows[90]["mean_spans_read_of_6"] == 4.9
+    assert "all six spans and every bet were read; up by 90°, about five spans and every bet;" in item
     for t in (-100, 180):
         assert all(rows[t]["words"][k].get("COUNTS AGAINST") == 20 for k in bets[1:]), t
     assert rows[0]["words"]["bet_3_2_duty"] == {"HOLDS": 19, "COUNTS AGAINST": 1}
@@ -7863,6 +7865,11 @@ def test_finding_36_beside_the_finding():
         "| The desk model's version 5, scored a second time | [36](docs/findings.md#finding-36) | ibm_fez |" in readme
     )
     assert "- **One qubit on a seventh date, and a second run of version 5, for finding 36.**" in readme
+    # Mantri's review of faa47e0: one stamp changed, after the last job (the record's own times are checked above)
+    assert (
+        "on 1 January 2027, its four jobs under one published calibration stamp and one change of stamp after the last "
+        "of them, beside its earlier records;" in readme
+    )
     rep = " ".join((ROOT / "docs" / "reproduce.md").read_text().split())
     for case in ("Test 24, qubit 143's scan on its seventh date", "Tests 22 and 24, the scans by execution span"):
         assert case in CASES and f'"{case}"' in rep
