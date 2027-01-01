@@ -87,6 +87,8 @@ The words of test 22 (HOLDS, COUNTS AGAINST and NOT READ for version 5's bets; N
 
 The words of test 23 (BETTER THAN A CONSTANT, WORSE THAN A CONSTANT, NOT SEPARATED FROM A CONSTANT and NOT READ, with ONE QUBIT DECIDES added where leaving one qubit out changes the word) are defined in `data/ibm_fez/t23-rule.md` and computed by `data/ibm_fez/analyse_t23.py`, and stated in finding 35.
 
+Test 24 uses the words of test 22, with the same meanings; they are fixed again in `data/ibm_fez/t24-rule.md`, and stated in finding 36. SECOND RUN labels test 24's card and scorecard.
+
 ### The map rule (Kickoff 31)
 
 The statistics, across pairs (Pearson r, with Spearman's ρ reported beside each):
@@ -372,6 +374,7 @@ Where each README number comes from:
 | ibm_fez, tests 18 to 20, and ibm_kingston, test 21: SHARED in all twelve monitor spans of 143 read, with NO CHANGE at all eight boundaries; the middle test NOT SEEN (Z = −1.30); CONFIRMED ON THE FIFTH DATE (δ 44.99 kHz, b 0.485); the desk model's two D1 scorecards; the readout survey's date 1, MIXED (4, 13, 124 and 15); qubit 95 NOT CONFIRMED ON A LATER DATE, SHARED, FASTER THAN THE CLOCK and DUTY NOT READ | `ibm_fez/t18-two-monitors.json`, `ibm_fez/t19-readout-date1.json`, `ibm_fez/t20-fifth-date.json`, `ibm_kingston/t21-two-qubits.json`, `desk/sandhi/v4.1/` | `tests/_reuse_runs.py`: `monitor_per_shot_read` on tests 18 and 20, `t11_job1` on test 20's job 1, `t19_classes` and `t21_job1`; `tests/test_sandhi.py` |
 | ibm_fez, test 22: the scan on 143's sixth date, TWO FIXED FREQUENCIES (δ 44.65 kHz, b 0.462); version 5's card, HOLDS on all three bets and NEAR THE MONITORS; version 4.1's scorecard for the carried outcomes | `ibm_fez/t22-sixth-date.json`, `desk/sandhi/v5/`, `desk/sandhi/v4.1/` | `tests/_reuse_runs.py`: `t22_scan` (with `t7_ramsey_xy`, `t7_readings` and `t7_spans`) and `t22_scorer_inputs`; `tests/test_sandhi.py` |
 | ibm_fez, test 23: each job's words, D and its interval for the measured and the published asymmetry, with qubit 149 left out; the rank correlations, slopes, medians, residual counts and largest change between repeats; qubits 72, 143 and 149; the rank correlations between the jobs | `ibm_fez/t23-asymmetry-and-hadamard.json`, `ibm_fez/analyse_t23.py` | `tests/_reproduce.py`: `t23` (with `analyse_t23.analyse`); `tests/test_t23.py` |
+| ibm_fez, test 24: the scan on 143's seventh date, TWO FIXED FREQUENCIES (δ 44.29 kHz, b 0.453); version 5's card, SECOND RUN, HOLDS on all three bets and NEAR THE MONITORS; version 4.1's scorecard for the carried outcomes; the scans of tests 22 and 24 by execution span, after the data | `ibm_fez/t24-seventh-date.json`, `ibm_fez/t22-span-readings.json`, `ibm_fez/t24-span-readings.json`, `desk/sandhi/v5/`, `desk/sandhi/v4.1/`, `desk/t24/` | `tests/_reuse_runs.py`: `t22_scan`, `t22_scorer_inputs` and `a32_span_readings` (with `t7_span_readings`); `tests/test_sandhi.py` |
 
 The two simulated persistence sets (`simulated/k36-persistence.json`) give PARTIAL under the original rule on both,
 as Kickoff 36 reported. Under Amendment A1 the same data give NOT SETTLED (too noisy) for the static days (only Day 3

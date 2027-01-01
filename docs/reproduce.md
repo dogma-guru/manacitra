@@ -132,3 +132,28 @@ python3 analyse_t23.py counts-t23-jobB.json card-t23-jobB.json
 `pytest tests/test_t23.py` writes the two counts files back from the record, runs the script on each and on the made-up job, and compares each card with its published one, the versions aside; `pytest tests/test_reproduction.py -k asymmetry` compares every field of the two cards with the record's.
 
 Back to the [README](../README.md).
+
+## The record of test 24
+
+Test 24 (finding 36) was run under a rule posted before it (issue 92), the SECOND RUN of design D5, scored against the same bets as test 22. Its record is `data/ibm_fez/t24-seventh-date.json`, with its rule, `t24-rule.md`, its rulings, the report before the go, the hash check and the format check beside it; its per-shot arrays are named there by SHA-256 and not published. Rerunning it on hardware is a new measurement on a new date, as above. The circuits were built at commit b782d00 (v0.7.0); the scan, job 2, was read by test 7's analysis at the v0.11.0 release (commit 938cb4a), with the seeds the record gives; the case in `tests/_reproduce.py` is "Test 24, qubit 143's scan on its seventh date". The scans of tests 22 and 24 by execution span, a reading after the data, are the case "Tests 22 and 24, the scans by execution span" (`a32_span_readings` in `tests/_reuse_runs.py`).
+
+**Version 5's scorer,** by the rule's command (its section 7), as for test 22. It wrote `data/desk/sandhi/v5/sandhi-v5-card-t24.json`.
+
+```bash
+python3 score_sandhi_v5.py --src PACKAGE/src --stamps stamps-t24.json --out sandhi-v5-card-t24.json \
+  --scan counts-t24-job2.json fits-t24-job2.json --scan-job 2 \
+  --m1 counts-t24-job3.json shots-t24-job3.npz \
+  --m2 counts-t24-job4.json shots-t24-job4.npz \
+  --m0 counts-t24-job1.json shots-t24-job1.npz
+```
+
+With test 24's arrays in a folder named by `MANACITRA_SHOTS`, `pytest tests/test_sandhi.py` runs this command on the inputs written back from the record and compares the card with the published one.
+
+**Version 4.1's scorer, for the carried outcomes,** by the command test 22 used. It wrote `data/desk/sandhi/v4.1/scorecard-v41-t24.json`.
+
+```bash
+python -I -B score_model_01_v4_1.py \
+  --job job3,shots-t24-job3.npz,shots-t24-job3-meta.json,counts-t24-job3.json \
+  --job job4,shots-t24-job4.npz,shots-t24-job4-meta.json,counts-t24-job4.json \
+  --predictions predictions-model-01-v4.1.json --out scorecard-v41-t24.json
+```
