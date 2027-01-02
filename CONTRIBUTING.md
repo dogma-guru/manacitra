@@ -5,8 +5,8 @@ Thank you for looking. Manacitra is small on purpose: it maps qubit pairs, gives
 ## What is accepted
 
 - **Forks are welcome.** Anyone may fork, read, cite, run and reuse the code and the data under their licences.
-- **Pull requests from outside this repository are not accepted at this time.** One opened from a fork is closed
-  automatically, with a note pointing here. The repository has one committer.
+- **Pull requests from outside this repository are not accepted at this time.** GitHub is set to let only
+  collaborators open one. The repository has one committer.
 - **Issues are the door.** A bug in an archived number, a reproduction that fails, or a question about running the tool
   on another processor goes to [Issues](https://github.com/dogma-guru/manacitra/issues), where a form asks for what
   is needed.

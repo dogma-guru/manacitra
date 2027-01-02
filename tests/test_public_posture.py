@@ -1,7 +1,7 @@
 # Copyright 2026 Dogma LLC
 # SPDX-License-Identifier: Apache-2.0
-"""Amendment A10: the public posture (one committer; forks welcome; outside pull requests closed; Issues the door) and
-the release path, which builds the package from the tag before it is signed.
+"""Amendment A10: the public posture (one committer; forks welcome; outside pull requests not accepted; Issues the
+door) and the release path, which builds the package from the tag before it is signed.
 
 The workflows are read as text, job by job, so that the tests need no YAML parser."""
 
@@ -47,19 +47,13 @@ def test_a_changed_file_loses_its_old_bundle_before_it_is_signed_again():
     assert "FILES: ${{ steps.list.outputs.files }}" in remove
 
 
-def test_an_outside_pull_request_is_closed_without_running_its_code():
-    text = (GH / "workflows" / "outside-pr.yml").read_text()
-    assert re.search(r"^  pull_request_target:\n    types: \[opened\]$", text, re.M)
-    assert re.search(r"^permissions:\n  pull-requests: write\n\n", text, re.M)
-    (close,) = jobs("outside-pr.yml").values()
-    assert "if: github.event.pull_request.head.repo.full_name != github.repository" in close
-    assert "uses:" not in close and "checkout" not in close, "it must check out and run nothing"
-    # only the number and the head repository's name are read from the event, never the fork's own text
-    assert set(re.findall(r"github\.event\.[a-z_.]+", text)) == {
-        "github.event.pull_request.head.repo.full_name",
-        "github.event.pull_request.number",
-    }
-    assert SENTENCE in text and 'gh pr close "$PR"' in text
+def test_no_workflow_runs_on_pull_request_target():
+    """Outside pull requests are refused by a repository setting (only collaborators may open one), so no workflow
+    needs the trigger that runs with a write token on a fork's pull request."""
+    workflows = sorted((GH / "workflows").glob("*.y*ml"))
+    assert workflows
+    for path in workflows:
+        assert "pull_request_target" not in path.read_text(), path.name
 
 
 def test_the_posture_is_stated_where_a_stranger_looks():
